@@ -1,0 +1,54 @@
+\chapter{The package at a glance}\label{app:software}
+
+\section{Installation}
+The package requires Python~3.10 or later with NumPy, SciPy and scikit-learn.
+\begin{lstlisting}[language=bash]
+pip install hingekit              # the estimators and the analysis tools
+pip install "hingekit[plot]"      # with matplotlib, for hingekit.plotting
+pip install "hingekit[onnx]"      # with onnx, for the ONNX export
+\end{lstlisting}
+
+\section{Modules}
+{\centering\small
+\begin{tabular}{lp{0.68\textwidth}}
+\toprule
+Module & Contents\\
+\midrule
+\code{hinge} & \code{fit\_hinge}, \code{HingingHyperplaneTree}: clustering-based identification with constraints\\
+\code{hingefinding} & \code{fit\_hinge\_classical}: hinge-finding algorithm and damped Newton\\
+\code{globalfit} & \code{fit\_hinges\_global}: mixed-integer programme, proven optimum\\
+\code{additive} & \code{AdditiveHingeRegressor}: sums of hinges\\
+\code{general} & \code{MaxAffineRegressor}, \code{DCHingeRegressor}, \code{GeneralizedHingeRegressor}\\
+\code{adaptive} & \code{AdaptiveHingeRegressor}: adaptive hinging hyperplanes\\
+\code{ensemble} & \code{HingeBoostingRegressor}\\
+\code{lattice} & \code{EHHRegressor}, \code{PARCRegressor}, \code{MultiOutputHingeRegressor}\\
+\code{classify} & \code{AdditiveHingeClassifier}, \code{HingeTreeClassifier}\\
+\code{selection} & pruning of trees, information criteria, cross-validated size\\
+\code{constraints} & constructors of linear constraints on local models\\
+\code{analysis} & regions, extrema, monotonicity, Lipschitz constant, continuity\\
+\code{interpret} & ranking, pruning, merging, sensitivities\\
+\code{fuzzy} & \code{FuzzyHingeModel}: rules, memberships, soft tree, hinge map\\
+\code{ols} & error reduction ratios and forward selection by orthogonal least squares\\
+\code{dynamics} & \code{NARXModel}, regressors, free run, local ARX properties, order selection\\
+\code{structured} & \code{HammersteinModel}, \code{WienerModel}, \code{fit\_simulation}\\
+\code{control} & \code{PredictiveController}, \code{run\_closed\_loop}\\
+\code{uncertainty} & conformal intervals, confidence bands, error monitoring\\
+\code{mlops} & JSON, ONNX, mixed-integer export, drift monitor, recursive update, model card\\
+\code{datasets}, \code{processes} & synthetic data; simulators of the water heater and the pH process\\
+\code{plotting} & the figures of this book\\
+\bottomrule
+\end{tabular}\par}
+
+\section{Examples}
+The directory \code{examples/} holds fourteen runnable scripts with recorded outputs; with \code{-{}-plot} they also draw their figures. In their order: quickstart (1), the sum of hinges as a network (2), constraints (3), dynamic models (4), predictive control (5), generalised and adaptive models (6), classification (7), reading a model (8), deployment (9), the pH process (10), model size and pruning (11), uncertainty (12), structured dynamics (13), and EHH, PARC and shared hinges (14). The documentation shows them as a gallery and offers each as a notebook. A second directory, \code{examples/book/}, holds the worked examples that close \cref{ch:hinge} to \cref{ch:use}. The book prints their code and output, and the gallery shows them with their figures, so a section of the book and a page of the gallery always agree.
+
+\section{Result objects and figures}
+Several functions return small objects instead of estimators. \code{HingeFit} is the result of \code{fit\_hinge}, with the hinge, the memberships and the convergence record; \code{GlobalHingeFit} is the result of \code{fit\_hinges\_global}, with the planes, the sum of absolute errors and the proof of optimality; \code{HingeNode} is one node of a tree, with its hinge, its error and its children; \code{BasisFunction} is one term of the adaptive model, with its inputs, knots and directions; \code{OLSResult} holds the order and the error reduction ratios of a forward selection; and \code{MILPModel} holds the matrices of the mixed-integer form of a model.
+
+The module \code{hingekit.plotting} draws the figures of the book, and each function returns the axes, so the figures can be extended. For models with one input, \code{plot\_hinge\_tree\_1d} shows the data, the output and the hinge positions of a tree, \code{plot\_tree\_1d} draws the tree with one panel per node, and \code{plot\_additive\_units\_1d} shows a sum of hinges with its parts. For two inputs, \code{plot\_regions\_2d} maps the linear regions and \code{plot\_decision\_regions\_2d} the predicted classes. \code{plot\_error\_reduction}, \code{plot\_memberships} and \code{plot\_gate\_map} belong to the interpretation tools; \code{plot\_pruning\_path} and \code{plot\_intervals} to the choice of the size and to the prediction intervals; \code{plot\_simulation}, \code{plot\_static\_curve} and \code{plot\_closed\_loop} to the dynamic models; and \code{plot\_drift} to the monitoring of the inputs. The context manager \code{plotting.style()} applies the chart settings of the book.
+
+\section{Reproducing the book}
+The repository contains the sources of the book in \code{book/}. Four scripts generate everything that is computed. \code{build\_figures.py} draws the figures of the chapters and writes the numbers quoted in the text to a file; \code{build\_numbers.py} turns that file into the macros that the chapters use and generates the benchmark tables and \cref{app:api,app:reference} from the source; \code{build\_worked.py} runs the worked examples and writes their sections, with code, output and figures; and \code{build\_crossref.py} records, for every public name, the chapters and examples that use it, from which the links between the book, the gallery and the online reference are made. The examples in \code{examples/} have recorded outputs, and the test suite compares several of them with the recordings.
+
+\section{Citing}
+If the package contributes to published work, please cite this book and the article that introduced the identification method \cite{kenesei:2013}. The repository carries a \code{CITATION.cff} file with the current reference.

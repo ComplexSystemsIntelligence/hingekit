@@ -1,0 +1,4 @@
+.. admonition:: In the book
+   :class: seealso
+
+   Explained in `Chapter 4, Sums, maxima and shared hinges <../../book/04-sums-maxima-and-shared-hinges.html>`__; also used in `Chapter 8 <../../book/08-reading-and-questioning-a-fitted.html>`__, `Chapter 9 <../../book/09-the-model-as-a-fuzzy.html>`__, `Chapter 10 <../../book/10-dynamic-systems-local-linear-models.html>`__, `Chapter 12 <../../book/12-from-a-fitted-model-to.html>`__. Worked examples with parameter studies: :ref:`sphx_glr_auto_examples_book_ch04_sums.py`, :ref:`sphx_glr_auto_examples_book_ch08_reading.py`, :ref:`sphx_glr_auto_examples_book_ch09_fuzzy.py`, :ref:`sphx_glr_auto_examples_book_ch10_dynamics_control.py`, :ref:`sphx_glr_auto_examples_book_ch12_use.py`. All parameters are tabulated in Appendix D, *Parameter reference*, of the `PDF <../../hingekit-book.pdf>`__.

@@ -1,0 +1,104 @@
+\chapter{Reading and questioning a fitted model}\label{ch:read}
+\begin{roadmap}
+A fitted hinge model is a finite list of regions with one linear model in each. This chapter turns that fact into tools. It lists the regions and uses the list to answer questions exactly; it measures how the output responds to each input, region by region; and it ranks the hinges by what they contribute, and removes or merges the ones that add little.
+\end{roadmap}
+
+\section{The regions of a model}\label{sec:read:regions}
+
+Every model of the package answers one question through the method \code{local\_models}: which plane is in force at this point? The answer changes only when the point crosses a hinge. The input space is therefore divided into convex polyhedra, and inside each of them the model is one plane. For a tree they are the two sides of the hinge of every leaf. For a sum of $K$ hinges they are the cells into which $K$ hyperplanes cut the space; there can be many more than $K$ of them, though far fewer than $2^K$ in a low-dimensional space.
+
+The function \code{linear\_regions} lists the regions that intersect a box, each with the inequalities that bound it, its plane, and the number of samples it holds. The running example of the chapter is the function $y = \sin(x_1)\,x_2$ on the square $[-2, 2]^2$, fitted from 800 noisy samples by a sum of eight hinges.
+
+\begin{lstlisting}
+box = [[-2, 2], [-2, 2]]
+model = hk.AdditiveHingeRegressor(8, random_state=0).fit(X, y)
+regions = hk.linear_regions(model, X, bounds=box)
+hk.analysis.region_table(regions, ["x1", "x2"])
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+{'region': (1,1,1,1,1,1,1,1), 'n_samples': 5, 'x1': -0.385, 'x2': -0.538, 'intercept': -0.040}
+{'region': (1,1,1,0,1,1,1,1), 'n_samples': 5, 'x1':  0.613, 'x2':  0.090, 'intercept':  0.035}
+...
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.58\textwidth]{reading_regions}
+\caption{The regions of a sum of eight hinges fitted to $y=\sin(x_1)\,x_2$. The lines are the hinges and the dots the training samples. The triangles mark the largest and the smallest value of the model on the square, both found exactly.}\label{fig:read:regions}
+\end{figure}
+
+The eight hinges cut the square into \hk{read_regions} regions, of which the data visit \hk{read_visited} (\cref{fig:read:regions}). A region without samples deserves attention: its plane is determined entirely by the regions around it, and nothing in the data has tested it.
+
+\section{Exact answers from the region list}\label{sec:read:exact}
+
+Questions about a black-box model are answered by sampling, and the answer is as good as the sample. With the region list the same questions have exact answers, because on each region the model is linear and the region is a polyhedron.
+
+The largest value of a linear function on a polyhedron is found by a linear programme, so the largest value of the model on a box is the best of one linear programme per region. If region $r$ is the polyhedron $\mA_r\vx \le \mathbf{b}_r$ and the model is $\hat y(\vx) = \mathbf{c}_r\T\vx + c_{r,0}$ on it, then
+\begin{equation}\label{eq:read:lp}
+  \max_{\vx \in \text{box}} \hat y(\vx) = \max_r \Bigl\{ \max_{\vx}\; \mathbf{c}_r\T\vx + c_{r,0} \quad \text{subject to}\quad \mA_r\vx \le \mathbf{b}_r,\;\; \mathbf{l} \le \vx \le \mathbf{u} \Bigr\} ,
+\end{equation}
+and the minimum follows in the same way. The number of programmes is the number of regions, so the method suits models with up to a few hundred regions; for larger sums of hinges the mixed-integer form of \cref{sec:use:milp} finds the same optimum without listing them. The other exact answers need no optimisation at all. The gradient of the model is constant on a region, so its largest norm over the list, $\max_r \norm{\mathbf{c}_r}$, bounds the change of the output per unit change of the inputs, and the model increases in input $i$ everywhere if the $i$-th element of every $\mathbf{c}_r$ is non-negative. For the example, \code{hk.extrema(model, box)} returns a maximum of \hk{read_max} at the corner \hk{read_argmax}; the true function reaches $2\sin 2 \approx 1.82$ there. The steepest slope of the model anywhere in the box, its Lipschitz constant, is the largest coefficient norm among the regions, here \hk{read_lipschitz}. Whether the model is monotone in an input is a check of one sign per region:
+
+\begin{lstlisting}
+hk.verify_monotone(model, feature=1, bounds=[[0.5, 2], [-2, 2]])
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+{'local': True, 'worst_coefficient': 0.149, 'global': True, 'largest_violation': 0.0}
+\end{lstlisting}
+For $x_1$ between $0.5$ and $2$ the true function increases in $x_2$, and the check confirms that every local model of the fitted one does as well. This is a proof about the model on the whole box, not an observation on a sample.
+
+The same list measures the one defect of a tree. A tree of depth three on this problem has \hk{read_tree_pieces} linear regions, and \code{continuity\_gaps} finds that its prediction jumps by up to \hk{read_tree_gap} across the boundaries of its inner nodes. \Cref{ch:fuzzy} removes these jumps.
+
+\begin{apibox}{Functions of hingekit.analysis}
+\code{linear\_regions(model, X=None, bounds=None)}: list of \code{Region} objects with the fields \code{A}, \code{b} (the polyhedron $\mA\vx \le \mathbf{b}$), \code{coef}, \code{intercept}, \code{label}, \code{n\_samples} and the method \code{contains}. For a sum of up to 14 hinges and a box, all regions that meet the box are enumerated; otherwise the regions that the data visit. \code{region\_table(regions, feature\_names)}: the same as rows of a table. \code{region\_ids(model, X)}: a label of the region of every sample. \code{extrema(model, bounds)}: exact minimum and maximum on a box with their locations. \code{lipschitz\_constant(regions)}: the largest coefficient norm. \code{continuity\_gaps(model, X)}: the jumps of a tree at the boundaries of its inner nodes. \code{verify\_monotone(model, feature, increasing=True, bounds=...)}: sign check of a coefficient in every region.
+\end{apibox}
+
+\section{Sensitivities and the importance of the inputs}\label{sec:read:sens}
+
+The coefficient of an input in a local model is the sensitivity of the output to that input at that point. Over a data set these coefficients form a distribution, and its summary is more informative than a single importance score. The function \code{local\_sensitivity} returns, for every input, the mean, the smallest and the largest local coefficient over the data, and the share of samples at which the coefficient is positive. An input whose coefficient changes sign across the regions has a non-monotone effect, which a global score would hide. The function \code{feature\_importance} condenses the same information into one number per input: the local coefficient times the standard deviation of the input is the change of the output that a typical change of the input causes at that point; the importance is the root mean square of this quantity over the data, normalised so that the importances sum to one.
+
+\begin{lstlisting}
+hk.interpret.local_sensitivity(model, X)   # mean, min, max, share of positive coefficients
+hk.feature_importance(model, X)            # one number per input, summing to one
+\end{lstlisting}
+
+Both functions work on every model that has \code{local\_models}, including the adaptive model, the EHH network and PARC.
+
+\section{Which hinges matter}\label{sec:read:rank}
+
+Not all hinges of a model contribute equally. In our earlier work on sigmoid networks we ranked hidden neurons by orthogonal least squares \cite{kenesei:2009,kenesei:2015}; the method applies to hinges unchanged. With the hinges fixed, the model is linear in the output weights, and its regressors are the hinge outputs. Orthogonal least squares \cite{chen:1989} orders the regressors so that each explains as much of the remaining output variance as possible. With the regressors orthogonalised in that order into $\mathbf{q}_1, \mathbf{q}_2, \ldots$, the share of the output variance explained by the $i$-th is the error reduction ratio
+\begin{equation}\label{eq:read:err}
+  \mathrm{err}_i = \frac{(\mathbf{q}_i\T\vy)^2}{(\mathbf{q}_i\T\mathbf{q}_i)(\vy\T\vy)} .
+\end{equation}
+The function \code{rank\_hinges} applies this to the hinges of a model; the underlying routines \code{forward\_selection} and \code{error\_reduction\_ratios} of \code{hingekit.ols} accept any matrix of regressors.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{reading_ranking}
+\caption{Left: the error reduction ratios of the eight hinges in the order of their selection. Right: a map of the hinges, in which two hinges lie close when they divide the data in a similar way.}\label{fig:read:ranking}
+\end{figure}
+
+In the example the two leading hinges explain \hk{rank_top_two} per cent of the variance that the hinges explain together (\cref{fig:read:ranking}, left). The ranking supports a direct trade between size and accuracy. The function \code{prune\_hinges} keeps the leading hinges and refits the output weights; \cref{tab:read:prune} shows what each reduction costs. A model with two hinges fits in three lines of text:
+\begin{lstlisting}[language={}]
+y = +0.159*x1 +1.01*x2 -0.385
+    + max(0, -1.46*x1 -1.32*x2 +0.323)
+    + min(0, +1.28*x1 -0.567*x2 -0.0692)
+\end{lstlisting}
+
+\begin{table}[tbp]\centering\small
+\caption{Test error of the model after pruning to the leading hinges.}\label{tab:read:prune}
+\begin{tabular}{lcccc}
+\toprule
+Hinges kept & 8 & 6 & 4 & 2\\
+\midrule
+RMSE & \hk{prune_8} & \hk{prune_6} & \hk{prune_4} & \hk{prune_2}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A second source of redundancy is similarity. Two hinges that divide the data in nearly the same way do nearly the same work. For fuzzy sets this is measured by the Jaccard index of the membership functions, the basis of rule-base simplification \cite{setnes:1998}; for hinges we compare the sets of samples on their active sides, $S_{ij} = |A_i \cap A_j| / |A_i \cup A_j|$, computed by \code{hinge\_similarity}. The function \code{merge\_hinges} joins pairs above a threshold and refits; in the example two pairs exceed a similarity of $0.8$. The matrix of similarities also gives a picture. Classical multidimensional scaling places the hinges on a plane so that distances reflect dissimilarity (\cref{fig:read:ranking}, right); the two coordinates reproduce \hk{gate_share} per cent of the structure. Hinges that fall on top of each other are candidates for merging, and isolated ones do work that no other does.
+
+
+\input{worked/ch08}
+
+\begin{summarybox}{Tools for a fitted model}
+\code{linear\_regions}, \code{extrema}, \code{verify\_monotone}, \code{lipschitz\_constant} and \code{continuity\_gaps} answer questions exactly. \code{local\_sensitivity} and \code{feature\_importance} summarise the local coefficients. \code{rank\_hinges}, \code{prune\_hinges} and \code{merge\_hinges} reduce a model.
+\end{summarybox}

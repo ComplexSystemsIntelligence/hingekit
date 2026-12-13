@@ -1,0 +1,156 @@
+\chapter{Models that find their own structure}\label{ch:struct}
+\begin{roadmap}
+The hinges of a tree or of a sum use every input. With many inputs, some of them irrelevant, this wastes parameters and hides the structure. The models of this chapter build themselves from one-input hinges and decide which inputs and which interactions to use: adaptive hinging hyperplanes and their fast Lasso variant, and the EHH network. Two further models take different routes to structure: PARC partitions the input space by a piecewise-linear separator, and boosting stacks many small trees.
+\end{roadmap}
+
+\section{Adaptive hinging hyperplanes}\label{sec:struct:ahh}
+
+The adaptive hinging hyperplane model of Xu, Huang and Wang \cite{xu:2009} builds its basis functions from one-input hinges, $\max(0, x_j - c)$ and $\max(0, c - x_j)$, and combines them by taking minima,
+\begin{equation}\label{eq:struct:ahh}
+  B(\vx) = \min\bigl(\max(0, \pm(x_{j_1} - c_1)),\; \ldots,\; \max(0, \pm(x_{j_q} - c_q))\bigr) .
+\end{equation}
+The model is a weighted sum of such functions, $\hat y = \beta_0 + \sum_i \beta_i B_i(\vx)$. The construction follows Friedman's adaptive regression splines \cite{friedman:1991} with the minimum in place of the product, so that the model stays piecewise linear and continuous. A basis function with one factor is a bend along one input. A function with two factors is non-zero only where both of its hinges are, and expresses an interaction.
+
+\begin{algobox}{Adaptive hinging hyperplanes}{ahh}
+\KwIn{data; largest number of terms; largest number of factors per term; knots per input}
+\KwOut{basis functions $B_i$ and weights $\beta_i$}
+start with the constant function $B_0 = 1$\;
+\While{the limit of terms is not reached}{
+  \ForEach{existing function $B$, input $j$ not yet in $B$, knot $c$ of input $j$}{
+    try the pair $\min(B, \max(0, x_j - c))$ and $\min(B, \max(0, c - x_j))$\;
+  }
+  add the pair that reduces the squared error the most\;
+}
+backward pass: remove, one at a time, the term whose removal costs the least error\;
+return the model of the sequence with the best generalised cross-validation score\;
+\end{algobox}
+
+\Cref{alg:ahh} has two passes. The forward pass is greedy and deliberately builds too large a model; the candidates are scored by projecting them on the residual, so that no model is refitted for a trial. The backward pass removes terms and keeps the model with the smallest generalised cross-validation score, $\mathrm{GCV} = (\mathrm{SSE}/N)/(1 - C/N)^2$, in which the effective number of parameters $C$ charges a penalty (three by default) for every knot.
+
+The result is an additive model that states which inputs it uses and how. On Friedman's benchmark function, which has ten inputs of which five matter, the model selects \hk{ahh_terms} terms that involve the inputs \hk{ahh_inputs} and no others, with an error of \hk{ahh_rmse} against the noise-free function.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{adaptive_terms}
+\caption{The adaptive model on Friedman's function. The first three panels compare the one-input terms of the model with the true terms of the generating function; the fourth shows the importance of the ten inputs, of which the last five are noise.}\label{fig:struct:ahh}
+\end{figure}
+
+\Cref{fig:struct:ahh} plots the one-input terms against the truth. The quadratic term of the third input is approximated by a few linear pieces, and the linear terms of the fourth and fifth are recovered as lines.
+
+\begin{lstlisting}
+ahh = hk.AdaptiveHingeRegressor(max_terms=21, max_degree=2, n_knots=10).fit(X, y)
+ahh.selected_features_, ahh.feature_importances_
+print(ahh.describe(feature_names))     # the model as a formula
+ahh.anova_table(X)                     # share of the variance by group of inputs
+ahh.component(X, (2,))                 # the term of the third input alone
+ahh.basis_matrix(X)                    # the basis functions evaluated at X
+\end{lstlisting}
+
+A small model prints as a short formula; \code{(x - c)+} stands for $\max(0, x - c)$:
+\begin{lstlisting}[language={}]
+y = +0.582
+    -0.801 * (x - 2.65)+
+    +1.82 * (x - 4.98)+
+\end{lstlisting}
+
+The backward pass refits the model once per term and step, which becomes slow when the forward pass was allowed many terms. With \code{pruning="lasso"} it is replaced by a single Lasso path \cite{tibshirani:1996} over the candidate terms: every support along the path is refitted by least squares and scored by the same GCV. On Friedman's function with up to 31 terms the stepwise variant reaches an error of \hk{struct_step_rmse} in \hk{struct_step_s}~s and the Lasso variant \hk{struct_lasso_rmse} in \hk{struct_lasso_s}~s. At this size the two are close in both respects; the Lasso path is the safer choice when the forward pass is allowed many more terms.
+
+\section{EHH networks}\label{sec:struct:ehh}
+
+The efficient hinging hyperplanes network of Xu and co-authors \cite{xu:2020} arranges the same building blocks as a network with two kinds of nodes. A \emph{source node} is a one-input hinge $\max(0, x_j - \beta)$ with its knot $\beta$ at a quantile of input $j$. An \emph{intermediate node} is the minimum of source nodes of different inputs. The output is a sparse linear combination of the nodes. Where the adaptive model grows its terms one by one, the network generates many candidate nodes at once and lets a sparse regression choose.
+
+\begin{algobox}{EHH network with two-stage structure search}{ehh}
+\KwIn{data; knots per input; number of candidate intermediate nodes}
+create the source nodes: every input at every knot\;
+\textbf{stage 1:} select among the source nodes and a thin random sample of intermediate nodes; the inputs of the selected nodes are the relevant inputs\;
+\textbf{stage 2:} draw intermediate nodes at random among the relevant inputs only; select among all source nodes and these\;
+re-estimate the weights of the selected nodes by least squares\;
+\medskip
+\emph{selection} = one Lasso path; every support is refitted and scored by GCV; then a backward pass removes nodes while the score improves\;
+\end{algobox}
+
+The two stages of \cref{alg:ehh} matter. Intermediate nodes drawn among all inputs are mostly interactions with irrelevant inputs, and they crowd out the useful ones. The first stage finds the inputs that matter, and includes a few interactions so that an input that acts only through an interaction is not missed. The second stage then spends the candidates on the relevant inputs.
+
+\begin{lstlisting}
+ehh = hk.EHHRegressor(n_knots=8, n_intermediate=400, max_degree=2, random_state=0).fit(X, y)
+ehh.nodes_          # selected nodes: tuples of (input, knot) pairs
+ehh.anova_table(feature_names)
+\end{lstlisting}
+
+On Friedman's function the network keeps \hk{ehh_nodes} nodes on the inputs \hk{ehh_inputs}, in \hk{ehh_groups} groups, and reaches an error of \hk{struct_ehh_rmse}. Its table of nodes shows the structure of the generating function: \hk{ehh_x1x2} of the nodes are interactions of the first two inputs, which the function couples through $\sin(\pi x_1 x_2)$, and the third input, which enters as a parabola, has the most one-input nodes. On the sine product, a pure interaction with no one-input effect, the network reaches \hk{ehh_sine_rmse}, the smallest error of all the models in the book on this surface.
+
+\section{PARC: a partition by a piecewise-linear separator}\label{sec:struct:parc}
+
+Bemporad's PARC \cite{bemporad:2023} takes the classical route to piecewise-affine models: cluster the samples, fit a plane in every cluster, and find the boundaries between the clusters. Its boundaries are themselves a hinge construction. With one score $\boldsymbol{\omega}_j\T\vx + \gamma_j$ per region, region $j$ is where its score is the largest of all,
+\begin{equation}\label{eq:struct:parc}
+  \text{region}(\vx) = \arg\max_j \bigl(\boldsymbol{\omega}_j\T\vx + \gamma_j\bigr), \qquad \hat y(\vx) = \vx_e\T\vtheta_{\text{region}(\vx)} ,
+\end{equation}
+so the regions are the polyhedral cells of a max-affine function. The algorithm alternates between the planes, the separator and the assignment of the samples (\cref{alg:parc}).
+
+\begin{algobox}{PARC}{parc}
+\KwIn{data; number of regions $K$; weight $\sigma$ of the separation term}
+assign the samples to $K$ clusters: by clustering local planes fitted through every sample and its neighbours\;
+\Repeat{no sample changes its cluster}{
+  fit a ridge-regression plane $\vtheta_j$ to every cluster\;
+  fit the scores $(\boldsymbol{\omega}_j, \gamma_j)$ to the cluster labels by multinomial logistic regression\;
+  move every sample to the cluster $j$ that minimises
+  $(y - \vx_e\T\vtheta_j)^2 / s^2 + \sigma\bigl(\max_h \mathrm{score}_h(\vx) - \mathrm{score}_j(\vx)\bigr)$\;
+  drop clusters that have become too small\;
+}
+\end{algobox}
+
+The cost in the third step balances two wishes: a sample should be in the cluster whose plane fits it, and it should be on the correct side of the separator. The start deserves a remark. Clustering the inputs, or the inputs with the output, often puts the two sides of a bend in one cluster, from which the alternation does not recover. Fitting a small local plane through every sample and its neighbours and clustering these planes, an idea from the identification of piecewise-affine systems \cite{ferrari:2003}, separates the sides from the start, since samples on the same linear piece have the same local plane.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{structure_parc}
+\caption{PARC with eight regions on the sine-product surface. Left: the regions of the separator with a quarter of the samples. Right: the fitted surface; it is linear inside a region and may jump at a boundary.}\label{fig:struct:parc}
+\end{figure}
+
+\begin{lstlisting}
+parc = hk.PARCRegressor(n_regions=8, sigma=1.0, random_state=0).fit(X, y)
+parc.planes_, parc.separator_      # local models and scores, one row per region
+parc.apply(X_new)                  # the region of every row
+\end{lstlisting}
+
+\Cref{fig:struct:parc} shows the result on the sine product. The error falls from \hk{parc_4} with four regions to \hk{parc_8} with eight and \hk{parc_12} with twelve. The model differs from the others in one respect that the right panel makes visible: the planes of neighbouring regions are fitted separately and need not meet, so the surface can jump at a boundary. For regression this is a drawback against a sum of hinges with the same number of regions. The strength of PARC is the explicit partition, which is what hybrid-system identification and the predictive control of such systems need.
+
+\section{Boosted hinge trees}\label{sec:struct:boost}
+
+The last model gives up the small model for accuracy. A boosted ensemble fits a shallow hinge tree to the data, then another to the residual of the first, and so on, each stage scaled by a learning rate $\nu$:
+\begin{equation}\label{eq:struct:boost}
+  F_0 = \bar y, \qquad F_t(\vx) = F_{t-1}(\vx) + \nu\, T_t(\vx), \qquad T_t \text{ fitted to } y - F_{t-1}(\vx) .
+\end{equation}
+A sum of piecewise-linear functions is piecewise linear, so the ensemble is still a member of the family; in practice it has too many regions to be listed. The stages are fitted with the fast Newton form of the hinge search. With \code{subsample} below one, each stage sees a random part of the data, and with \code{n\_iter\_no\_change} the boosting stops when the training error no longer improves.
+
+\begin{lstlisting}
+boost = hk.HingeBoostingRegressor(n_estimators=100, learning_rate=0.1, max_depth=1,
+                                  subsample=0.8, random_state=0).fit(X, y)
+errors = [hk.rmse(y_test, p) for p in boost.staged_predict(X_test)]   # error after each stage
+\end{lstlisting}
+
+The method \code{staged\_predict} returns the prediction after every stage, which shows how many stages are needed without refitting.
+
+\section{The regression models side by side}\label{sec:struct:compare}
+
+Two synthetic problems show how the models of this and the previous two chapters differ. Each model is fitted once, and \cref{tab:struct:compare} reports its error against the noise-free function. Friedman's function is additive with one interaction; the sine product, $y = 3\sin(x_1)\sin(x_2)$ on the square $[-3,3]^2$, is a pure interaction with four hills and valleys and is one of the synthetic sets of our original study \cite{kenesei:2013}. The cross-validated comparison of all models is in \cref{ch:bench}.
+
+\begin{table}[tbp]\centering\small
+\caption{Test error (RMSE against the noise-free function) of regression models fitted once.}\label{tab:struct:compare}
+\begin{tabular}{lccl}
+\toprule
+Model & Friedman & Sine product & What the result is\\
+\midrule
+Linear regression & \hk{cmp_linear_friedman} & \hk{cmp_linear_sine} & one plane\\
+Hinge tree, depth 3 & \hk{cmp_tree_friedman} & \hk{cmp_tree_sine} & up to 16 local models\\
+Sum of 8 hinges & \hk{cmp_sum_friedman} & \hk{cmp_sum_sine} & continuous, 8 units\\
+Difference of convex, 6 + 6 & \hk{cmp_dc_friedman} & \hk{cmp_dc_sine} & two convex parts\\
+Adaptive hinges & \hk{cmp_ahh_friedman} & \hk{cmp_ahh_sine} & terms by input\\
+EHH network & \hk{struct_ehh_rmse} & \hk{ehh_sine_rmse} & nodes by input\\
+Boosted hinge trees, 100 & \hk{cmp_boost_friedman} & \hk{cmp_boost_sine} & ensemble\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table carries three lessons. Every hinge model reduces the error of the linear model several-fold on Friedman's function with a handful of pieces. The structure of the problem decides the ranking among them: the models built from one-input hinges do best where few inputs matter, and the difference-of-convex model does poorly on the sine product, whose convex and concave parts are both large and cancel. And the EHH network is the most accurate model on both problems while remaining a model that can be printed term by term.
+
+\input{worked/ch05}
+

@@ -1,0 +1,14 @@
+Additive hinge model with 6 hinges on Friedman's function (10 inputs, noise 1.0)
+  the ReLU network gives the same values : yes
+  test RMSE                              : 1.135
+
+At the first test point the units [0, 1, 0, 1, 0, 1] are active; there the model is linear:
+  gradient: [21.39, 2.85, -14.59, 9.84, 5.37, 0.19, 0.22, -0.13, 0.11, 0.54]
+  the training data visit 25 of the 64 possible linear regions
+
+How the units are placed before the fit (test RMSE, seconds)
+  one random start             1.267    0.3 s
+  five random starts           1.165    4.1 s
+  one start from a hinge tree  1.166    1.1 s
+
+For comparison, a hinge tree of depth 3 (8 leaves): 1.228

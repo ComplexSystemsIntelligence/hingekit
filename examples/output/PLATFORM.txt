@@ -1,0 +1,5 @@
+system: Linux x86_64
+python: 3.13.18
+numpy: 2.5.3
+scipy: 1.18.1
+scikit-learn: 1.9.1

@@ -1,0 +1,41 @@
+{
+  "title": "hingekit: hinging hyperplane models from identification to use",
+  "upload_type": "software",
+  "description": "<p><b>hingekit</b> is a Python package for models built from hinging hyperplanes, the maxima and minima of hyperplanes of which the rectified linear unit is a special case. It identifies single hinges by constrained fuzzy c-regression, by the hinge-finding algorithm and its damped Newton form, and to the global optimum by mixed-integer programming; it builds hinging hyperplane trees, sums of hinges, generalised (max-affine and difference-of-convex) and adaptive hinge models, boosted hinge trees and hinge classifiers, all with the scikit-learn interface. Prior knowledge enters as exact linear constraints on the local models. The fitted models can be analysed exactly (linear regions, extrema, monotonicity, continuity), ranked, pruned and merged, and read as Takagi-Sugeno fuzzy rule bases with univariate fuzzy sets. Tools for dynamic systems (NARX models, local ARX analysis, model predictive control) and for deployment (JSON files, ONNX, mixed-integer formulations, drift monitoring, recursive updating, model cards) complete the cycle from identification to use.</p><p>The archive contains the source code, the tests, the example and benchmark scripts with their recorded outputs.</p>",
+  "notes": "Code: MIT License. Documentation: https://complexsystemsintelligence.github.io/hingekit. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the ADVANCED_26 - 157695 project.",
+  "creators": [
+    {
+      "name": "Kenesei, Tamás",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "hinging hyperplanes",
+    "piecewise linear",
+    "ReLU",
+    "regression tree",
+    "interpretability",
+    "fuzzy rule base",
+    "system identification",
+    "model predictive control",
+    "scikit-learn"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.asoc.2012.09.027",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-319-21942-4",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

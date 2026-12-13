@@ -1,0 +1,142 @@
+\chapter{Finding one hinge}\label{ch:hinge}
+\begin{roadmap}
+Everything in the package is built by placing hinges one at a time, so the quality of a model rests on how well a single hinge is found. The chapter explains why the problem is harder than it looks and presents four ways to solve it, each as an algorithm: the classical hinge-finding algorithm, its damped Newton form, fuzzy clustering under a crossing constraint, and a mixed-integer programme that returns the proven optimum. It closes with the options of the default method and a comparison.
+\end{roadmap}
+
+\section{Why the problem is not least squares}\label{sec:hinge:problem}
+
+If we knew which samples belong to which plane, finding the hinge would be two ordinary regressions. If we knew the two planes, assigning the samples would be a comparison. The difficulty is that neither is known, and each depends on the other. The sum of squared errors of the hinge in \cref{eq:intro:hinge},
+\begin{equation}\label{eq:hinge:sse}
+  V(\vtheta_1, \vtheta_2) = \sum_{k=1}^{N} \bigl(y_k - \max(\vx_{e,k}\T\vtheta_1,\, \vx_{e,k}\T\vtheta_2)\bigr)^2 ,
+\end{equation}
+is piecewise quadratic in the parameters: it changes its form each time a sample moves from one plane to the other. It has local minima, and it has flat stretches where a plane has lost all its samples and no longer feels the data.
+
+The four methods of the package differ in how they handle the assignment. Two treat it as crisp, one as fuzzy, and one as a set of binary variables. All of them return the same object, a \code{HingeFit}, whose field \code{hinge} is a \code{HingeFunction} with the two planes in \code{theta} and the kind, \code{"max"} or \code{"min"}; the kind is decided by the data, by trying both and keeping the one with the smaller error.
+
+\section{The hinge-finding algorithm}\label{sec:hinge:hfa}
+
+Breiman's algorithm alternates between the two easy halves of the problem \cite{breiman:1993}. Given the current hinge, the samples are split by the plane that is in force for them; each plane is then refitted by least squares to its own samples; the new planes define a new split. \Cref{alg:hfa} states it. The iteration stops when the split no longer changes.
+
+\begin{algobox}{Hinge-finding algorithm (Breiman)}{hfa}
+\KwIn{samples $(\vx_k, y_k)$; a starting split of the samples into $S_1$, $S_2$}
+\KwOut{planes $\vtheta_1$, $\vtheta_2$}
+\Repeat{the split does not change}{
+  $\vtheta_1 \leftarrow$ least-squares plane through the samples of $S_1$\;
+  $\vtheta_2 \leftarrow$ least-squares plane through the samples of $S_2$\;
+  $S_1 \leftarrow \{k : \vx_{e,k}\T\vtheta_1 \ge \vx_{e,k}\T\vtheta_2\}$, \quad $S_2 \leftarrow$ the other samples\;
+}
+\end{algobox}
+
+The algorithm is fast, since each step is two linear regressions. It fails in two ways. It can cycle between two splits without settling. And a step may move the hinge outside the data, after which one plane has no samples and the iteration cannot continue.
+
+\section{The damped Newton form}\label{sec:hinge:newton}
+
+Pucar and Sj\"oberg showed that \cref{alg:hfa} is Newton's method applied to \cref{eq:hinge:sse} with a step length of one \cite{pucar:1998}. Within a fixed split the criterion is quadratic, so the Newton step from the current parameters $\vtheta$ lands exactly on the least-squares planes $\vtheta^{\mathrm{LS}}$ of that split. The observation explains both failures: a full Newton step on a criterion that is only piecewise quadratic may overshoot. The cure follows from the same observation. The step is shortened until the error decreases (\cref{alg:newton}), and with this change the method converges to a local minimum. The same idea drives the recent hinge regression tree of Li, Lin and Xu, which the authors analyse as a damped Newton method \cite{li:2026}.
+
+\begin{algobox}{Damped Newton step for a hinge}{newton}
+\KwIn{current planes $\vtheta = [\vtheta_1, \vtheta_2]$ with error $V(\vtheta)$}
+$\vtheta^{\mathrm{LS}} \leftarrow$ least-squares planes on the split induced by $\vtheta$\;
+$\lambda \leftarrow 1$\;
+\While{$V\bigl(\vtheta + \lambda(\vtheta^{\mathrm{LS}} - \vtheta)\bigr) \ge V(\vtheta)$ and $\lambda > \lambda_{\min}$}{$\lambda \leftarrow \lambda / 2$\;}
+$\vtheta \leftarrow \vtheta + \lambda(\vtheta^{\mathrm{LS}} - \vtheta)$\;
+\end{algobox}
+
+Both forms are available through one function:
+\begin{lstlisting}
+import hingekit as hk
+fit = hk.fit_hinge_classical(X, y, method="newton", n_init=3, random_state=0)  # or "hfa"
+fit.hinge.theta, fit.hinge.kind     # the two planes (one per row) and "max" or "min"
+fit.rmse, fit.n_iter, fit.converged
+\end{lstlisting}
+The starting splits are random hyperplanes through the data. A small ridge term (\code{ridge}) can regularise the planes, and a hinge is accepted only if each of its planes is in force for at least \code{min\_side} samples; otherwise a single plane is returned.
+
+\section{Fuzzy clustering under a crossing constraint}\label{sec:hinge:fcrm}
+
+The third method replaces the crisp split with a soft one. Fuzzy $c$-regression clustering \cite{hathaway:1993} looks for two linear models and for the degree $\mu_{ik}$ to which sample $k$ belongs to model $i$, by minimising
+\begin{equation}\label{eq:hinge:fcrm}
+  J = \sum_{i=1}^{2}\sum_{k=1}^{N} \mu_{ik}^{m}\,\bigl(y_k - \vx_{e,k}\T\vtheta_i\bigr)^2 , \qquad \mu_{1k} + \mu_{2k} = 1 .
+\end{equation}
+For fixed planes the best memberships have a closed form. With the squared errors $e_{ik} = (y_k - \vx_{e,k}\T\vtheta_i)^2$,
+\begin{equation}\label{eq:hinge:mu}
+  \mu_{ik} = \frac{e_{ik}^{-1/(m-1)}}{e_{1k}^{-1/(m-1)} + e_{2k}^{-1/(m-1)}} .
+\end{equation}
+A sample that both planes describe equally well belongs half to each, so close to the hinge the two planes share their data instead of competing for it. This is what makes the search less sensitive to its starting point.
+
+Two regression models found this way need not form a hinge: nothing forces them to cross inside the data. Our contribution \cite{kenesei:2013} was to add this requirement to the clustering. Let $\mathbf{v}_i = \sum_k \mu_{ik}^m \vx_{e,k} / \sum_k \mu_{ik}^m$ be the centre of cluster $i$. The two centres must lie on opposite sides of the hinge:
+\begin{equation}\label{eq:hinge:crossing}
+  \mathbf{v}_1\T(\vtheta_1 - \vtheta_2) \le 0 , \qquad \mathbf{v}_2\T(\vtheta_1 - \vtheta_2) \ge 0 ,
+\end{equation}
+or the same with both signs reversed. The conditions are linear in the parameters. For fixed memberships, \cref{eq:hinge:fcrm} is quadratic in the parameters, so the two planes are the solution of a small quadratic programme with \cref{eq:hinge:crossing} as constraints. That programme is the entry point for everything in \cref{ch:cons}: any further linear condition on the parameters is added to it as another row.
+
+\begin{algobox}{Hinge identification by constrained fuzzy c-regression}{fcrm}
+\KwIn{samples $(\vx_k, y_k)$; fuzziness $m > 1$; optional constraints $\mA\vtheta \le \mathbf{b}$, $\mA_{\mathrm{eq}}\vtheta = \mathbf{b}_{\mathrm{eq}}$}
+\KwOut{a hinge $(\vtheta_1, \vtheta_2)$ of kind max or min}
+initialise the memberships $\mu_{ik}$ from a two-cluster partition of the data $[\vx_k, y_k]$\;
+\Repeat{no membership changes by more than the tolerance}{
+  compute the cluster centres $\mathbf{v}_1$, $\mathbf{v}_2$\;
+  solve the quadratic programme for $[\vtheta_1, \vtheta_2]$ under \cref{eq:hinge:crossing} in both orientations, with the user constraints; keep the better solution\;
+  update the memberships by \cref{eq:hinge:mu}\;
+}
+decide the kind: the maximum or the minimum of the two planes, whichever has the smaller error\;
+polish: a few steps of \cref{alg:hfa} on the crisp split, kept while the error decreases\;
+\If{a plane is in force for fewer than the minimum number of samples}{return a single plane}
+\end{algobox}
+
+\Cref{alg:fcrm} is the default method of the package. The final polish matters in practice: the clustering locates the hinge, and the crisp steps adjust the planes for the hinge function that is finally used, which is crisp.
+
+\begin{lstlisting}
+fit = hk.fit_hinge(X, y, m=2.0, n_init=3, random_state=0)
+fit.membership         # N x 2: degree of belonging to each plane
+fit.condition          # agreement of fuzzy and crisp split (1 = same)
+\end{lstlisting}
+
+\begin{apibox}{fit\_hinge(X, y, *, m=2.0, n\_init=3, init="gk", estimation="local", orientation="objective", refine\_steps=5, min\_side=None, constraints=None, equality\_constraints=None)}
+\code{m}: fuzziness; values near one approach the crisp split. \code{init}: \code{"gk"} starts from a Gustafson--Kessel clustering of the joint input--output data, \code{"random"} from a random partition. \code{estimation}: \code{"local"} fits each plane to its cluster by weighted least squares; \code{"global"} fits the membership-weighted blend of both planes; \code{"tls"} uses weighted total least squares, for inputs that are noisy as well (without the crossing constraint). \code{orientation}: which of the two orientations of the crossing constraint is kept, by the clustering objective or by the hinge error. \code{refine\_steps}: number of polishing steps, \code{0} to switch them off. \code{min\_side}: smallest number of samples per plane, by default twice the number of parameters of a plane. \code{constraints}, \code{equality\_constraints}: pairs $(\mA, \mathbf{b})$ on the stacked vector $[\vtheta_1, \vtheta_2]$.
+\end{apibox}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.7\textwidth]{hinge_fit}
+\caption{A hinge identified from 300 noisy samples. The two fitted planes cross at $x = \hk{hinge_fcrm_kink}$; the data were generated with a hinge at $0.5$.}\label{fig:hinge:fit}
+\end{figure}
+
+\section{The proven optimum by mixed-integer programming}\label{sec:hinge:global}
+
+All three methods above are local. Roll, Bemporad and Ljung showed that the hinge problem can be solved to the global optimum when the error is measured by absolute values instead of squares \cite{roll:2004}. Write the model as a plane plus signed rectified units, $\hat y_k = \vx_{e,k}\T\vtheta_0 + \sum_j s_j z_{jk}$ with $z_{jk} = \max(0, \vx_{e,k}\T\vw_j)$. A binary variable $\delta_{jk}$ says whether unit $j$ is active at sample $k$, and with a bound $M$ on $|\vx_{e,k}\T\vw_j|$ the maximum becomes four linear inequalities,
+\begin{equation}\label{eq:hinge:bigm}
+\begin{aligned} z_{jk} &\ge 0, & z_{jk} &\ge \vx_{e,k}\T\vw_j,\\ z_{jk} &\le M\delta_{jk}, & z_{jk} &\le \vx_{e,k}\T\vw_j + M(1-\delta_{jk}) . \end{aligned}
+\end{equation}
+The absolute error is bounded by a variable $t_k \ge |y_k - \hat y_k|$, and the objective is $\sum_k t_k$. The result is a mixed-integer linear programme, which the package hands to the HiGHS solver shipped with SciPy.
+
+\begin{lstlisting}
+best = hk.fit_hinges_global(X[:40], y[:40], signs=(1.0,), time_limit=60)
+best.sae, best.optimal, best.gap   # sum of absolute errors; was optimality proven?
+best.linear, best.hinges           # the plane and the hinge directions
+\end{lstlisting}
+
+The argument \code{signs} sets the number of hinges and whether each is added or subtracted; \code{(1.0, -1.0)} is one convex and one concave hinge. The number of binary variables equals the number of samples times the number of hinges, so the method is limited to small problems: tens of samples, a few hinges. Its value is as a reference. On the first 40 samples of \cref{fig:hinge:fit} the proven optimum has a sum of absolute errors of \hk{global_sae}; the hinge found by clustering, which minimises squares, reaches \hk{local_sae} on the same measure. The local method is within about one per cent of the best that any hinge can do, and we know this only because the global answer exists.
+
+\section{The methods compared}\label{sec:hinge:compare}
+
+On clean, well-conditioned data the three local methods agree. For the data of \cref{fig:hinge:fit} each of them places the hinge at \hk{hinge_fcrm_kink} with an error of \hk{hinge_fcrm_rmse}, which is the noise level.
+
+They differ in cost and robustness. \Cref{tab:hinge:methods} repeats the experiment on 100 smaller and noisier samples from a single random start: the clustering finds the hinge every time and is the slowest of the three, the classical forms are an order of magnitude faster and miss it once in a hundred runs. With several restarts, which is the default, the differences in reliability disappear on problems of this size; they return when the hinge is oblique in many inputs and the data are few.
+
+\begin{table}[tbp]\centering\small
+\caption{One hinge found from a single random start on 100 noisy samples of 120 points. Hits: runs out of 100 in which the hinge is within $0.25$ of its true place. The mixed-integer programme returns the proven optimum and takes seconds to minutes.}\label{tab:hinge:methods}
+\begin{tabular}{lccc}
+\toprule
+Method & Hits & Time, ms & Constraints\\
+\midrule
+Fuzzy clustering with crossing constraint & \hk{hits_fcrm} & \hk{ms_fcrm} & yes\\
+Damped Newton & \hk{hits_newton} & \hk{ms_newton} & no\\
+Hinge-finding algorithm & \hk{hits_hfa} & \hk{ms_hfa} & no\\
+Mixed-integer programme & optimum & $>10^3$ & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{worked/ch02}
+
+\begin{summarybox}{Choosing a method for one hinge}
+The fuzzy clustering is the default: it is the most robust and the only one that accepts constraints. The damped Newton form is the choice when speed matters, as in boosting or in deep trees on large data. The mixed-integer programme is for small data and for checking the others.
+\end{summarybox}

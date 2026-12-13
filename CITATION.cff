@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+title: "hingekit: hinging hyperplane models from identification to use"
+message: "If you use this software, please cite the method you use; the main references are listed below."
+type: software
+version: "1.0"
+date-released: "2026-12-12"
+license: MIT
+authors:
+  - family-names: Kenesei
+    given-names: Tamás
+    email: tamas.kenesei@gmail.com
+  - family-names: Abonyi
+    given-names: János
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+preferred-citation:
+  type: article
+  title: "Hinging hyperplane based regression tree identified by fuzzy clustering and its application"
+  authors:
+    - family-names: Kenesei
+      given-names: Tamás
+    - family-names: Abonyi
+      given-names: János
+  journal: "Applied Soft Computing"
+  volume: 13
+  issue: 2
+  start: 782
+  end: 792
+  year: 2013
+  doi: 10.1016/j.asoc.2012.09.027
+references:
+  - type: book
+    title: "Interpretability of Computational Intelligence-Based Regression Models"
+    authors:
+      - family-names: Kenesei
+        given-names: Tamás
+      - family-names: Abonyi
+        given-names: János
+    publisher:
+      name: Springer
+    year: 2015
+    doi: 10.1007/978-3-319-21942-4
+  - type: article
+    title: "Hinging hyperplanes for regression, classification, and function approximation"
+    authors:
+      - family-names: Breiman
+        given-names: Leo
+    journal: "IEEE Transactions on Information Theory"
+    volume: 39
+    issue: 3
+    start: 999
+    end: 1013
+    year: 1993

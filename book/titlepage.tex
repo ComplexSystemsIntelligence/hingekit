@@ -1,0 +1,38 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Hinging\\Hyperplanes\\in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The {\ttfamily hingekit} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}Tam\'as Kenesei\\J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Hinging Hyperplanes in Python. The \texttt{hingekit} toolbox}\\
+Tam\'as Kenesei, J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 Tam\'as Kenesei, J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{hingekit} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/hingekit}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/hingekit}\\
+Installation: \texttt{pip install hingekit}
+
+\bigskip
+\noindent The package builds on the identification of hinging hyperplanes by fuzzy clustering (Kenesei and Abonyi, Applied Soft Computing 13: 782--792, 2013) and on the monograph \emph{Interpretability of Computational Intelligence-Based Regression Models} (Springer, 2015). The research was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the ADVANCED\_26 -- 157695 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result, and every number quoted from a computation, was produced by \texttt{book/build\_figures.py} with the package. The cover shows cuts through a surface fitted by a sum of fourteen hinges; every corner of a line is a place where the cut crosses a hinge.\par}

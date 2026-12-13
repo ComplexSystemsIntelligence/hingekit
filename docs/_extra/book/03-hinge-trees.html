@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 Hinge trees · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/03-hinge-trees.html" />
+<meta property="og:title" content="3 Hinge trees · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/03-hinge-trees.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li class='current'><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 3</span><br/><a id="x5-230003"></a>Hinge trees</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A hinge divides the data into two parts, and each part can be treated as a
+new, smaller problem. Repeating this gives a tree. The chapter describes the
+structure of the tree and how a prediction is made, the growing algorithm with
+its two modes and its stopping rules, how the tree is printed and inspected, and
+how its size is chosen: by pruning a tree that was grown too large, and by
+information criteria.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">3.1   </span> <a id="x5-240003.1"></a>The structure of a hinge tree</h3>
+<!-- l. 8 --><p class="noindent">A hinge tree is a binary tree in which <span class="ec-lmri-10x-x-109">every node holds a hinge </span>[<a id="x5-24001"></a><a href="bibliography.html#cite.0@kenesei:2013">1</a>, <a id="x5-24002"></a><a href="bibliography.html#cite.0@ernst:1998">13</a>]. The hinge
+of a node was fitted to the samples that reached the node. It plays two roles. In
+an inner node it defines the split: the samples for which its first plane is in force
+go to the left child, the others to the right child. In a leaf it is the model: the
+prediction for a sample that ends in the leaf is the value of the leaf’s
+hinge.
+</p>
+<figure class="figure">
+<!-- l. 11 --><p class="noindent"><img alt="Figure 3.1" src="main_web5x.svg"/>
+<a id="x5-24003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1. </span></span><span class="content"><span class="ec-lmr-10">A hinge tree with three leaves. Inner nodes use their hinge to route
+the samples, leaves use theirs to predict. A leaf whose data showed no bend holds
+a single plane.</span>
+</span></figcaption><!-- tex4ht:label?: x5-24003r1  -->
+</figure>
+<!-- l. 23 --><p class="indent">   Figure <a href="#x5-24003r1">3.1</a> shows a tree with three leaves. Two consequences of
+the structure are worth stating. A tree of depth zero is a single
+hinge, so the tree contains the model of chapter <a href="02-finding-one-hinge.html#x4-90002">2</a> as its smallest
+member. And a leaf holds up to two linear models, so a tree with
+<!-- l. 23 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi></math> leaves has
+up to <!-- l. 23 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>L</mi></mrow></math>
+linear regions; a balanced tree of depth three has up to eight leaves and sixteen
+local models.
+</p><!-- l. 25 --><p class="indent">   The tree differs from the familiar regression tree in two respects. Its splits are
+oblique: the boundary is the hinge itself, a hyperplane in any direction, not a
+threshold on one input. And its leaves are piecewise-linear models, so few of them
+are needed.
+</p>
+<figure class="figure">
+<!-- l. 28 --><p class="noindent"><img alt="Figure 3.2" class="exfig" src="figures/tree_panels.png"/> <a id="x5-24004r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2. </span></span><span class="content"><span class="ec-lmr-10">A hinge tree approximating a sine wave. Each panel shows one node
+with the data that reached it and the hinge fitted there; the shading marks the two
+sides of the hinge, which are passed on to the children.</span> </span></figcaption><!-- tex4ht:label?: x5-24004r2  -->
+</figure>
+<!-- l. 32 --><p class="indent">   Figure <a href="#x5-24004r2">3.2</a> follows the construction on a sine wave. The root hinge captures
+the main bend; the left child refines its part with a second hinge, and so on. The
+right child of the root received a nearly straight piece of the curve and stays a
+leaf.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.2   </span> <a id="x5-250003.2"></a>Growing the tree</h3>
+<!-- l. 36 --><p class="noindent">The tree is grown from the root (algorithm <a href="#x5-25001r1">3.1</a>). A node is split when it is
+allowed to be and when splitting helps. Four rules stop the growth of a
+branch: the depth limit is reached; the node’s data showed no bend, so
+its model is a single plane and there is no hinge to split by; one of the
+children would receive fewer than <span class="ec-lmtt-10x-x-109">min_samples_leaf</span> samples; or the
+two children together do not fit their data better than the parent did
+(<span class="ec-lmtt-10x-x-109">require_improvement</span>).
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web6x.svg"/><a id="x5-25001r1"></a><a id="x5-25002r4"></a><a id="x5-25003r1"></a><a id="x5-25004r2"></a><a id="x5-25005r3"></a><a id="x5-25006r4"></a><a id="x5-25007r5"></a><a id="x5-25008r6"></a><a id="x5-25009r7"></a><a id="x5-25010r8"></a><a id="x5-25011r9"></a>
+</p><!-- l. 52 --><p class="indent">   Two growth modes are available. Balanced growth splits every node down to
+the depth limit, level by level. Greedy growth always splits the leaf whose
+                                                                     
+
+                                                                     
+error is the largest, until a given number of leaves exists; it spends the
+leaves where the function is hard, and gives unbalanced trees such as
+the one in fig. <a href="#x5-24004r2">3.2</a>. On the sine-product surface of chapter <a href="13-benchmarks-and-honest-limits.html#x15-14400013">13</a>, with a
+budget of eight leaves, balanced growth reaches a test error of 0.372
+with 8 leaves at depth 3, and greedy growth 0.27 with 8 leaves at depth
+4.
+</p>
+<!-- l. 54 -->
+<pre class="lstlisting" id="listing-17"><span class="label"><a id="x5-25012r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(max_depth=3, min_samples_leaf=20, random_state=0).fit(X, y)</span> 
+</span><span class="label"><a id="x5-25013r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">greedy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(max_depth=6, growth=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">greedy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_leaves=8,</span> 
+</span><span class="label"><a id="x5-25014r3"></a></span><span style="color:#000000">                                  <span class="ec-lmtt-9">random_state=0).fit(X, y)</span> 
+</span><span class="label"><a id="x5-25015r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">predict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X_new</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25016r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">apply</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X_new</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                             </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the leaf of every row</span> 
+</span><span class="label"><a id="x5-25017r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">coef</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">intercept = tree.local_models(X_new)</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the plane in force at each row</span></span></pre>
+<div class="box apibox">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtk-10x-x-109">HingingHyperplaneTree(max_depth=3, *, growth="balanced",
+max_leaves=None, split_criterion="sse", min_samples_leaf=None,
+require_improvement=True, method="fcrm", constraints=None,
+equality_constraints=None, random_state=None, ...)</span>
+</p><!-- l. 64 --><p class="indent"> <span class="ec-lmtt-10x-x-109">max_depth</span>: depth limit; the root alone is depth 0. <span class="ec-lmtt-10x-x-109">growth</span>: <span class="ec-lmtt-10x-x-109">"balanced"</span>
+or <span class="ec-lmtt-10x-x-109">"greedy"</span>. <span class="ec-lmtt-10x-x-109">max_leaves</span>: leaf budget of greedy growth, by default
+<!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mstyle class="text"><mtext>max_depth</mtext></mstyle></mrow></msup></math>.
+<span class="ec-lmtt-10x-x-109">split_criterion</span>: greedy growth splits the leaf with the largest sum of squared
+errors (<span class="ec-lmtt-10x-x-109">"sse"</span>) or the largest RMSE (<span class="ec-lmtt-10x-x-109">"rmse"</span>); the first favours large leaves, the
+second poorly fitted ones. <span class="ec-lmtt-10x-x-109">min_samples_leaf</span>: smallest number of samples
+in a child, by default four times the number of parameters of a plane.
+<span class="ec-lmtt-10x-x-109">require_improvement</span>: keep a split only if it reduces the error. <span class="ec-lmtt-10x-x-109">method</span>: <span class="ec-lmtt-10x-x-109">"fcrm"</span>,
+<span class="ec-lmtt-10x-x-109">"newton"</span> or <span class="ec-lmtt-10x-x-109">"hfa"</span> for the hinge of every node; constraints need <span class="ec-lmtt-10x-x-109">"fcrm"</span>.
+The remaining arguments (<span class="ec-lmtt-10x-x-109">m</span>, <span class="ec-lmtt-10x-x-109">n_init</span>, <span class="ec-lmtt-10x-x-109">init</span>, <span class="ec-lmtt-10x-x-109">estimation</span>, <span class="ec-lmtt-10x-x-109">orientation</span>,
+<span class="ec-lmtt-10x-x-109">refine_steps</span>) are those of <a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference"><span class="ec-lmtt-10x-x-109">fit_hinge</span></a> and are passed to every node. Fitted
+attributes: <span class="ec-lmtt-10x-x-109">tree_</span> (the root), <span class="ec-lmtt-10x-x-109">nodes_</span>, <span class="ec-lmtt-10x-x-109">leaves_</span>, <span class="ec-lmtt-10x-x-109">n_nodes_</span>, <span class="ec-lmtt-10x-x-109">n_leaves_</span>,
+<span class="ec-lmtt-10x-x-109">depth_</span>.
+</p>
+</div>
+<!-- l. 67 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.3   </span> <a id="x5-260003.3"></a>Reading the tree</h3>
+<!-- l. 69 --><p class="noindent">A fitted tree prints itself. The method <span class="ec-lmtt-10x-x-109">describe</span> writes every node with its
+                                                                     
+
+                                                                     
+number of samples, its error, and its two planes, indented by depth; the
+conditions <span class="ec-lmtt-10x-x-109">if h1 &gt;= h2</span> are the routing rules.
+</p>
+<!-- l. 71 -->
+<pre class="lstlisting" id="listing-18"><span class="label"><a id="x5-26001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">node</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0 [N=300, RMSE=0.356, rho=0.83]: y = max(h1, h2)</span> 
+</span><span class="label"><a id="x5-26002r2"></a></span><span style="color:#000000">  <span class="ec-lmtt-9">h1 = -0.388*x +1.08</span> 
+</span><span class="label"><a id="x5-26003r3"></a></span><span style="color:#000000">  <span class="ec-lmtt-9">h2 = +0.836*x -5.29</span> 
+</span><span class="label"><a id="x5-26004r4"></a></span><span style="color:#000000">  <span class="ec-lmtt-9">if h1 &gt;= h2:</span> 
+</span><span class="label"><a id="x5-26005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">node 1 [N=234, RMSE=0.151, rho=1.00]: y = min(h1, h2)</span> 
+</span><span class="label"><a id="x5-26006r6"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">h1 = -0.664*x +2.13</span> 
+</span><span class="label"><a id="x5-26007r7"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">h2 = +0.706*x +0.0973</span> 
+</span><span class="label"><a id="x5-26008r8"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">if h1 &lt;= h2:</span> 
+</span><span class="label"><a id="x5-26009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">node 3 [N=171, RMSE=0.0911, rho=0.95]: y = max(h1, h2)</span> 
+</span><span class="label"><a id="x5-26010r10"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">h1 = -0.805*x +2.51</span> 
+</span><span class="label"><a id="x5-26011r11"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">h2 = +0.041*x -1.16</span> 
+</span><span class="label"><a id="x5-26012r12"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">else:</span> 
+</span><span class="label"><a id="x5-26013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">node 4 [N=63, RMSE=0.0463, rho=0.97]: y = min(h1, h2)</span> 
+</span><span class="label"><a id="x5-26014r14"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">h1 = +0.95*x +0.0102</span> 
+</span><span class="label"><a id="x5-26015r15"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">h2 = +0.49*x +0.33</span> 
+</span><span class="label"><a id="x5-26016r16"></a></span><span style="color:#000000">  <span class="ec-lmtt-9">else:</span> 
+</span><span class="label"><a id="x5-26017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">node 2 [N=66, RMSE=0.0445, rho=0.88]: y = max(h1, h2)</span> 
+</span><span class="label"><a id="x5-26018r18"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">h1 = +0.907*x -5.72</span> 
+</span><span class="label"><a id="x5-26019r19"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">h2 = +0.636*x -4.2</span></span></pre>
+<!-- l. 93 --><p class="indent">   This is the tree of fig. <a href="#x5-24004r2">3.2</a>. The error falls from
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.356</mn></mrow></math> at the root
+to between <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.04</mn></mrow></math>
+and <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.09</mn></mrow></math>
+in the leaves, and the slopes of the leaf planes trace the sine wave: about
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.95</mn></mrow></math> at the start,
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.8</mn></mrow></math> through the
+descent, <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.9</mn></mrow></math>
+at the end. The value <span class="ec-lmtt-10x-x-109">rho</span> compares the sizes of the fuzzy and the crisp split of
+the node; a value near one says that the clustering separated the two sides
+cleanly. The same information is available as a table through <span class="ec-lmtt-10x-x-109">node_table()</span>,
+with one dictionary per node, and the node objects themselves are in
+<span class="ec-lmtt-10x-x-109">nodes_</span>.
+</p><!-- l. 95 --><p class="indent">   In two inputs the regions can be drawn (fig. <a href="#x5-26020r3">3.3</a>). Each region is a polygon
+bounded by the hinges of the inner nodes above it and by the hinge of its own
+leaf.
+</p>
+<figure class="figure">
+<!-- l. 98 --><p class="noindent"><img alt="Figure 3.3" class="exfig" src="figures/tree_regions.png"/> <a id="x5-26020r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3. </span></span><span class="content"><span class="ec-lmr-10">The regions of a hinge tree of depth one in two inputs, drawn by
+</span><a class="api" href="../api/generated/hingekit.plotting.plot_regions_2d.html" title="hingekit.plotting.plot_regions_2d in the API reference"><span class="ec-lmtt-10">plot_regions_2d</span></a><span class="ec-lmr-10">. One linear model holds inside each region.</span> </span></figcaption><!-- tex4ht:label?: x5-26020r3  -->
+</figure>
+<!-- l. 102 --><p class="indent">   One property of the tree should be kept in mind. A hinge is continuous across
+its own boundary, but the children of a node are fitted separately, so the
+model of a tree with more than one leaf can jump at the boundary of an
+inner node. Chapter <a href="08-reading-and-questioning-a-fitted.html#x10-800008">8</a> measures these jumps and chapter <a href="09-the-model-as-a-fuzzy.html#x11-920009">9</a> removes
+them.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.4   </span> <a id="x5-270003.4"></a>Pruning a tree that was grown too large</h3>
+<!-- l. 106 --><p class="noindent">The stopping rules look one step ahead: a split is refused when it does not help at
+once. A better strategy, taken from classification and regression trees [<a id="x5-27001"></a><a href="bibliography.html#cite.0@breiman:1984">14</a>], is to
+grow the tree larger than needed and then cut it back. In a hinge tree the cut has
+a natural meaning. Every inner node already holds a hinge that was fitted to
+its data, so collapsing the node replaces the subtree below it with that
+hinge.
+</p><!-- l. 108 --><p class="indent">   Cost-complexity pruning orders the possible cuts. For an inner node
+<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> with the
+subtree <!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>T</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
+below it, let <!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+be the squared error of the node’s own hinge and
+<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>t</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> the
+summed error of the leaves of the subtree. The quantity </p><table class="equation"><tr><td>
+<!-- l. 109 --><p class="indent">
+</p><!-- l. 109 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-27002r1"></mstyle><!-- endlabel --><mi>α</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>t</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>t</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></mfrac>
+</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 112 --><p class="indent">   is the increase of the training error per leaf saved when
+<!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+is collapsed. Collapsing the node with the smallest
+                                                                     
+
+                                                                     
+<!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>, and
+repeating, gives a nested sequence of subtrees from the full tree down to the
+single hinge of the root (algorithm <a href="#x5-27003r2">3.2</a>). Validation data then choose a member of
+the sequence.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web7x.svg"/><a id="x5-27003r2"></a><a id="x5-27004r5"></a><a id="x5-27005r1"></a><a id="x5-27006r2"></a><a id="x5-27007r3"></a><a id="x5-27008r4"></a><a id="x5-27009r5"></a>
+</p><!-- l. 125 -->
+<pre class="lstlisting" id="listing-19"><span class="label"><a id="x5-27010r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">deep</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(max_depth=5, random_state=0).fit(X_train, y_train)</span> 
+</span><span class="label"><a id="x5-27011r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">path</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.selection.pruning_path.html" title="hingekit.selection.pruning_path in the API reference">pruning_path</a>(deep, X_val, y_val)</span>      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">one row per subtree: alpha, leaves, RMSE</span> 
+</span><span class="label"><a id="x5-27012r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.selection.prune_tree.html" title="hingekit.selection.prune_tree in the API reference">prune_tree</a>(deep, X_val=X_val, y_val=y_val)</span> 
+</span><span class="label"><a id="x5-27013r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">small</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.selection.prune_tree.html" title="hingekit.selection.prune_tree in the API reference">prune_tree</a>(deep, X_val=X_val, y_val=y_val, one_se=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-27014r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">four</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.selection.prune_tree.html" title="hingekit.selection.prune_tree in the API reference">prune_tree</a>(deep, n_leaves=4)</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">or by a number of leaves, or by alpha=...</span></span></pre>
+<figure class="figure">
+<!-- l. 134 --><p class="noindent"><img alt="Figure 3.4" class="exfig" src="figures/size_selection.png"/> <a id="x5-27015r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">Left: validation error along the pruning sequence of a tree grown to
+depth five; the dashed line marks the subtree chosen by the one-standard-error rule.
+Right: cross-validated error of a sum of hinges against the number of hinges, with
+the spread over the folds.</span> </span></figcaption><!-- tex4ht:label?: x5-27015r4  -->
+</figure>
+<!-- l. 138 --><p class="indent">   The left panel of fig. <a href="#x5-27015r4">3.4</a> shows the sequence for a tree with 22 leaves on a
+noisy surface. The validation error is flat over the larger half of the sequence and
+rises steeply once fewer than about ten leaves remain. The subtree with the
+smallest validation error has 17 leaves, the one-standard-error rule keeps 10.
+Table <a href="#x5-27016r1">3.1</a> compares the three trees. The pruned trees predict about as well as the
+full one, with fewer parameters, and the information criterion of the next section
+prefers the smallest.
+</p>
+<div class="table">
+<!-- l. 140 --><p class="indent"> </p><figure class="float">
+<a id="x5-27016r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.1. </span></span><span class="content"><span class="ec-lmr-10">A deep tree and two of its subtrees: test error against the noise-free
+surface,  number  of  parameters,  and  the  Bayesian  information  criterion  on  the
+training data (smaller is better).</span> </span></figcaption><!-- tex4ht:label?: x5-27016r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/><col id="TBL-3-4"/><col id="TBL-3-5"/></colgroup><tr id="TBL-3-1-"><td class="td11" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Tree                           </span></td><td class="td11" id="TBL-3-1-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Leaves  </span></td><td class="td11" id="TBL-3-1-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Test RMSE  </span></td><td class="td11" id="TBL-3-1-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Parameters  </span></td><td class="td11" id="TBL-3-1-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">BIC                                                        </span></td>
+</tr><tr id="TBL-3-2-"><td class="td11" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">As grown                      </span></td><td class="td11" id="TBL-3-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">22     </span></td><td class="td11" id="TBL-3-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.189      </span></td><td class="td11" id="TBL-3-2-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">192       </span></td><td class="td11" id="TBL-3-2-5" style="text-align:center; white-space:nowrap;"> <!-- l. 146 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math><span class="ec-lmr-10">1045  </span></td>
+</tr><tr id="TBL-3-3-"><td class="td11" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Smallest validation error  </span></td><td class="td11" id="TBL-3-3-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">17     </span></td><td class="td11" id="TBL-3-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.182      </span></td><td class="td11" id="TBL-3-3-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">150       </span></td><td class="td11" id="TBL-3-3-5" style="text-align:center; white-space:nowrap;"> <!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math><span class="ec-lmr-10">1322  </span></td>
+</tr><tr id="TBL-3-4-"><td class="td11" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">One-standard-error rule   </span></td><td class="td11" id="TBL-3-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">10     </span></td><td class="td11" id="TBL-3-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.202      </span></td><td class="td11" id="TBL-3-4-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">87        </span></td><td class="td11" id="TBL-3-4-5" style="text-align:center; white-space:nowrap;"> <!-- l. 148 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math><span class="ec-lmr-10">1624  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<h3 class="sectionHead"><span class="titlemark">3.5   </span> <a id="x5-280003.5"></a>Information criteria</h3>
+<!-- l. 155 --><p class="noindent">When no data can be set aside for validation, the size can be judged
+from the training data by a criterion that charges for parameters. With
+<!-- l. 155 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> samples,
+<!-- l. 155 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> parameters and the
+residual sum of squares <!-- l. 155 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="normal"><mi>SSE</mi></mstyle></math>,
+the package reports </p><table class="equation"><tr><td>
+<!-- l. 156 --><p class="indent">
+</p><!-- l. 156 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-28001r2"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mi>AIC</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --> <mfrac><mrow><mstyle mathvariant="normal"><mi>SSE</mi></mstyle></mrow>
+<mrow><mi>N</mi></mrow></mfrac> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>2</mn><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mi>BIC</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --> <mfrac><mrow><mstyle mathvariant="normal"><mi>SSE</mi></mstyle></mrow>
+<mrow><mi>N</mi></mrow></mfrac> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>p</mi><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>N</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mi>GCV</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mstyle mathvariant="normal"><mi>SSE</mi></mstyle><mo class="MathClass-bin" stretchy="false">∕</mo><mi>N</mi></mrow>
+<mrow><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>p</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>N</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<!-- l. 159 --><p class="indent">   A plane in <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>
+inputs counts <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+parameters. A tree counts the planes of its leaves and one boundary for
+each inner node. The criteria apply to every regression model of the
+package, so they also compare a tree with a sum of hinges fitted to the same
+data.
+</p>
+<!-- l. 161 -->
+<pre class="lstlisting" id="listing-20"><span class="label"><a id="x5-28002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.selection.information_criteria.html" title="hingekit.selection.information_criteria in the API reference"><span class="ec-lmtt-9">information_criteria</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">small</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X_train, y_train)</span> 
+</span><span class="label"><a id="x5-28003r2"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">{’n_parameters’: ..., ’rmse’: ..., ’aic’: ..., ’bic’: ..., ’gcv’: ...}</span></span></pre>
+<!-- l. 2 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="worked-example"><span class="titlemark">3.6   </span> <a id="x5-290003.6"></a>Worked example: growing, reading and pruning a hinge tree</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hingekit/blob/gh-pages/notebooks/auto_examples/book/ch03_trees.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch03_trees.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch03_trees.py</code></a></p>
+<!-- l. 4 --><p class="noindent">A hinge tree is fitted to a noisy surface with four hills and valleys. The example
+goes through the choices of chapter <a href="#x5-230003">3</a> in the order in which they come up in
+practice: how deep, which growth mode, which method for the hinges, how to
+read the result, and how to cut it back.
+</p><!-- l. 9 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch03_trees.py</span> of the repository;
+the  <a href="https://complexsystemsintelligence.github.io/hingekit/auto_examples/book/ch03_trees.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs and offers it
+as a notebook.
+</p><!-- l. 11 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.6.1   </span> <a id="x5-300003.6.1"></a>The data</h4>
+<!-- l. 13 --><p class="noindent">The surface is <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+on <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo class="MathClass-open" stretchy="false">[</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow><mrow><mn>2</mn></mrow></msup></math>
+with noise of standard deviation 0.3. One thousand samples are used for fitting,
+500 for validation, and the test error is measured against the noise-free
+surface.
+</p>
+<!-- l. 17 -->
+<pre class="lstlisting" id="listing-21"><span class="label"><a id="x5-30001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">time</span> 
+</span><span class="label"><a id="x5-30002r2"></a></span> 
+<span class="label"><a id="x5-30003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x5-30004r4"></a></span> 
+<span class="label"><a id="x5-30005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit as hk</span> 
+</span><span class="label"><a id="x5-30006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">make_sine_product</span> 
+</span><span class="label"><a id="x5-30007r7"></a></span> 
+<span class="label"><a id="x5-30008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">y = make_sine_product(1500, noise=0.3, random_state=0)</span> 
+</span><span class="label"><a id="x5-30009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X_test</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">y_test = make_sine_product(3000, random_state=1)</span> 
+</span><span class="label"><a id="x5-30010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X_fit</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">y_fit, X_val, y_val = X[:1000], y[:1000], X[1000:], y[1000:]</span></span></pre>
+<!-- l. 30 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.6.2   </span> <a id="x5-310003.6.2"></a>How deep</h4>
+<!-- l. 32 --><p class="noindent">The depth is the main size parameter. The table grows balanced trees of
+depth zero (a single hinge) to five. The training error falls with every
+level. The validation error falls quickly up to depth four and hardly at
+all after it: the fifth level adds seven leaves and gains almost nothing
+on new data. From depth four on, the number of leaves stays below
+<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mi mathvariant="italic">depth</mi></mrow></msup></math>,
+because a node is not split when its data show no bend or when its children
+                                                                     
+
+                                                                     
+would be too small.
+</p>
+<!-- l. 40 -->
+<pre class="lstlisting" id="listing-22"><span class="label"><a id="x5-31001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">depth</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">leaves  train RMSE  validation RMSE  test RMSE"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-31002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">trees</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {}</span> 
+</span><span class="label"><a id="x5-31003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">depth</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x5-31004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">tree = hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(</span> 
+</span><span class="label"><a id="x5-31005r5"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">max_depth=depth, random_state=0</span> 
+</span><span class="label"><a id="x5-31006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(X_fit, y_fit)</span> 
+</span><span class="label"><a id="x5-31007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">trees[depth] = tree</span> 
+</span><span class="label"><a id="x5-31008r8"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-31009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">depth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:5</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{tree.n_leaves_:6d}  {hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(y_fit, tree.predict(X_fit)):10.3f}"</span> 
+</span><span class="label"><a id="x5-31010r10"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(y_val, tree.predict(X_val)):15.3f}  {hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(y_test, tree.predict(X_test)):9.3f}"</span> 
+</span><span class="label"><a id="x5-31011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 53 -->
+<pre class="lstlisting" id="listing-23"><span class="label"><a id="x5-31012r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">depth</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">leaves  train RMSE  validation RMSE  test RMSE</span> 
+</span><span class="label"><a id="x5-31013r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">0       1       1.141            1.144      1.117</span> 
+</span><span class="label"><a id="x5-31014r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">1       2       0.963            0.995      0.946</span> 
+</span><span class="label"><a id="x5-31015r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">2       4       0.808            0.823      0.760</span> 
+</span><span class="label"><a id="x5-31016r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">3       8       0.454            0.484      0.372</span> 
+</span><span class="label"><a id="x5-31017r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">4      15       0.334            0.362      0.215</span> 
+</span><span class="label"><a id="x5-31018r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">5      22       0.306            0.358      0.189</span></span></pre>
+<!-- l. 63 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.6.3   </span> <a id="x5-320003.6.3"></a>Growth mode, leaf size and the method for the hinges</h4>
+<!-- l. 65 --><p class="noindent">The table compares five settings with about eight leaves. Greedy growth spends
+the leaves where the error is largest, goes one level deeper on one side, and is
+clearly more accurate than the balanced tree with the same number of
+leaves; the two criteria for choosing the next leaf agree here. A large
+<span class="ec-lmtt-10x-x-109">min_samples_leaf</span> refuses two of the splits and costs accuracy on this
+surface, which needs small regions; its place is with noisy data and few
+samples. <span class="ec-lmtt-10x-x-109">method="newton"</span> replaces the clustering at every node by the
+damped Newton search. It is eight times faster and, on this surface, also
+more accurate, which makes it the first choice when no constraints are
+needed.
+</p>
+<!-- l. 76 -->
+<pre class="lstlisting" id="listing-24"><span class="label"><a id="x5-32001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-32002r2"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662">                               <span class="ec-lmtt-8x-x-90">leaves depth  test RMSE  time, s"</span> 
+</span><span class="label"><a id="x5-32003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-32004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label, params</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x5-32005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">balanced</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">depth 3"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_depth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">3}),</span> 
+</span><span class="label"><a id="x5-32006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x5-32007r7"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">greedy</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">8 leaves, largest SSE"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-32008r8"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_depth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">6,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">growth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">greedy</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_leaves</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">8},</span> 
+</span><span class="label"><a id="x5-32009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x5-32010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x5-32011r11"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">greedy</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">8 leaves, largest RMSE"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-32012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">{</span> 
+</span><span class="label"><a id="x5-32013r13"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_depth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">6,</span> 
+</span><span class="label"><a id="x5-32014r14"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">growth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">greedy</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-32015r15"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_leaves</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">8,</span> 
+</span><span class="label"><a id="x5-32016r16"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">split_criterion</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rmse</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-32017r17"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">},</span> 
+</span><span class="label"><a id="x5-32018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x5-32019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x5-32020r20"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">balanced</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">depth 3, leaves &gt;= 60"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-32021r21"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_depth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">3,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">min_samples_leaf</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">60},</span> 
+</span><span class="label"><a id="x5-32022r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x5-32023r23"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">balanced</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">depth 3, Newton"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">max_depth</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">3,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">method</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">newton</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">})</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-32024r24"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x5-32025r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">start = time.perf_counter()</span> 
+</span><span class="label"><a id="x5-32026r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">tree = hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(random_state=0, **params).fit(</span> 
+</span><span class="label"><a id="x5-32027r27"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">X_fit, y_fit</span> 
+</span><span class="label"><a id="x5-32028r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x5-32029r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">seconds = time.perf_counter() - start</span> 
+</span><span class="label"><a id="x5-32030r30"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-32031r31"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:36</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{tree.n_leaves_:5d} {tree.depth_:5d}  "</span> 
+</span><span class="label"><a id="x5-32032r32"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hk</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference"><span class="ec-lmtt-8x-x-90">rmse</span></a></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">y_test</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tree.predict(X_test)):9.3f}  {seconds:7.2f}"</span> 
+</span><span class="label"><a id="x5-32033r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 111 -->
+<pre class="lstlisting" id="listing-25"><span class="label"><a id="x5-32034r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#000000">                               <span class="ec-lmtt-8x-x-90">leaves depth  test RMSE  time, s</span> 
+</span><span class="label"><a id="x5-32035r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">balanced</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">depth 3                         8     3      0.372     0.98</span> 
+</span><span class="label"><a id="x5-32036r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">greedy</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">8 leaves, largest SSE             8     4      0.270     0.94</span> 
+</span><span class="label"><a id="x5-32037r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">greedy</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">8 leaves, largest RMSE            8     4      0.270     0.95</span> 
+</span><span class="label"><a id="x5-32038r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">balanced</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">depth 3, leaves &gt;= 60           6     3      0.443     0.77</span> 
+</span><span class="label"><a id="x5-32039r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">balanced</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">depth 3, Newton                 8     3      0.225     0.12</span></span></pre>
+<!-- l. 120 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.6.4   </span> <a id="x5-330003.6.4"></a>Reading the tree</h4>
+<!-- l. 122 --><p class="noindent">A fitted tree is inspected in three ways. <span class="ec-lmtt-10x-x-109">node_table</span> gives one row per node;
+<span class="ec-lmtt-10x-x-109">describe</span> prints the nodes with their planes and routing rules; and for a
+given point <span class="ec-lmtt-10x-x-109">apply</span> names the leaf and <span class="ec-lmtt-10x-x-109">local_models</span> returns the plane
+that produces the prediction. The check at the end confirms that the
+prediction is that plane evaluated at the point. The prediction is still far from
+the true value: four leaves are too few for this surface, as the first table
+showed.
+</p>
+<!-- l. 130 -->
+<pre class="lstlisting" id="listing-26"><span class="label"><a id="x5-33001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= trees[2]</span> 
+</span><span class="label"><a id="x5-33002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">node</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">depth leaf samples  RMSE kind"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-33003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tree.node_table():</span> 
+</span><span class="label"><a id="x5-33004r4"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-33005r5"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">row</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">[’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">node</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’]:4</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{row[’depth’]:5d} {row[’leaf’]!s:5} {row[’n_samples’]:6d} "</span> 
+</span><span class="label"><a id="x5-33006r6"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">row</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">[’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rmse</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’]:5.3</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{row[’kind’]}"</span> 
+</span><span class="label"><a id="x5-33007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x5-33008r8"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x5-33009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">\</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">join</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">describe</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">([</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">splitlines</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[:9])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-33010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">point</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.array([[1.5, 1.5]])</span> 
+</span><span class="label"><a id="x5-33011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">coef</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">intercept = tree.local_models(point)</span> 
+</span><span class="label"><a id="x5-33012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-33013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">\</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">nat</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">(1.5, 1.5): leaf {tree.apply(point)[0]}, local model "</span> 
+</span><span class="label"><a id="x5-33014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">= {coef[0, 0]:+.2f} x1 {coef[0, 1]:+.2f} x2 {intercept[0]:+.2f}"</span> 
+</span><span class="label"><a id="x5-33015r15"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-33016r16"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-33017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">plane</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">at the point {coef[0] @ point[0] + intercept[0]:.3f}, "</span> 
+</span><span class="label"><a id="x5-33018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">prediction</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{tree.predict(point)[0]:.3f}, true value {3 * np.sin(1.5) ** 2:.3f}"</span> 
+</span><span class="label"><a id="x5-33019r19"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 151 -->
+<pre class="lstlisting" id="listing-27"><span class="label"><a id="x5-33020r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">node</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">depth leaf samples  RMSE kind</span> 
+</span><span class="label"><a id="x5-33021r2"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">0     0 False   1000 1.141 max</span> 
+</span><span class="label"><a id="x5-33022r3"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">1     1 False    506 0.951 min</span> 
+</span><span class="label"><a id="x5-33023r4"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">2     1 False    494 0.975 min</span> 
+</span><span class="label"><a id="x5-33024r5"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">3     2 True     249 0.672 min</span> 
+</span><span class="label"><a id="x5-33025r6"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">4     2 True     257 0.597 max</span> 
+</span><span class="label"><a id="x5-33026r7"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">5     2 True     106 0.282 min</span> 
+</span><span class="label"><a id="x5-33027r8"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">6     2 True     388 1.065 min</span> 
+</span><span class="label"><a id="x5-33028r9"></a></span> 
+<span class="label"><a id="x5-33029r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">node</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0 [N=1000, RMSE=1.14, rho=0.98]: y = max(h1, h2)</span> 
+</span><span class="label"><a id="x5-33030r11"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">h1 = +0.75*x1 +0.698*x2 -1.46</span> 
+</span><span class="label"><a id="x5-33031r12"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">h2 = -0.786*x1 -0.768*x2 -1.46</span> 
+</span><span class="label"><a id="x5-33032r13"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">if h1 &gt;= h2:</span> 
+</span><span class="label"><a id="x5-33033r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">node 1 [N=506, RMSE=0.951, rho=0.91]: y = min(h1, h2)</span> 
+</span><span class="label"><a id="x5-33034r15"></a></span><span style="color:#000000">      <span class="ec-lmtt-8x-x-90">h1 = +0.872*x1 -0.309*x2 +0.607</span> 
+</span><span class="label"><a id="x5-33035r16"></a></span><span style="color:#000000">      <span class="ec-lmtt-8x-x-90">h2 = +0.412*x1 +1.05*x2 -0.642</span> 
+</span><span class="label"><a id="x5-33036r17"></a></span><span style="color:#000000">      <span class="ec-lmtt-8x-x-90">if h1 &lt;= h2:</span> 
+</span><span class="label"><a id="x5-33037r18"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">node 3 [N=249, RMSE=0.672, rho=0.83]: y = min(h1, h2)</span> 
+</span><span class="label"><a id="x5-33038r19"></a></span> 
+<span class="label"><a id="x5-33039r20"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">at</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1.5, 1.5): leaf 3, local model y = +1.53 x1 +0.49 x2 -0.75</span> 
+</span><span class="label"><a id="x5-33040r21"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">plane</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">at the point 2.291, prediction 2.291, true value 2.985</span></span></pre>
+<!-- l. 175 --><p class="indent">   The regions of the depth-two tree show how the oblique splits follow the
+diagonal structure of the surface.
+</p>
+<!-- l. 178 -->
+<pre class="lstlisting" id="listing-28"><span class="label"><a id="x5-33041r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
+</span><span class="label"><a id="x5-33042r2"></a></span> 
+<span class="label"><a id="x5-33043r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting</span> 
+</span><span class="label"><a id="x5-33044r4"></a></span> 
+<span class="label"><a id="x5-33045r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.style.html" title="hingekit.plotting.style in the API reference">style</a>():</span> 
+</span><span class="label"><a id="x5-33046r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">fig, ax = plt.subplots(figsize=(4.6, 4.0), layout=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">constrained</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-33047r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.plot_regions_2d.html" title="hingekit.plotting.plot_regions_2d in the API reference">plot_regions_2d</a>(tree, [-3, -3], [3, 3], X=X_fit, ax=ax)</span></span></pre>
+<figure class="figure">
+<!-- l. 188 --><p class="noindent"><img alt="Figure 3.5" class="exfig" src="figures/worked_ch03_1.png"/> <a id="x5-33048r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.5. </span></span><span class="content"><span class="ec-lmr-10">Regions of the tree of depth two, with the leaf of each region. The
+dots are the training samples.</span> </span></figcaption><!-- tex4ht:label?: x5-33048r5  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">3.6.5   </span> <a id="x5-340003.6.5"></a>Pruning</h4>
+<!-- l. 194 --><p class="noindent">The tree of depth five is deliberately too large. <a class="api" href="../api/generated/hingekit.selection.pruning_path.html" title="hingekit.selection.pruning_path in the API reference"><span class="ec-lmtt-10x-x-109">pruning_path</span></a> lists the
+nested subtrees of cost-complexity pruning with their validation error, and
+<a class="api" href="../api/generated/hingekit.selection.prune_tree.html" title="hingekit.selection.prune_tree in the API reference"><span class="ec-lmtt-10x-x-109">prune_tree</span></a> picks one. The validation error is flat from 22 leaves down to
+about ten, so more than half of the tree can be removed at no cost. The
+one-standard-error rule returns the tree with ten leaves; its test error
+is close to that of the best subtree with less than half the parameters,
+and the information criterion, which needs no validation data, prefers
+it.
+</p>
+<!-- l. 202 -->
+<pre class="lstlisting" id="listing-29"><span class="label"><a id="x5-34001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">deep</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= trees[5]</span> 
+</span><span class="label"><a id="x5-34002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">path</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.selection.pruning_path.html" title="hingekit.selection.pruning_path in the API reference">pruning_path</a>(deep, X_val, y_val)</span> 
+</span><span class="label"><a id="x5-34003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">leaves</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[row[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n_leaves</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">path])</span> 
+</span><span class="label"><a id="x5-34004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">validation</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">RMSE:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">row</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rmse</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">3)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">path])</span> 
+</span><span class="label"><a id="x5-34005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.selection.prune_tree.html" title="hingekit.selection.prune_tree in the API reference">prune_tree</a>(deep, X_val=X_val, y_val=y_val)</span> 
+</span><span class="label"><a id="x5-34006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.selection.prune_tree.html" title="hingekit.selection.prune_tree in the API reference">prune_tree</a>(deep, X_val=X_val, y_val=y_val, one_se=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-34007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">\</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">ntree</span></span><span style="color:#008662">             <span class="ec-lmtt-8x-x-90">leaves  test RMSE  parameters      BIC"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-34008r8"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x5-34009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">as</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">grown"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">deep),</span> 
+</span><span class="label"><a id="x5-34010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">subtree"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">best),</span> 
+</span><span class="label"><a id="x5-34011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">one</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">-</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">SE</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">subtree"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">small),</span> 
+</span><span class="label"><a id="x5-34012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x5-34013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">ic = hk.<a class="api" href="../api/generated/hingekit.selection.information_criteria.html" title="hingekit.selection.information_criteria in the API reference">information_criteria</a>(model, X_fit, y_fit)</span> 
+</span><span class="label"><a id="x5-34014r14"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-34015r15"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:15</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{model.n_leaves_:6d}  {hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(y_test, model.predict(X_test)):9.3f}"</span> 
+</span><span class="label"><a id="x5-34016r16"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{ic[’n_parameters’]:10.0f}  {ic[’bic’]:7.0f}"</span> 
+</span><span class="label"><a id="x5-34017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 221 -->
+<pre class="lstlisting" id="listing-30"><span class="label"><a id="x5-34018r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">leaves</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[22, 21, 20, 19, 18, 17, 16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 3, 2, 1]</span> 
+</span><span class="label"><a id="x5-34019r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">validation</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">RMSE: [0.358, 0.356, 0.356, 0.356, 0.356, 0.355, 0.356, 0.358, 0.356, 0.358, 0.36 ...</span> 
+</span><span class="label"><a id="x5-34020r3"></a></span> 
+<span class="label"><a id="x5-34021r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000">             <span class="ec-lmtt-8x-x-90">leaves  test RMSE  parameters      BIC</span> 
+</span><span class="label"><a id="x5-34022r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">as</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">grown             22      0.189         192    -1045</span> 
+</span><span class="label"><a id="x5-34023r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">subtree         17      0.182         150    -1322</span> 
+</span><span class="label"><a id="x5-34024r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">one</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">-</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">SE</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">subtree       10      0.202          87    -1624</span></span></pre>
+<div class="box summarybox">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Working with hinge trees</span>
+</p><!-- l. 169 --><p class="indent">   Grow with <span class="ec-lmtt-10x-x-109">growth="greedy"</span> when the difficulty is unevenly spread. Use
+<span class="ec-lmtt-10x-x-109">method="newton"</span> for speed and the default for constraints. Grow one or two
+levels deeper than seems necessary and prune with validation data; the
+one-standard-error rule gives the smaller, more readable tree. Print the result
+with <span class="ec-lmtt-10x-x-109">describe</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-finding-one-hinge.html'><small>Previous</small>Finding one hinge</a><a class='next' href='04-sums-maxima-and-shared-hinges.html'><small>Next</small>Sums, maxima and shared hinges</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-240003.1'>3.1 The structure of a hinge tree</a></li><li><a href='#x5-250003.2'>3.2 Growing the tree</a></li><li><a href='#x5-260003.3'>3.3 Reading the tree</a></li><li><a href='#x5-270003.4'>3.4 Pruning a tree that was grown too large</a></li><li><a href='#x5-280003.5'>3.5 Information criteria</a></li><li><a href='#x5-290003.6'>3.6 Worked example: growing, reading and pruning a hinge tree</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

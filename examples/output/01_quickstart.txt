@@ -1,0 +1,36 @@
+One hinge identified by constrained fuzzy c-regression
+  type        : max
+  planes      : [[0.805, -0.026], [-1.223, 0.978]]  (slope, intercept)
+  hinge at x  : 0.495  (true 0.5)
+  RMSE        : 0.099  (noise level 0.1)
+  condition   : 1.000  (1 = crisp split agrees with the fuzzy partition)
+
+Tree depth versus accuracy on a surface with four affine pieces
+  depth  leaves  local models  test RMSE
+      0       1             2  0.1165
+      1       2             4  0.0200
+      2       4             7  0.0054
+      3       4             7  0.0054
+
+The depth-1 tree, as text:
+node 0 [N=600, RMSE=0.103, rho=0.97]: y = max(h1, h2)
+  h1 = -1.14*x1 +0.773*x2 +0.585
+  h2 = +0.925*x1 +1.02*x2 +0.0606
+  if h1 >= h2:
+    node 1 [N=360, RMSE=0.0186, rho=0.99]: y = max(h1, h2)
+      h1 = -0.999*x1 +0.504*x2 +0.503
+      h2 = -1.47*x1 +1.51*x2 +0.0173
+  else:
+    node 2 [N=240, RMSE=0.0151, rho=0.98]: y = max(h1, h2)
+      h1 = +0.52*x1 +1.65*x2 -0.214
+      h2 = +0.988*x1 +0.997*x2 +0.00981
+
+Local model at x = [0.02, 0.9]: y = -1.468*x1 +1.507*x2 +0.017
+
+A greedy tree with 3 leaves on 300 noisy samples of one period of a sine wave
+  node  kind      samples  RMSE on its samples
+     0  internal      300  0.179
+     1  internal      235  0.080
+     2  leaf           65  0.026
+     3  leaf          172  0.043
+     4  leaf           63  0.028

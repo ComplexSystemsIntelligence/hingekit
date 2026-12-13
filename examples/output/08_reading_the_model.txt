@@ -1,0 +1,35 @@
+1. Regions
+   the sum of 8 hinges has 28 linear regions in the box; the data visit 27
+   the tree of depth 3 has 16 linear pieces
+
+2. Exact answers
+   largest value in the box : 1.960 at x = [-2.0, -2.0]
+   smallest value in the box: -2.055 at x = [-1.7, 2.0]
+   steepest slope           : 2.24 per unit of input
+   rising in x2 wherever x1 > 0.3: False (smallest local coefficient -0.151)
+   the tree jumps by up to 0.36 at its splits; the sum of hinges has no jumps
+
+3. Which hinges matter
+   hinge 5:  70.8 % of the nonlinear variance
+   hinge 7:  21.8 % of the nonlinear variance
+   hinge 4:   4.3 % of the nonlinear variance
+   hinge 8:   0.8 % of the nonlinear variance
+   hinge 3:   0.8 % of the nonlinear variance
+   hinge 2:   0.3 % of the nonlinear variance
+   hinge 6:   0.7 % of the nonlinear variance
+   hinge 1:   0.1 % of the nonlinear variance
+   test RMSE by number of hinges kept:  8: 0.040  6: 0.088  4: 0.132  2: 0.235
+   merging hinges that make the same split: 2 merged, test RMSE 0.072
+
+4. The tree as fuzzy rules
+   crisp rules reproduce the tree: True
+   test RMSE, crisp tree               : 0.0463
+   test RMSE, soft splits (sharpness 26.0): 0.0438
+   test RMSE, consequents re-estimated : 0.0424
+   largest step along a line: tree 0.120, soft tree 0.001
+   the first gate, as fuzzy sets of single inputs:
+     x1 is high around -0.01 (relevance 0.51)
+     x2 is low  around +0.07 (relevance 0.49)
+   two of the rules:
+     R1: IF (x1 is high (> -0.0091) * x2 is low (< 0.066)) AND (x1 is low (< -0.026) * x2 is low (< -0.097)) AND (x1 is high (> 0.52) * x2 is low (< -0.47)) AND (x1 is high (> -0.42) * x2 is high (> -0.39)) THEN y = -1.1*x1 +0.58*x2 +0.69
+     R2: IF (x1 is high (> -0.0091) * x2 is low (< 0.066)) AND (x1 is low (< -0.026) * x2 is low (< -0.097)) AND (x1 is high (> 0.52) * x2 is low (< -0.47)) AND (x1 is low (< -0.42) * x2 is low (< -0.39)) THEN y = -1.7*x1 +0.052*x2 +0.088

@@ -1,0 +1,23 @@
+Three classes separated by the level lines of a hinge (test accuracy)
+  logistic regression                    0.671
+  decision tree, depth 4                 0.836
+  hinge tree classifier, depth 2         0.912
+  additive hinge classifier, 3 hinges    0.924
+
+The additive classifier is a logistic regression in each of 3 regions.
+  at x = (1.5, 1.0): score of class 2 minus class 0 = +17.51*x1 +19.25*x2 -24.28
+  at x = (-1.5, 1.0): score of class 2 minus class 0 = -1.59*x1 +0.24*x2 +15.21
+  the sign of x1 turns over between the two points: the boundary is bent
+importance of the inputs: [0.54, 0.46]
+
+The hinge tree classifier:
+node 0 [0: 300, 1: 300, 2: 300]: if -0.157*x1 +0.351*x2 -0.202 >= 0
+    node 1 [0: 2, 1: 94, 2: 218]: if +1*x1 +0.525*x2 -0.507 >= 0
+        leaf 3 [0: 1, 1: 43, 2: 97] -> logistic model
+    else
+        leaf 4 [0: 1, 1: 51, 2: 121] -> logistic model
+else
+    node 2 [0: 298, 1: 206, 2: 82]: if +0.911*x1 +0.078*x2 -0.0516 >= 0
+        leaf 5 [0: 187, 1: 70, 2: 56] -> logistic model
+    else
+        leaf 6 [0: 111, 1: 136, 2: 26] -> logistic model

@@ -1,0 +1,195 @@
+\chapter{From a fitted model to a model in use}\label{ch:use}
+\begin{roadmap}
+A model that is used has to be stored, moved to other software, embedded in decisions, watched, and kept up to date. This chapter covers the steps for hinge models: integration with scikit-learn, a readable file format and a model card, export to ONNX, export as mixed-integer constraints for optimisation, monitoring of the inputs, and recursive updating of the local models. A table at the end says which tool works with which model.
+\end{roadmap}
+
+\section{The life cycle of a model}\label{sec:use:cycle}
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[node distance=7mm and 6mm, every node/.style={font=\footnotesize}]
+  \node[block, minimum width=20mm] (fit) {identify\\and select};
+  \node[block, right=of fit, minimum width=20mm] (check) {check\\and document};
+  \node[block, right=of check, minimum width=20mm] (store) {store\\and export};
+  \node[block, right=of store, minimum width=20mm] (use) {predict,\\optimise, control};
+  \node[data, below=of use, minimum width=20mm] (watch) {watch inputs\\and errors};
+  \node[data, below=of store, minimum width=20mm] (update) {update\\the planes};
+  \node[result, below=of fit, minimum width=20mm] (refit) {refit\\the hinges};
+  \draw[arrow] (fit) -- (check);
+  \draw[arrow] (check) -- (store);
+  \draw[arrow] (store) -- (use);
+  \draw[arrow] (use) -- (watch);
+  \draw[arrow] (watch) -- (update);
+  \draw[arrow] (update) -- (store);
+  \draw[arrow] (update) -- (refit);
+  \draw[arrow] (refit) -- (fit);
+\end{tikzpicture}
+\caption{The life cycle of a hinge model and the tools of the package for each step. Small changes of the process are followed by updating the planes; when the data move to regions the model never saw, the hinges are refitted.}\label{fig:use:cycle}
+\end{figure}
+
+\Cref{fig:use:cycle} places the tools of the book in the order in which a model meets them. Identification and the choice of size were the subject of \cref{ch:hinge,ch:tree,ch:sums,ch:struct}; checking uses the exact analysis of \cref{ch:read} and the intervals of \cref{ch:trust}. This chapter covers the remaining boxes.
+
+The lower row of the figure is what distinguishes a model in use from a model in a notebook. Two monitors run beside the model, one on its inputs and one on its errors. Their reports decide between two responses of different weight: a continuous, cheap adjustment of the planes, and a new identification of the hinges, which is the only step that needs a person to look at the result again.
+
+\section{Estimators that fit into scikit-learn}\label{sec:use:sklearn}
+
+Every estimator of the package follows the scikit-learn conventions \cite{pedregosa:2011}. Hyperparameters are constructor arguments, fitted attributes end in an underscore, and \code{fit}, \code{predict} and \code{score} behave as they do elsewhere. The test suite of the package runs the estimator checks of scikit-learn on every estimator. A hinge model can therefore stand in a pipeline after a scaler, be cloned, be tuned by grid search, and be compared with other models by cross-validation:
+
+\begin{lstlisting}
+from sklearn.model_selection import GridSearchCV
+search = GridSearchCV(hk.HingingHyperplaneTree(random_state=0),
+                      {"max_depth": [1, 2, 3], "min_samples_leaf": [10, 20, 40]},
+                      scoring="neg_root_mean_squared_error", cv=5).fit(X, y)
+\end{lstlisting}
+
+The same holds for the dynamic wrappers. A \code{NARXModel} accepts any scikit-learn regressor as its estimator, so a linear model, a hinge model and a gradient-boosting model can be compared as dynamic models with one line changed, as the tables of \cref{ch:dyn} do.
+
+\section{Storing and moving a model}\label{sec:use:store}
+
+A fitted hinge model is a set of planes and a rule for choosing among them, and it is stored as such. \code{save\_model} writes a JSON file that contains the parameters in plain numbers and the version of the package; \code{load\_model} restores an estimator that predicts identically. The file can be read without the package and is safe to exchange, which a pickled Python object is not. The functions \code{to\_dict} and \code{from\_dict} give the same content as a dictionary, for storage in a database or a model registry. The file of a small tree is \hk{json_kb}~kB and begins as follows:
+
+\begin{lstlisting}[language={}]
+{
+ "format": "hingekit-model",
+ "schema": 1,
+ "hingekit_version": "1.0",
+ "type": "HingingHyperplaneTree",
+ "params": {"max_depth": 1, "growth": "balanced", "method": "fcrm", ...},
+ "n_features_in": 2,
+ "feature_names": null,
+ "state": {"nodes": [{"depth": 0, "n_samples": 800, "kind": "min",
+                      "theta": [[-0.809, 0.767, 1.007], [0.862, -0.820, 1.127]],
+                      "rmse": 0.469, "left": 1, "right": 2}, ...]}
+}
+\end{lstlisting}
+
+The \code{schema} number lets later versions of the package read older files, and refuse files written by a newer version than they understand.
+
+For use outside Python the model is exported to ONNX. A hinge model needs only matrix products, maxima, minima and comparisons, all of which are standard operators, so the exported graph runs in any ONNX runtime. The graph computes in single precision; for the tree of the example its predictions differ from those of the Python model by at most \hk{onnx_diff}. Every regression model of the package and the additive classifier can be exported. One caution applies to trees and to PARC: a sample that lies on a boundary within the rounding error of single precision can be routed to the other side, and where the model jumps at that boundary the two predictions differ by the size of the jump.
+
+\begin{lstlisting}
+hk.save_model(tree, "heater.json");  tree2 = hk.load_model("heater.json")
+hk.mlops.to_onnx(tree, "heater.onnx")           # needs the optional onnx package
+print(hk.model_card(tree, X, y, name="Heater model", feature_names=names))
+\end{lstlisting}
+
+The third line produces a model card: a short Markdown document with the type and size of the model, its accuracy, the range of each input in the training data, the importance of each input and the range of its local coefficients, and the limits of the model. It is meant to travel with the file. A card looks like this:
+
+\begin{lstlisting}[language={}]
+# Heater model
+- Model: `HingingHyperplaneTree` (hingekit 1.0), described 2026-12-12
+- Target: y; inputs: x1, x2
+- Linear regions visited by the data: 4
+
+## Performance
+| Data | Samples | RMSE | R2 |
+| training | 800 | 0.1337 | 0.978 |
+
+## Inputs
+| Input | Range in the data | Importance | Local coefficient: min | mean | max |
+| x1 | -1.988 to 1.998 | 0.52 | -1.24 | -0.0152 | 1.34 |
+| x2 | -1.999 to 1.992 | 0.48 | -0.949 | 0.0646 | 0.944 |
+
+## Limits
+- Outside the ranges above the model extrapolates its outermost linear pieces.
+- A region that holds few samples has a local model with little support.
+\end{lstlisting}
+
+With \code{X\_test} and \code{y\_test} the card adds a row for held-out data, and \code{intended\_use} adds a sentence on what the model is for.
+
+\section{The model inside an optimisation problem}\label{sec:use:milp}
+
+Often a model is built to support a decision: which operating point maximises the yield, which load distribution minimises the cost. If the model is piecewise linear, the decision problem can be solved to proven optimality. Each hinge is written with one binary variable and the four inequalities of \cref{eq:hinge:bigm}, with the inputs now as variables and the parameters as constants; the bound $M$ of every hinge is computed from the box of the inputs, so it is as tight as the box allows. A tree is written with one binary variable per linear region, of which exactly one is switched on. The model becomes a set of mixed-integer linear constraints that any solver accepts. The idea is used on a large scale for energy systems, where hinge trees are identified from operating data and passed to an optimiser \cite{kamper:2021}.
+
+\begin{lstlisting}
+from hingekit.mlops import to_milp, optimize_output
+problem = to_milp(net, bounds)        # matrices of the constraints, for any solver
+best = optimize_output(net, bounds, maximize=True)
+limited = optimize_output(net, bounds, maximize=True,
+                          constraints=(np.ones((1, 5)), [2.5]))   # sum of the inputs <= 2.5
+\end{lstlisting}
+
+The object returned by \code{to\_milp} holds the constraint matrix \code{A} with its \code{lower} and \code{upper} sides, the variable bounds \code{lb} and \code{ub}, the vector \code{integrality}, and \code{y\_index}, the position of the model output among the variables; the first \code{n\_features} variables are the inputs. These are the arguments of \code{scipy.optimize.milp} and translate directly to other solvers. For a sum of six hinges in five inputs the formulation has \hk{milp_vars} variables, of which \hk{milp_bin} are binary. The solver finds the maximum of the model on the unit box, \hk{milp_max}, in a fraction of a second, and the value agrees with the maximum computed independently from the region list of \cref{ch:read}. With a budget on the sum of the inputs the best attainable value drops to \hk{milp_limited}. Both numbers are optima of the model. Whether they are attainable in the process depends on how well the model is supported by data at the solution, which is the subject of the next section.
+
+\section{Watching the inputs}\label{sec:use:drift}
+
+A model is valid where it has seen data. For a hinge model this can be made specific, because the training data are distributed over its regions in known proportions. \code{DriftMonitor} stores these proportions and the range of every input. For a new batch of data it reports two things: the share of samples outside the training ranges, where the model extrapolates its outermost planes, and the population stability index between the old and the new distribution over the regions. The index is near zero when the regions are used as before; by a common convention, values above $0.25$ signal a shift that calls for action.
+
+With the shares $p_r$ of the regions in the reference data and $q_r$ in the new data, the index is
+\begin{equation}\label{eq:use:psi}
+  \mathrm{PSI} = \sum_{r} (q_r - p_r)\,\ln\frac{q_r}{p_r} ,
+\end{equation}
+with a small floor on the shares so that an empty region does not make it infinite.
+
+\begin{lstlisting}
+monitor = hk.DriftMonitor(tree, psi_threshold=0.25, margin=0.05).fit(X_train)
+report = monitor.check(X_new)
+report["psi"], report["drift"]                 # the index and the alarm
+report["reference_share"], report["new_share"] # per region; the last entry is "unseen"
+report["out_of_range_share"], report["out_of_range_by_feature"]
+monitor.extrapolation(X_new)                   # per row: is any input outside its range?
+\end{lstlisting}
+
+The \code{margin} widens the training range of every input by a fraction of its width before a sample counts as outside. The entry \code{unseen\_share} is the share of new samples in regions that held no training data at all, the most direct sign that the model is asked about something it never saw.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{use_monitoring}
+\caption{Left: the share of samples in each region of a tree for the training data and for a batch in which one input has shifted. Right: prediction error on a process whose gain drifts, for the model as fitted and for the same model with recursive updating of its local models.}\label{fig:use:monitor}
+\end{figure}
+
+On data from the same source as the training set the index is \hk{psi_same}. After a shift in one input it is \hk{psi_moved}, and \hk{outside_moved} per cent of the samples lie outside the training range (\cref{fig:use:monitor}, left). The bar chart shows what an index alone cannot: which local models now carry the load, and whether they are ones that the training data supported well.
+
+\section{Following a process that changes}\label{sec:use:rls}
+
+Processes age: catalysts deactivate, heat exchangers foul. Refitting the whole model for every change is neither necessary nor safe. A change of this kind usually alters the gains and offsets and leaves the structure of the nonlinearity in place. In a hinge model the structure is in the hinges and the gains are in the planes, so the two can be treated separately. \code{RecursiveUpdater} keeps the hinges fixed and updates the plane of each region by recursive least squares with a forgetting factor, using only the samples that fall into that region.
+
+\begin{algobox}{Recursive update of the local planes}{rls}
+\KwIn{model with fixed hinges; forgetting factor $\lambda$; a new sample $(\vx, y)$}
+find the region of $\vx$; let $\vtheta$ be its plane and $\mathbf{P}$ its covariance matrix\;
+$e \leftarrow y - \vx_e\T\vtheta$\;
+$\mathbf{k} \leftarrow \mathbf{P}\vx_e / (\lambda + \vx_e\T\mathbf{P}\vx_e)$\;
+$\vtheta \leftarrow \vtheta + \mathbf{k}\,e$\;
+$\mathbf{P} \leftarrow (\mathbf{P} - \mathbf{k}\,\vx_e\T\mathbf{P}) / \lambda$\;
+\end{algobox}
+
+\Cref{alg:rls} is recursive least squares with exponential forgetting, run separately for every region. A forgetting factor $\lambda$ slightly below one weights a sample that is $n$ steps old by $\lambda^n$; $\lambda = 0.995$ gives a memory of about 200 samples. For a tree a sample updates the plane of its region. For a sum of hinges the positions of the hinges are frozen, and one filter updates the linear part and the amplitude of every hinge.
+
+\begin{lstlisting}
+updater = hk.RecursiveUpdater(tree, forgetting=0.995, X_reference=X_train)
+for X_batch, y_batch in stream:
+    y_hat = tree.predict(X_batch)       # use the model first
+    updater.partial_fit(X_batch, y_batch)
+\end{lstlisting}
+
+In the experiment of \cref{fig:use:monitor} (right) the gain of the process grows by forty per cent over the stream. The error of the fixed model rises steadily to \hk{rls_fixed_end}; the updated model ends at \hk{rls_follow_end}. Each update is a rank-one operation on a small matrix, cheap enough for every sampling instant. Together with the drift monitor it makes a simple policy: update the planes continuously, and refit the hinges when the monitor reports that the data have moved to regions the model never knew.
+
+\section{Which tool works with which model}\label{sec:use:matrix}
+
+Not every tool applies to every model, and \cref{tab:use:matrix} states the limits. Constraints enter through the quadratic programme of the clustering, so they exist for single hinges and for trees only. An exact list of regions needs a model whose boundaries are hyperplanes that can be enumerated. The mixed-integer formulation and the recursive update are written for the two models that are used most in control and optimisation.
+
+ The tools that need only \code{local\_models}, namely sensitivities, drift and error monitoring, conformal intervals, the model card, the NARX wrapper and the controller, work with every model in the table.
+
+\begin{table}[tbp]\centering\small
+\caption{Support of the model-specific tools. C: constraints at identification; R: exact list of regions; F: fuzzy rule base; J: JSON file; O: ONNX export; M: mixed-integer export; U: recursive update.}\label{tab:use:matrix}
+\begin{tabular}{lccccccc}
+\toprule
+Model & C & R & F & J & O & M & U\\
+\midrule
+Hinge tree & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$\\
+Sum of hinges &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$\\
+Max-affine, DC, generalised &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & \\
+Adaptive hinges &  &  &  & $\bullet$ & $\bullet$ &  & \\
+EHH network &  &  &  & $\bullet$ & $\bullet$ &  & \\
+PARC &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & \\
+Shared hinges, several outputs &  &  &  & $\bullet$ & $\bullet$ &  & \\
+Boosted hinge trees &  &  &  & $\bullet$ & $\bullet$ &  & \\
+Additive hinge classifier &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & \\
+Hinge tree classifier &  &  &  & $\bullet$ &  &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{worked/ch12}
+
+\begin{summarybox}{A model in use}
+Store with \code{save\_model} and document with \code{model\_card}. Export with \code{to\_onnx} for other runtimes and with \code{to\_milp} for optimisers. Watch the inputs with \code{DriftMonitor} and the errors with \code{PerformanceMonitor}. Follow slow changes with \code{RecursiveUpdater}; refit when the monitors report that the data have left the regions the model knows.
+\end{summarybox}

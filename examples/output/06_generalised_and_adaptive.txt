@@ -1,0 +1,24 @@
+1. A convex cost curve: energy use against load and ambient temperature
+   max-affine, 3 planes      test RMSE 0.0038  (convex everywhere)
+   sum of 3 hinges           test RMSE 0.0099  (no shape guaranteed)
+   plane: +0.05*load +0.01*temp +0.19
+   plane: +1.01*load -0.01*temp -0.10
+   plane: +2.50*load +0.60*temp -1.20
+
+2. A surface that is neither convex nor concave: y = 3 sin(x1) sin(x2)
+   max-affine, 8 planes         test RMSE 1.275
+   difference of convex, 8 + 8  test RMSE 0.724
+   sum of 16 hinges             test RMSE 0.088
+   hinge tree, depth 4          test RMSE 0.211
+   60 boosted hinges            test RMSE 0.613
+
+3. Ten inputs, five of them irrelevant (Friedman's function)
+   adaptive hinge model: 17 basis functions, inputs used: [1, 2, 3, 4, 5]
+   RMSE to the noise-free function: 0.506
+   the model by groups of inputs (standard deviation of each part):
+     x2         2 terms   3.15
+     x4         2 terms   2.98
+     x1         2 terms   2.19
+     x1 and x2  6 terms   2.01
+     x5         1 terms   1.53
+     x3         3 terms   1.47

@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper,twoside,openany]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{December 2026}
+\newcommand{\hk}[1]{\csname hk@#1\endcsname}
+\input{numbers}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Hinging Hyperplanes in Python},pdfauthor={Tam\'as Kenesei, J\'anos Abonyi},pdfsubject={The hingekit toolbox},pdfkeywords={hinging hyperplanes, piecewise linear models, ReLU, regression tree, interpretability, fuzzy rule base, system identification, model predictive control, Python}}
+\begin{document}
+\pagenumbering{alph}
+\IfFileExists{cover/cover.pdf}{\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}\cleardoublepage}{}
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_one_hinge}
+\input{chapters/03_trees}
+\input{chapters/04_sums}
+\input{chapters/05_structure}
+\input{chapters/06_constraints}
+\input{chapters/07_classification}
+\input{chapters/08_reading}
+\input{chapters/09_fuzzy}
+\input{chapters/10_dynamics}
+\input{chapters/11_trust}
+\input{chapters/12_use}
+\input{chapters/13_benchmarks}
+\appendix
+\input{chapters/A_software}
+\input{chapters/B_api}
+\input{chapters/C_processes}
+\input{chapters/D_reference}
+\backmatter
+\fcbibliography
+\IfFileExists{cover/cover.pdf}{\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}}{}
+\end{document}

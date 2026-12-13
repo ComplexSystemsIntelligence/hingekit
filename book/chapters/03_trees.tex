@@ -1,0 +1,170 @@
+\chapter{Hinge trees}\label{ch:tree}
+\begin{roadmap}
+A hinge divides the data into two parts, and each part can be treated as a new, smaller problem. Repeating this gives a tree. The chapter describes the structure of the tree and how a prediction is made, the growing algorithm with its two modes and its stopping rules, how the tree is printed and inspected, and how its size is chosen: by pruning a tree that was grown too large, and by information criteria.
+\end{roadmap}
+
+\section{The structure of a hinge tree}\label{sec:tree:structure}
+
+A hinge tree is a binary tree in which \emph{every node holds a hinge} \cite{ernst:1998,kenesei:2013}. The hinge of a node was fitted to the samples that reached the node. It plays two roles. In an inner node it defines the split: the samples for which its first plane is in force go to the left child, the others to the right child. In a leaf it is the model: the prediction for a sample that ends in the leaf is the value of the leaf's hinge.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[level distance=13mm, sibling distance=42mm,
+  every node/.style={font=\footnotesize}, edge from parent/.style={draw=fcgray, thick},
+  level 2/.style={sibling distance=22mm}]
+  \node[block] {node 0\\hinge on all data}
+    child {node[block] {node 1\\hinge on side 1}
+      child {node[result] {node 3\\leaf}}
+      child {node[result] {node 4\\leaf}}}
+    child {node[result] {node 2\\leaf: its hinge\\is the model}};
+\end{tikzpicture}
+\caption{A hinge tree with three leaves. Inner nodes use their hinge to route the samples, leaves use theirs to predict. A leaf whose data showed no bend holds a single plane.}\label{fig:tree:structure}
+\end{figure}
+
+\Cref{fig:tree:structure} shows a tree with three leaves. Two consequences of the structure are worth stating. A tree of depth zero is a single hinge, so the tree contains the model of \cref{ch:hinge} as its smallest member. And a leaf holds up to two linear models, so a tree with $L$ leaves has up to $2L$ linear regions; a balanced tree of depth three has up to eight leaves and sixteen local models.
+
+The tree differs from the familiar regression tree in two respects. Its splits are oblique: the boundary is the hinge itself, a hyperplane in any direction, not a threshold on one input. And its leaves are piecewise-linear models, so few of them are needed.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{tree_panels}
+\caption{A hinge tree approximating a sine wave. Each panel shows one node with the data that reached it and the hinge fitted there; the shading marks the two sides of the hinge, which are passed on to the children.}\label{fig:tree:panels}
+\end{figure}
+
+\Cref{fig:tree:panels} follows the construction on a sine wave. The root hinge captures the main bend; the left child refines its part with a second hinge, and so on. The right child of the root received a nearly straight piece of the curve and stays a leaf.
+
+\section{Growing the tree}\label{sec:tree:grow}
+
+The tree is grown from the root (\cref{alg:tree}). A node is split when it is allowed to be and when splitting helps. Four rules stop the growth of a branch: the depth limit is reached; the node's data showed no bend, so its model is a single plane and there is no hinge to split by; one of the children would receive fewer than \code{min\_samples\_leaf} samples; or the two children together do not fit their data better than the parent did (\code{require\_improvement}).
+
+\begin{algobox}{Growing a hinge tree}{tree}
+\KwIn{data; depth limit; leaf budget; smallest leaf size}
+fit a hinge to all data: this is the root\;
+put the root on the list of open leaves\;
+\While{the list is not empty and the leaf budget is not used up}{
+  take a leaf from the list: the first one (balanced growth), or the one with the largest error (greedy growth)\;
+  \If{the leaf may be split by the four rules}{
+    send its samples to the two sides of its hinge\;
+    fit a hinge to each side by \cref{alg:fcrm}, or by \cref{alg:newton}\;
+    \If{the children together have a smaller squared error than the leaf}{attach them and put them on the list}
+  }
+}
+\end{algobox}
+
+Two growth modes are available. Balanced growth splits every node down to the depth limit, level by level. Greedy growth always splits the leaf whose error is the largest, until a given number of leaves exists; it spends the leaves where the function is hard, and gives unbalanced trees such as the one in \cref{fig:tree:panels}. On the sine-product surface of \cref{ch:bench}, with a budget of eight leaves, balanced growth reaches a test error of \hk{grow_balanced_rmse} with \hk{grow_balanced_leaves} leaves at depth \hk{grow_balanced_depth}, and greedy growth \hk{grow_greedy_rmse} with \hk{grow_greedy_leaves} leaves at depth \hk{grow_greedy_depth}.
+
+\begin{lstlisting}
+tree = hk.HingingHyperplaneTree(max_depth=3, min_samples_leaf=20, random_state=0).fit(X, y)
+greedy = hk.HingingHyperplaneTree(max_depth=6, growth="greedy", max_leaves=8,
+                                  random_state=0).fit(X, y)
+tree.predict(X_new)
+tree.apply(X_new)                             # the leaf of every row
+coef, intercept = tree.local_models(X_new)    # the plane in force at each row
+\end{lstlisting}
+
+\begin{apibox}{HingingHyperplaneTree(max\_depth=3, *, growth="balanced", max\_leaves=None, split\_criterion="sse", min\_samples\_leaf=None, require\_improvement=True, method="fcrm", constraints=None, equality\_constraints=None, random\_state=None, ...)}
+\code{max\_depth}: depth limit; the root alone is depth 0. \code{growth}: \code{"balanced"} or \code{"greedy"}. \code{max\_leaves}: leaf budget of greedy growth, by default $2^{\text{max\_depth}}$. \code{split\_criterion}: greedy growth splits the leaf with the largest sum of squared errors (\code{"sse"}) or the largest RMSE (\code{"rmse"}); the first favours large leaves, the second poorly fitted ones. \code{min\_samples\_leaf}: smallest number of samples in a child, by default four times the number of parameters of a plane. \code{require\_improvement}: keep a split only if it reduces the error. \code{method}: \code{"fcrm"}, \code{"newton"} or \code{"hfa"} for the hinge of every node; constraints need \code{"fcrm"}. The remaining arguments (\code{m}, \code{n\_init}, \code{init}, \code{estimation}, \code{orientation}, \code{refine\_steps}) are those of \code{fit\_hinge} and are passed to every node. Fitted attributes: \code{tree\_} (the root), \code{nodes\_}, \code{leaves\_}, \code{n\_nodes\_}, \code{n\_leaves\_}, \code{depth\_}.
+\end{apibox}
+
+\section{Reading the tree}\label{sec:tree:read}
+
+A fitted tree prints itself. The method \code{describe} writes every node with its number of samples, its error, and its two planes, indented by depth; the conditions \code{if h1 >= h2} are the routing rules.
+
+\begin{lstlisting}[language={}]
+node 0 [N=300, RMSE=0.356, rho=0.83]: y = max(h1, h2)
+  h1 = -0.388*x +1.08
+  h2 = +0.836*x -5.29
+  if h1 >= h2:
+    node 1 [N=234, RMSE=0.151, rho=1.00]: y = min(h1, h2)
+      h1 = -0.664*x +2.13
+      h2 = +0.706*x +0.0973
+      if h1 <= h2:
+        node 3 [N=171, RMSE=0.0911, rho=0.95]: y = max(h1, h2)
+          h1 = -0.805*x +2.51
+          h2 = +0.041*x -1.16
+      else:
+        node 4 [N=63, RMSE=0.0463, rho=0.97]: y = min(h1, h2)
+          h1 = +0.95*x +0.0102
+          h2 = +0.49*x +0.33
+  else:
+    node 2 [N=66, RMSE=0.0445, rho=0.88]: y = max(h1, h2)
+      h1 = +0.907*x -5.72
+      h2 = +0.636*x -4.2
+\end{lstlisting}
+
+This is the tree of \cref{fig:tree:panels}. The error falls from $0.356$ at the root to between $0.04$ and $0.09$ in the leaves, and the slopes of the leaf planes trace the sine wave: about $0.95$ at the start, $-0.8$ through the descent, $0.9$ at the end. The value \code{rho} compares the sizes of the fuzzy and the crisp split of the node; a value near one says that the clustering separated the two sides cleanly. The same information is available as a table through \code{node\_table()}, with one dictionary per node, and the node objects themselves are in \code{nodes\_}.
+
+In two inputs the regions can be drawn (\cref{fig:tree:regions}). Each region is a polygon bounded by the hinges of the inner nodes above it and by the hinge of its own leaf.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.55\textwidth]{tree_regions}
+\caption{The regions of a hinge tree of depth one in two inputs, drawn by \code{plot\_regions\_2d}. One linear model holds inside each region.}\label{fig:tree:regions}
+\end{figure}
+
+One property of the tree should be kept in mind. A hinge is continuous across its own boundary, but the children of a node are fitted separately, so the model of a tree with more than one leaf can jump at the boundary of an inner node. \Cref{ch:read} measures these jumps and \cref{ch:fuzzy} removes them.
+
+\section{Pruning a tree that was grown too large}\label{sec:tree:prune}
+
+The stopping rules look one step ahead: a split is refused when it does not help at once. A better strategy, taken from classification and regression trees \cite{breiman:1984}, is to grow the tree larger than needed and then cut it back. In a hinge tree the cut has a natural meaning. Every inner node already holds a hinge that was fitted to its data, so collapsing the node replaces the subtree below it with that hinge.
+
+Cost-complexity pruning orders the possible cuts. For an inner node $t$ with the subtree $T_t$ below it, let $R(t)$ be the squared error of the node's own hinge and $R(T_t)$ the summed error of the leaves of the subtree. The quantity
+\begin{equation}\label{eq:tree:alpha}
+  \alpha(t) = \frac{R(t) - R(T_t)}{|T_t| - 1}
+\end{equation}
+is the increase of the training error per leaf saved when $t$ is collapsed. Collapsing the node with the smallest $\alpha$, and repeating, gives a nested sequence of subtrees from the full tree down to the single hinge of the root (\cref{alg:prune}). Validation data then choose a member of the sequence.
+
+\begin{algobox}{Pruning a hinge tree}{prune}
+\KwIn{a fitted tree; validation data}
+\KwOut{a subtree}
+\While{the tree has an inner node}{
+  compute $\alpha(t)$ of \cref{eq:tree:alpha} for every inner node\;
+  collapse the node with the smallest $\alpha$: its own hinge becomes the model of a leaf\;
+  record the subtree and its validation error\;
+}
+return the subtree with the smallest validation error, or the smallest subtree whose error is within one standard error of it\;
+\end{algobox}
+
+\begin{lstlisting}
+deep = hk.HingingHyperplaneTree(max_depth=5, random_state=0).fit(X_train, y_train)
+path = hk.pruning_path(deep, X_val, y_val)      # one row per subtree: alpha, leaves, RMSE
+best = hk.prune_tree(deep, X_val=X_val, y_val=y_val)
+small = hk.prune_tree(deep, X_val=X_val, y_val=y_val, one_se=True)
+four = hk.prune_tree(deep, n_leaves=4)          # or by a number of leaves, or by alpha=...
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{size_selection}
+\caption{Left: validation error along the pruning sequence of a tree grown to depth five; the dashed line marks the subtree chosen by the one-standard-error rule. Right: cross-validated error of a sum of hinges against the number of hinges, with the spread over the folds.}\label{fig:tree:size}
+\end{figure}
+
+The left panel of \cref{fig:tree:size} shows the sequence for a tree with \hk{prune_full_leaves} leaves on a noisy surface. The validation error is flat over the larger half of the sequence and rises steeply once fewer than about ten leaves remain. The subtree with the smallest validation error has \hk{prune_best_leaves} leaves, the one-standard-error rule keeps \hk{prune_onese_leaves}. \Cref{tab:tree:prune} compares the three trees. The pruned trees predict about as well as the full one, with fewer parameters, and the information criterion of the next section prefers the smallest.
+
+\begin{table}[tbp]\centering\small
+\caption{A deep tree and two of its subtrees: test error against the noise-free surface, number of parameters, and the Bayesian information criterion on the training data (smaller is better).}\label{tab:tree:prune}
+\begin{tabular}{lcccc}
+\toprule
+Tree & Leaves & Test RMSE & Parameters & BIC\\
+\midrule
+As grown & \hk{prune_full_leaves} & \hk{prune_full_rmse} & \hk{prune_full_params} & \hk{prune_full_bic}\\
+Smallest validation error & \hk{prune_best_leaves} & \hk{prune_best_rmse} & \hk{prune_best_params} & \hk{prune_best_bic}\\
+One-standard-error rule & \hk{prune_onese_leaves} & \hk{prune_onese_rmse} & \hk{prune_onese_params} & \hk{prune_onese_bic}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Information criteria}\label{sec:tree:ic}
+
+When no data can be set aside for validation, the size can be judged from the training data by a criterion that charges for parameters. With $N$ samples, $p$ parameters and the residual sum of squares $\mathrm{SSE}$, the package reports
+\begin{equation}\label{eq:tree:ic}
+  \mathrm{AIC} = N\ln\frac{\mathrm{SSE}}{N} + 2p, \qquad \mathrm{BIC} = N\ln\frac{\mathrm{SSE}}{N} + p\ln N, \qquad \mathrm{GCV} = \frac{\mathrm{SSE}/N}{(1 - p/N)^2} .
+\end{equation}
+A plane in $d$ inputs counts $d+1$ parameters. A tree counts the planes of its leaves and one boundary for each inner node. The criteria apply to every regression model of the package, so they also compare a tree with a sum of hinges fitted to the same data.
+
+\begin{lstlisting}
+hk.information_criteria(small, X_train, y_train)
+# {'n_parameters': ..., 'rmse': ..., 'aic': ..., 'bic': ..., 'gcv': ...}
+\end{lstlisting}
+
+\input{worked/ch03}
+
+\begin{summarybox}{Working with hinge trees}
+Grow with \code{growth="greedy"} when the difficulty is unevenly spread. Use \code{method="newton"} for speed and the default for constraints. Grow one or two levels deeper than seems necessary and prune with validation data; the one-standard-error rule gives the smaller, more readable tree. Print the result with \code{describe}.
+\end{summarybox}

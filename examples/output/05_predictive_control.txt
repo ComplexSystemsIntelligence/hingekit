@@ -1,0 +1,6 @@
+SSE: sum of squared tracking errors.  CE: sum of squared input moves.
+Overshoot above the 34 degree setpoint, undershoot below the 16 degree one.
+Model in the controller            SSE      CE    over   under
+Linear model                       700    0.83    0.71    0.78
+Hinge tree, 4 local models         679    0.88    0.33    0.19
+Hinge tree, shared dynamics        702    0.85    0.13    0.19

@@ -1,0 +1,65 @@
+\chapter{Classification with hinges}\label{ch:class}
+\begin{roadmap}
+Breiman proposed hinges for classification as well as for regression. This chapter builds two classifiers on that idea, one from a sum of hinges and one from a tree, and shows on a three-class example how a few hinges produce decision boundaries that a linear classifier cannot.
+\end{roadmap}
+
+\section{From a regression surface to class scores}\label{sec:class:idea}
+
+A linear classifier computes one score per class as a linear function of the inputs, and passes the scores through the softmax function to obtain probabilities. Its decision boundaries are hyperplanes. Replacing the linear scores with piecewise-linear ones keeps everything else in place and lets the boundaries bend.
+
+The additive hinge classifier does this with shared hinges. A set of $K$ hinges $\max(0, \vx_e\T\vw_j)$ is computed once, and each class score is a linear combination of the inputs and of these $K$ values,
+\begin{equation}\label{eq:class:score}
+  g_c(\vx) = \vx_e\T\vtheta_c + \sum_{j=1}^{K} v_{cj}\max\bigl(0, \vx_e\T\vw_j\bigr), \qquad P(c \mid \vx) = \frac{\exp g_c(\vx)}{\sum_{c'} \exp g_{c'}(\vx)} .
+\end{equation}
+The parameters minimise the cross-entropy $-\sum_k \ln P(c_k \mid \vx_k)$ plus a small penalty \code{alpha} on the weights. The model is a small rectified-linear network with a direct linear path, and it is trained with a quasi-Newton method. Inside each region of the hinges the scores are linear, so the classifier is locally a logistic regression, and its local coefficients can be read as such.
+
+The hinge tree classifier takes the other route, in two steps. It first fits a hinge tree to the class indicators, coded as numbers, which divides the input space into regions along the directions in which the classes change. It then fits a logistic model in each leaf, with the regularisation \code{C}; a leaf that holds one class only predicts that class. Its \code{describe} method prints the tree, and \code{apply} returns the leaf of each sample.
+
+\begin{lstlisting}
+clf = hk.AdditiveHingeClassifier(n_hinges=3, random_state=0).fit(X, y)
+clf.predict_proba(X_new)
+clf.active(X_new)          # which hinges are active at each row
+tree_clf = hk.HingeTreeClassifier(max_depth=2, random_state=0).fit(X, y)
+\end{lstlisting}
+
+Both follow the scikit-learn conventions for classifiers, with \code{classes\_}, \code{predict} and \code{predict\_proba}, and work in pipelines, cross-validation and grid search; the additive classifier also has \code{decision\_function}, which returns the scores of \cref{eq:class:score}.
+
+\section{Three classes with bent boundaries}\label{sec:class:example}
+
+The example has two inputs and three classes. The classes are cut from the level lines of a hinge, so the boundaries between them are bent lines, and noise blurs them. \Cref{fig:class:regions} compares the logistic regression with the additive hinge classifier with three hinges.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{classification}
+\caption{Decision regions on a three-class problem. The linear classifier can only draw straight boundaries; three shared hinges let the boundaries bend where the data require it.}\label{fig:class:regions}
+\end{figure}
+
+The straight boundaries of the logistic regression cut through the classes. The hinge classifier bends each boundary once or twice and follows the classes. \Cref{tab:class:acc} gives the accuracies on a separate test set. A conventional decision tree of depth four, with sixteen axis-parallel leaves, lies between the two: it can approximate an oblique boundary only by a staircase.
+
+\begin{table}[tbp]\centering\small
+\caption{Test accuracy on the three-class problem.}\label{tab:class:acc}
+\begin{tabular}{lc}
+\toprule
+Classifier & Accuracy\\
+\midrule
+Logistic regression & \hk{clf_logistic}\\
+Decision tree, depth 4 & \hk{clf_cart}\\
+Hinge tree classifier, depth 2 & \hk{clf_hingetree}\\
+Additive hinge classifier, 3 hinges & \hk{clf_additive}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reading a hinge classifier}\label{sec:class:read}
+
+The interpretation carries over from regression with one change of vocabulary. Within a region, the difference between the scores of two classes is a linear function, and its coefficients are log-odds per unit of an input. The method \code{local\_models} returns them for any point, which answers the question a user of a classifier most often asks: which inputs speak for this class \emph{here}, and how strongly? The regions themselves are given by the activation pattern of the hinges; in the example the training data visit \hk{clf_regions} of them.
+
+\begin{lstlisting}
+coef, intercept = clf.local_models(X_new)     # (n, classes, inputs) and (n, classes)
+log_odds = coef[:, 1, :] - coef[:, 0, :]      # class 1 against class 0, per unit of each input
+hk.feature_importance(clf, X)                 # one number per input
+\end{lstlisting}
+
+Both classifiers have \code{local\_models}, so the tools that build on it apply to them as well: the importance of the inputs, the monitoring of drift, and the model card. For the tree classifier the local model of a sample is the logistic model of its leaf.
+
+\input{worked/ch07}
+

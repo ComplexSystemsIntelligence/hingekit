@@ -1,0 +1,27 @@
+1. A file that is not a pickle
+   tree.json: 4486 bytes of JSON; the loaded model predicts the same: True
+
+2. ONNX
+   graph with 6 nodes; largest difference to predict(): below 1e-4
+
+3. The model inside an optimisation problem
+   mixed-integer programme: 18 variables, 6 binary
+   largest output on the unit box: 30.861 at x = [0.87, 0.58, 0.0, 1.0, 1.0]
+   the same from the list of regions: 30.861
+   with x1 + ... + x5 <= 2.5: 25.876 at x = [0.89, 0.58, 0.0, 1.0, 0.03]
+
+4. Watching the inputs
+                              stability index   outside the range   drift
+   new data, same conditions       0.019              0.0 %         False
+   x1 moved towards its upper end  2.394             10.8 %         True
+
+5. Following a process that changes
+   RMSE on the changed process, model as fitted : 4.556
+   after 800 recursive updates          : 1.027
+
+6. The model card (first lines)
+   |---|---|---|---|
+   | training | 800 | 1.002 | 0.973 |
+   | test | 400 | 1.027 | 0.970 |
+   
+   ## Inputs

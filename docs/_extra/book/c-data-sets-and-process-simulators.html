@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C Data sets and process simulators · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/c-data-sets-and-process-simulators.html" />
+<meta property="og:title" content="C Data sets and process simulators · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/c-data-sets-and-process-simulators.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li class='current'><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix C</span><br/><a id="x18-157000C"></a>Data sets and process simulators</h2>
+<h3 class="sectionHead"><span class="titlemark">C.1   </span> <a id="x18-158000C.1"></a>Synthetic data</h3>
+<!-- l. 4 --><p class="noindent">The functions of <span class="ec-lmtt-10x-x-109">hingekit.datasets</span> generate the data of the examples. Each
+returns the inputs and the output, or for dynamic data a record with the series <span class="ec-lmtt-10x-x-109">u</span>
+and <span class="ec-lmtt-10x-x-109">y</span>; all take <span class="ec-lmtt-10x-x-109">random_state</span>.
+</p>
+<div class="tabular">
+<table class="tabular" id="TBL-17"><colgroup id="TBL-17-1g"><col id="TBL-17-1"/><col id="TBL-17-2"/></colgroup><tr id="TBL-17-1-"><td class="td01" id="TBL-17-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Function                        </span></td><td class="td10" id="TBL-17-1-2" style="text-align:left;"> <!-- l. 9 --><p class="noindent"><span class="ec-lmr-10">Data</span> </p></td>
+</tr><tr id="TBL-17-2-"><td class="td01" id="TBL-17-2-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_hinge.html" title="hingekit.datasets.make_hinge in the API reference"><span class="ec-lmtt-10">make_hinge            </span></a> </td><td class="td10" id="TBL-17-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">one hinge in one input with noise</span> </p></td>
+</tr><tr id="TBL-17-3-"><td class="td01" id="TBL-17-3-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_sine_product.html" title="hingekit.datasets.make_sine_product in the API reference"><span class="ec-lmtt-10">make_sine_product     </span></a> </td><td class="td10" id="TBL-17-3-2" style="text-align:left;"> <!-- l. 12 --><p class="noindent"><!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="ec-lmr-10">on</span>
+<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo class="MathClass-open" stretchy="false">[</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow><mrow><mn>2</mn></mrow></msup></math></p></td>
+</tr><tr id="TBL-17-4-"><td class="td01" id="TBL-17-4-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_sinc_surface.html" title="hingekit.datasets.make_sinc_surface in the API reference"><span class="ec-lmtt-10">make_sinc_surface     </span></a> </td><td class="td10" id="TBL-17-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">a two-input surface with one sharp peak</span> </p></td>
+</tr><tr id="TBL-17-5-"><td class="td01" id="TBL-17-5-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_piecewise_classes.html" title="hingekit.datasets.make_piecewise_classes in the API reference"><span class="ec-lmtt-10">make_piecewise_classes</span></a> </td><td class="td10" id="TBL-17-5-2" style="text-align:left;"> <!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">classes cut from the level lines of a hinge</span> </p></td>
+</tr><tr id="TBL-17-6-"><td class="td01" id="TBL-17-6-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_hammerstein.html" title="hingekit.datasets.make_hammerstein in the API reference"><span class="ec-lmtt-10">make_hammerstein      </span></a> </td><td class="td10" id="TBL-17-6-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.9</mn><mspace class="thinspace" width="0.17em"></mspace><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.1</mn><mspace class="thinspace" width="0.17em"></mspace><mi>u</mi><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+<span class="ec-lmr-10">with a random staircase input</span> </p></td>
+</tr><tr id="TBL-17-7-"><td class="td01" id="TBL-17-7-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_water_heater.html" title="hingekit.datasets.make_water_heater in the API reference"><span class="ec-lmtt-10">make_water_heater     </span></a> </td><td class="td10" id="TBL-17-7-2" style="text-align:left;"> <!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">identification record of the water heater</span> </p></td>
+</tr><tr id="TBL-17-8-"><td class="td01" id="TBL-17-8-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/hingekit.datasets.make_ph_process.html" title="hingekit.datasets.make_ph_process in the API reference"><span class="ec-lmtt-10">make_ph_process       </span></a> </td><td class="td10" id="TBL-17-8-2" style="text-align:left;"> <!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">identification record of the pH process</span> </p></td>
+</tr></table> </div>
+<!-- l. 21 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.2   </span> <a id="x18-159000C.2"></a>The water heater</h3>
+<!-- l. 22 --><p class="noindent">The class <span class="ec-lmtt-10x-x-109">processes.<a class="api" href="../api/generated/hingekit.processes.WaterHeater.html" title="hingekit.processes.WaterHeater in the API reference">WaterHeater</a></span> simulates a laboratory electrical
+water heater [<a id="x18-159001"></a><a href="bibliography.html#cite.0@kenesei:2015">2</a>, <a id="x18-159002"></a><a href="bibliography.html#cite.0@abonyi:2003">24</a>]. Water flows through a pair of pipes that contain
+a cartridge heater. The manipulated variable is the heating signal
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi> <mo class="MathClass-rel" stretchy="false">∈</mo><mo class="MathClass-open" stretchy="false">[</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>, the
+controlled variable the outlet temperature. The power of the heater is a static
+nonlinear function of the signal, </p><table class="equation"><tr><td>
+<!-- l. 23 --><p class="indent">
+</p><!-- l. 23 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-159003r1"></mstyle><!-- endlabel --><mi>Q</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>Q</mi></mrow><mrow><mi>M</mi></mrow></msub><mrow><mo class="MathClass-open" fence="true" mathsize="1.61em">[</mo><mrow><mi>u</mi> <mo class="MathClass-bin" stretchy="false">−</mo> <mfrac><mrow><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn><mi mathvariant="italic">πu</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><mn>2</mn><mi>π</mi></mrow></mfrac> </mrow><mo class="MathClass-close" fence="true" mathsize="1.61em">]</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(C.1)</td></tr></table>
+<!-- l. 26 --><p class="indent">   followed by linear heat-transfer dynamics: heat balances for the cartridge,
+the water and the pipe wall, with the pipe divided into compartments.
+The process is therefore of Hammerstein type; its gain, the derivative
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>Q</mi></mrow><mrow><mi>M</mi></mrow></msub><mo class="MathClass-open" stretchy="false">[</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">cos</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn><mi mathvariant="italic">πu</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> times
+a constant, is zero at both ends of the input range and largest in the
+middle. The sampling period is two seconds and the transport delay of the
+signal four seconds. Between two samples the balances are linear, and the
+simulator advances the state with the exact matrix exponential. The methods
+<span class="ec-lmtt-10x-x-109">reset(u)</span>, <span class="ec-lmtt-10x-x-109">step(u)</span> and <span class="ec-lmtt-10x-x-109">static_output(u)</span> run and characterise the
+process.
+</p><!-- l. 28 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.3   </span> <a id="x18-160000C.3"></a>The pH process</h3>
+<!-- l. 29 --><p class="noindent">The class <span class="ec-lmtt-10x-x-109">processes.<a class="api" href="../api/generated/hingekit.processes.PHProcess.html" title="hingekit.processes.PHProcess in the API reference">PHProcess</a></span> simulates the neutralisation of acetic acid with
+sodium hydroxide in a continuous stirred tank [<a id="x18-160001"></a><a href="bibliography.html#cite.0@bhat:1990">32</a>]. The manipulated variable is
+the flow rate of the base, the controlled variable the pH in the tank. The
+concentrations follow linear mixing balances; the pH follows from them
+through the electroneutrality condition, a static relation that is very steep
+near the equivalence point. The process is of Wiener type, with a gain
+that changes by more than an order of magnitude over the operating
+range.
+</p><!-- l. 31 --><p class="indent">   The function <a class="api" href="../api/generated/hingekit.datasets.make_ph_process.html" title="hingekit.datasets.make_ph_process in the API reference"><span class="ec-lmtt-10x-x-109">make_ph_process</span></a> excites the simulator with a random
+sequence of steps of the base flow and returns the record. The method
+<span class="ec-lmtt-10x-x-109">static_output</span> gives the titration curve, which the figures of chapter <a href="10-dynamic-systems-local-linear-models.html#x12-10200010">10</a> use as
+the reference.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-every-function-at-a-glance.html'><small>Previous</small>Every function at a glance</a><a class='next' href='d-parameter-reference.html'><small>Next</small>Parameter reference</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x18-158000C.1'>C.1 Synthetic data</a></li><li><a href='#x18-159000C.2'>C.2 The water heater</a></li><li><a href='#x18-160000C.3'>C.3 The pH process</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

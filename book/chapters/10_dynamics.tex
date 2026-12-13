@@ -1,0 +1,249 @@
+\chapter{Dynamic systems, local linear models and predictive control}\label{ch:dyn}
+\begin{roadmap}
+The original purpose of our hinge models was the identification of nonlinear processes. This chapter shows how a static hinge model becomes a dynamic one, why one-step-ahead accuracy says little and free-run simulation says a lot, and how the local linear models give gains, poles and time constants at every operating point. Two simulated processes serve as examples: a water heater and a pH neutralisation. The chapter then turns to models with a prescribed structure, Hammerstein and Wiener, and to fitting a model to its free run, and it closes with model predictive control, in which the local linear models are put to work.
+\end{roadmap}
+
+\section{From regression to dynamics}\label{sec:dyn:narx}
+
+A dynamic model predicts the next output of a process from its recent past. In the NARX structure the regression vector collects past outputs and past inputs,
+\begin{equation}\label{eq:dyn:narx}
+  \hat y(k) = f\bigl(y(k-1), \ldots, y(k-n_y),\; u(k-d), \ldots, u(k-d-n_u+1)\bigr) ,
+\end{equation}
+with the orders $n_y$, $n_u$ and the delay $d$. Any regression model can take the place of $f$ \cite{nelles:2001}. When $f$ is a hinge model, each of its regions holds a linear difference equation, a local ARX model: the process is described by a small number of linear dynamic models and by the hinges that say where each one applies.
+
+The class \code{NARXModel} wraps any estimator of the package, or of scikit-learn, and takes care of the bookkeeping of lags.
+
+\begin{lstlisting}
+from hingekit.datasets import make_water_heater
+train, test = make_water_heater(1000, random_state=0), make_water_heater(1000, random_state=1)
+model = hk.NARXModel(hk.AdditiveHingeRegressor(3, random_state=0),
+                     n_y=2, n_u=2, delay=3, sample_time=2.0).fit(train.y, train.u)
+model.predict(test.y, test.u)                    # one step ahead
+model.simulate(test.y, test.u, clip=(0, 60))     # free run
+\end{lstlisting}
+The regressors are built by \code{narx\_regressors(y, u, n\_y, n\_u, delay)}, which returns the matrix with the columns $y(k-1), \ldots, y(k-n_y), u(k-d), \ldots, u(k-d-n_u+1)$ and the target $y(k)$; it can be used directly with any estimator. The orders and the delay are chosen by \code{select\_orders}, which fits every combination of the candidates and ranks them by their free-run error on a validation record:
+
+\begin{lstlisting}
+table = hk.select_orders(lambda: hk.HingingHyperplaneTree(1, random_state=0),
+                         train.y, train.u, valid.y, valid.u,
+                         n_y=(1, 2, 3), n_u=(1, 2), delay=(2, 3, 4))
+table[0]      # the best combination: orders, delay, one-step and free-run error
+\end{lstlisting}
+
+\section{One step ahead and free run}\label{sec:dyn:freerun}
+
+The two prediction modes in the listing differ in what the model is given. One step ahead, it receives the measured past outputs at every step. In free run it receives only the input signal and its own past predictions, so its errors feed back and accumulate. A sampled process changes little between two samples, so almost any model predicts the next sample well; the free run exposes whether the model has learnt the dynamics. The function \code{free\_run} performs the simulation for any prediction function, and \code{free\_run\_rmse} compares it with a record.
+
+The water heater of the example is a tube heated electrically; the outlet temperature responds to the heating signal with a delay, and its gain depends strongly on the operating point: it is largest in the middle of the range and falls towards both ends \cite{abonyi:2003}. \Cref{tab:dyn:heater} compares four models of the same orders.
+
+\begin{table}[tbp]\centering\small
+\caption{Water heater: one-step-ahead and free-run error on test data, in °C.}\label{tab:dyn:heater}
+\begin{tabular}{lcc}
+\toprule
+Model & One step ahead & Free run\\
+\midrule
+Linear ARX & \hk{dyn_linear_one} & \hk{dyn_linear_free}\\
+Hinge tree, one hinge & \hk{dyn_tree_one} & \hk{dyn_tree_free}\\
+Hinge tree, shared dynamics & \hk{dyn_shared_one} & \hk{dyn_shared_free}\\
+Sum of 3 hinges & \hk{dyn_sum_one} & \hk{dyn_sum_free}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One step ahead, all four models are accurate to a few hundredths of a degree, and the differences look unimportant. In free run the linear model is off by \hk{dyn_linear_free}~°C, a single hinge halves the error, and three hinges bring it to \hk{dyn_sum_free}~°C. The shared-dynamics constraint of \cref{sec:cons:shared} improves the tree in free run: with fewer dynamic parameters to estimate, the local models are more consistent with each other. \Cref{fig:dyn:freerun} shows the simulations.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{dynamics_free_run}
+\caption{Free-run simulation of the water heater on test data. The models see only the heating signal of the lower panel. The linear model is wrong at both ends of the operating range, where the gain of the process is far below the single gain of the model.}\label{fig:dyn:freerun}
+\end{figure}
+
+\section{Linearisation without differentiation}\label{sec:dyn:local}
+
+A nonlinear model is usually linearised by differentiating it at an operating point. A hinge model needs no differentiation: the local model at the operating point \emph{is} the linearisation, and it is exact throughout the region. The method \code{local\_arx} returns it together with the quantities an engineer reads from a linear model.
+
+\begin{lstlisting}
+local = model.local_arx(y_past=[25.0, 25.0], u_past=[0.5, 0.5])
+local["a"], local["b"], local["gain"], local["poles"], local["time_constants"]
+\end{lstlisting}
+At an outlet temperature of 25~°C and a heating signal of $0.5$, the model with three hinges has a local gain of \hk{dyn_local_gain}~°C per unit of signal, two real poles inside the unit circle, and a dominant time constant of \hk{dyn_local_tau}~s.
+
+The quantities follow from the coefficients of the local model, $y(k) = \sum_i a_i y(k-i) + \sum_j b_j u(k-d-j+1) + c$. The gain is $\sum_j b_j/(1 - \sum_i a_i)$, the poles are the roots of $z^{n} - a_1 z^{n-1} - \cdots - a_n$, the local model is stable when all poles lie inside the unit circle, and a real pole $p$ inside it corresponds to the time constant $-T_s/\ln|p|$ with the sampling period $T_s$. The function \code{arx\_properties(a, b, sample\_time)} computes them for any coefficients.
+
+Repeating the computation along the operating range gives the steady-state characteristic of the model. For a constant input, \code{steady\_state(u)} iterates the model to its equilibrium, and \code{static\_curve} does so for a grid of inputs and records the output and the local gain at each.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{dynamics_static}
+\caption{Steady-state behaviour of the heater model with three hinges compared with the simulated process. Left: outlet temperature against heating signal. Right: the gain, which for the model is constant within each region.}\label{fig:dyn:static}
+\end{figure}
+
+\Cref{fig:dyn:static} compares the result with the process. The model was identified from dynamic data only, and no steady-state experiment was made; its static curve nevertheless follows that of the process. Three hinges give three levels of gain, high in the middle of the range and low at both ends, which is a coarse but correct picture of the bell-shaped gain of the heater. A comparison of this kind is the most informative single check of a nonlinear dynamic model, because a wrong gain will not show in one-step-ahead errors and will dominate the behaviour of a controller.
+
+\section{A hard case: pH neutralisation}\label{sec:dyn:ph}
+
+The second process is a continuous stirred tank in which acetic acid is neutralised by sodium hydroxide \cite{bhat:1990}. Its titration curve is steep near the equivalence point: the gain from flow rate to pH varies by more than an order of magnitude over the operating range, which makes the process a standard difficult benchmark.
+
+Two things are known about it without any data. The pH rises with the flow rate of the base, and the process is a stable first-order lag. Both are linear conditions on a first-order local model: a positive input coefficient, and an output coefficient between zero and one.
+
+\begin{lstlisting}
+known = constraints.combine(constraints.monotone(2, 1),
+                            constraints.coefficient_bounds(2, 0, lower=0.0, upper=0.97))
+est = hk.HingingHyperplaneTree(2, constraints=known, random_state=0)
+model = hk.NARXModel(est, n_y=1, n_u=1, delay=1, sample_time=0.2).fit(train.y, train.u)
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.72\textwidth]{dynamics_ph}
+\caption{Steady-state pH against the flow rate of the base: the process, a hinge tree of depth two, and the same tree identified with prior knowledge about monotonicity and stability.}\label{fig:dyn:ph}
+\end{figure}
+
+In free run on test data the linear model has an error of \hk{ph_linear_free_run} pH units, the unconstrained tree \hk{ph_free_free_run}, and the tree with prior knowledge \hk{ph_known_free_run}. \Cref{fig:dyn:ph} shows where the improvement comes from. Away from the steep part, the excitation signal visits each operating point briefly, and the local models of the unconstrained tree are poorly determined; its static curve places the steep rise in two steps, one of them far from where the process has it. The constraints keep every local model physically meaningful, and the curve stays close to the process over the whole range. Both curves have small jumps, because the tree is not continuous across the boundaries of its inner nodes.
+
+\section{Hammerstein models}\label{sec:dyn:hammerstein}
+
+A NARX model on a hinge model is general: it can represent any dependence on the past. Many processes have a simpler structure, and a model that has the same structure needs fewer parameters and can be read more directly. In a Hammerstein system a static nonlinearity of the input is followed by linear dynamics,
+\begin{equation}\label{eq:dyn:hammerstein}
+\begin{aligned} y(k) &= \sum_{i=1}^{n_y} a_i\, y(k-i) + \sum_{j=1}^{n_u} b_j\, f\bigl(u(k-d-j+1)\bigr) + c,\\ f(u) &= w_0 u + \sum_{m=1}^{M} w_m \max(0, u - \kappa_m) . \end{aligned}
+\end{equation}
+The curve $f$ is a sum of one-input hinges with knots $\kappa_m$. With the knots fixed, the model is linear in the products $b_j w_m$. These are estimated by ordinary least squares and separated into $b$ and $w$ by a rank-one decomposition, the over-parameterisation method of Bai \cite{bai:1998}. All parameters, the knots included, are then refined by nonlinear least squares. The model is scaled so that the linear part has unit gain; the curve $f$ is then the steady-state characteristic of the model, up to the offset.
+
+\begin{lstlisting}
+ham = hk.HammersteinModel(n_knots=4, n_y=1, n_u=1, delay=1).fit(y, u)
+ham.a_, ham.b_, ham.knots_, ham.weights_
+ham.nonlinearity(u_grid)       # the curve f
+ham.static_curve(u_grid)       # steady-state output
+ham.linear_properties()        # gain (one), poles, time constants of the linear part
+ham.simulate(y_init, u);  ham.free_run_rmse(y_test, u_test)
+\end{lstlisting}
+
+On the system $y(k+1) = 0.9\,y(k) + 0.1\,u(k)^2$ the model recovers the pole as \hk{ham_pole} and reaches a free-run error of \hk{ham_rmse}, against \hk{ham_linear} for a linear model. The water heater is itself of Hammerstein type: the heating power is a static function of the signal, followed by linear heat transfer. A Hammerstein model with four knots and the orders of \cref{tab:dyn:heater} reaches a free-run error of \hk{heater_ham_rmse}~°C on the test record, close to the sum of three hinges, with fewer parameters and a curve that can be plotted (\cref{fig:dyn:structured}).
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{dynamics_structured}
+\caption{Static curves recovered by structured models from dynamic data. Left: Hammerstein model of a system with a quadratic input curve. Middle: Wiener model of a system with a saturating output. Right: Hammerstein model of the water heater.}\label{fig:dyn:structured}
+\end{figure}
+
+\section{Wiener models}\label{sec:dyn:wiener}
+
+In a Wiener system the order is reversed: linear dynamics come first, and a static nonlinearity acts on their output, as when a linear process is seen through a saturating sensor,
+\begin{equation}\label{eq:dyn:wiener}
+  x(k) = \sum_{i=1}^{n_y} a_i\, x(k-i) + \sum_{j=1}^{n_u} b_j\, u(k-d-j+1), \qquad y(k) = c + g\bigl(x(k)\bigr) ,
+\end{equation}
+with $g$ again a sum of one-input hinges. The intermediate signal $x$ is not measured, so the model cannot be written as a regression on measured values. It is fitted to the simulated output instead: starting from a linear model, all parameters are adjusted by nonlinear least squares so that the output of \cref{eq:dyn:wiener} follows the record. The linear part is scaled to unit gain, so $g$ is the steady-state curve.
+
+\begin{lstlisting}
+wiener = hk.WienerModel(n_knots=4, n_y=1, n_u=1, delay=1).fit(y, u)
+wiener.simulate(u_test);  wiener.static_curve(u_grid);  wiener.linear_properties()
+\end{lstlisting}
+
+For a first-order lag with the pole $0.8$ followed by the saturation $\tanh(1.5x)$, the model finds the pole as \hk{wie_pole} and a free-run error of \hk{wie_rmse}, where a linear model has \hk{wie_linear}. The middle panel of \cref{fig:dyn:structured} shows the recovered curve.
+
+\section{Fitting a model to its free run}\label{sec:dyn:simfit}
+
+The models of the first sections are fitted to the one-step-ahead error, and judged by the free run. The two can be brought together. With the structure of a fitted model kept, its planes can be re-estimated to minimise the error of the free run itself,
+\begin{equation}\label{eq:dyn:simerr}
+  \min_{\vtheta} \sum_{k} \bigl(y(k) - \hat y_{\mathrm{sim}}(k; \vtheta)\bigr)^2 ,
+\end{equation}
+where $\hat y_{\mathrm{sim}}$ is produced by feeding the model its own past outputs. The problem is nonlinear, because every simulated value depends on the earlier ones, and it is solved by nonlinear least squares from the one-step solution, with a small penalty that keeps the parameters near their start. For a tree the splits of the inner nodes stay fixed and the planes of the leaves move; for a sum of hinges all planes move and the signs stay.
+
+\begin{lstlisting}
+model = hk.NARXModel(hk.AdditiveHingeRegressor(2, random_state=0),
+                     n_y=2, n_u=2, delay=3).fit(train.y, train.u)
+hk.fit_simulation(model, train.y, train.u)     # changes the model in place
+\end{lstlisting}
+
+On the water heater the free-run error on test data falls from \hk{sim_tree_before} to \hk{sim_tree_after}~°C for a tree with one hinge, and from \hk{sim_sum_before} to \hk{sim_sum_after}~°C for a sum of two hinges. The gain is largest for small models, whose one-step fit leaves the most room. The method needs a record that is long enough: on a short record it fits the particular input sequence, and the improvement does not carry over to new data.
+
+\section{Predictive control with the local linear models}\label{sec:ctrl:idea}
+
+A model predictive controller needs a model that predicts well and that the optimiser can handle. A hinge model offers both, since it hands the controller a linear model at every sampling instant. The remaining sections of the chapter describe the controller of the package and compare, on the water heater, controllers that differ only in their internal model.
+
+
+Model predictive control computes, at every sampling instant, the sequence of future inputs that brings the predicted output to its setpoint over a horizon, applies the first element, and repeats. With a linear model and a quadratic cost the optimisation is a quadratic programme with a unique solution. With a general nonlinear model it is a nonconvex problem that has to be solved in real time.
+
+Hinge models allow a middle way that has been used since the first applications to process control \cite{chikkula:1998,kenesei:2013}. At each instant the controller asks the model for the local linear model at the current operating point, computes its step response, and solves the linear problem with it. At the next instant the operating point may lie in another region, and the controller receives another model. The nonlinearity of the process is handled by the schedule of local models, and each optimisation remains a small convex problem.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[node distance=9mm and 14mm]
+  \node[block] (opt) {quadratic\\programme};
+  \node[block, right=of opt] (proc) {process};
+  \node[block, below=of opt] (lin) {local linear model\\at the operating point};
+  \node[data, below=of proc] (hh) {hinge model};
+  \node[left=of opt, font=\small] (sp) {setpoint};
+  \node[right=of proc, font=\small] (out) {output};
+  \draw[arrow] (sp) -- (opt);
+  \draw[arrow] (opt) -- node[above, font=\footnotesize] {input} (proc);
+  \draw[arrow] (proc) -- (out);
+  \draw[arrow] (proc) -- node[right, font=\footnotesize] {measurements} (hh);
+  \draw[arrow] (hh) -- (lin);
+  \draw[arrow] (lin) -- (opt);
+\end{tikzpicture}
+\caption{The control loop. At every sampling instant the hinge model supplies the linear model that is valid at the current operating point, and the controller solves a linear predictive control problem with it.}\label{fig:ctrl:loop}
+\end{figure}
+
+\Cref{fig:ctrl:loop} shows the loop. The controller of the package minimises the squared deviation from the setpoint over a prediction horizon and the squared input moves over a control horizon, subject to bounds on the input. The mismatch between the model and the process is handled in the manner of internal model control: the difference between the measured and the predicted output is filtered and added to the predictions, which removes steady-state offset.
+
+In formulas, with the step-response coefficients $s_1, s_2, \ldots$ of the current local model, the predicted outputs over the horizon $H_p$ are $\hat{\vy} = \mathbf{f} + \mS\,\Delta\mathbf{u}$, where $\mathbf{f}$ is the free response (the future of the output if the input stayed constant), $\Delta\mathbf{u}$ holds the $H_c$ future input moves, and $\mS$ is the matrix of step-response coefficients. The controller minimises
+\begin{equation}\label{eq:ctrl:cost}
+  J = \norm{\mathbf{r} - \mathbf{f} - \mS\,\Delta\mathbf{u}}^2 + \lambda \norm{\Delta\mathbf{u}}^2
+\end{equation}
+subject to the bounds on the input and on its moves, where $\mathbf{r}$ is the future setpoint and $\lambda$ the move penalty.
+
+The quantities of \cref{eq:ctrl:cost} follow from the local model in a few lines. For the local difference equation $y(k) = \sum_i a_i\,y(k-i) + \sum_j b_j\,u(k-d-j)$ with dead time $d$, the step-response coefficients obey the recursion
+\begin{equation}\label{eq:ctrl:step}
+  s_i = \sum_{j=0}^{i-d} b_j + \sum_{m=1}^{\min(n_y,\, i-1)} a_m\, s_{i-m}, \qquad i = 1, \ldots, H_p ,
+\end{equation}
+with $b_j = 0$ beyond the input order, so the first $d-1$ coefficients are zero and the sequence tends to the local gain $\sum_j b_j / (1 - \sum_i a_i)$. Column $j$ of $\mS$ is this sequence shifted down by $j-1$ rows, since a move made $j-1$ instants from now acts that much later. Without bounds the minimiser of \cref{eq:ctrl:cost} is
+\begin{equation}\label{eq:ctrl:law}
+  \Delta\mathbf{u} = \bigl(\mS\T\mS + \lambda\mI\bigr)^{-1}\mS\T(\mathbf{r} - \mathbf{f}) ,
+\end{equation}
+a ridge regression of the predicted control error on the step response. The formula shows the role of the three tuning parameters. The move penalty $\lambda$ shrinks the moves as a ridge parameter shrinks coefficients; its effect depends on the size of the local gain, so a model with the right gain gives the same $\lambda$ the same meaning over the whole operating range. The prediction horizon $H_p$ has to reach beyond the dead time and well into the response, or $\mS$ contains little but zeros. The control horizon $H_c$ is the number of free moves; one or two are usual. With bounds on the input and on its moves the same cost is minimised by a small quadratic programme. The free response $\mathbf{f}$ is computed with the full hinge model, not with the local one, so only the effect of the future moves is linearised.
+
+\begin{algobox}{Predictive control on local linear models}{mpc}
+\KwIn{hinge model; horizons $H_p$, $H_c$; move penalty $\lambda$; filter constant}
+\ForEach{sampling instant}{
+  form the regressor from the recent outputs and inputs\;
+  read the local model $(a, b, c)$ of the hinge model at the regressor\;
+  compute its step response $s_1, \ldots, s_{H_p}$ and the free response $\mathbf{f}$\;
+  correct $\mathbf{f}$ by the filtered difference between the measured and the predicted output\;
+  minimise \cref{eq:ctrl:cost} under the input bounds; apply the first move\;
+}
+\end{algobox}
+
+\begin{lstlisting}
+controller = hk.PredictiveController(model, n_y=2, n_u=2, delay=3, horizon=9,
+                                     control_horizon=2, move_penalty=20.0, error_filter=0.95)
+y, u = hk.run_closed_loop(controller, heater, setpoint, u_start=u_start, preview=True)
+\end{lstlisting}
+The helper functions are public as well: \code{local\_linear\_model(model, x)} returns the coefficients and the offset at one operating point, by \code{local\_models} where the model has it and by finite differences otherwise, and \code{arx\_step\_response(a, b, delay, horizon)} the step response of a local model. A single control move is computed by \code{controller.control(y\_history, u\_history, setpoint)}, which is what an application calls at every sampling instant; \code{run\_closed\_loop} wraps it around a simulated process. Any estimator can serve as \code{model}; for a plain linear regression the local model is the same everywhere, and the controller reduces to a classical linear one.
+
+\section{The heater under three controllers}\label{sec:ctrl:heater}
+
+The experiment moves the setpoint of the heater in steps across its operating range, between 16 and 34~°C. Three controllers with identical tuning differ only in the model: a linear ARX model, a hinge tree with one hinge, and the same tree with shared dynamics.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{control_closed_loop}
+\caption{Setpoint tracking on the water heater. The controller with the linear model overshoots at the highest setpoint and undershoots at the lowest; the controller with the hinge model behaves alike at all levels.}\label{fig:ctrl:closed}
+\end{figure}
+
+\begin{table}[tbp]\centering\small
+\caption{Closed-loop performance on the heater: sum of squared control errors, sum of squared input moves, and the largest overshoot and undershoot at the extreme setpoints.}\label{tab:ctrl:heater}
+\begin{tabular}{lcccc}
+\toprule
+Internal model & Error & Moves & Overshoot, °C & Undershoot, °C\\
+\midrule
+Linear ARX & \hk{mpc_linear_sse} & \hk{mpc_linear_ce} & \hk{mpc_linear_over} & \hk{mpc_linear_under}\\
+Hinge tree & \hk{mpc_tree_sse} & \hk{mpc_tree_ce} & \hk{mpc_tree_over} & \hk{mpc_tree_under}\\
+Hinge tree, shared dynamics & \hk{mpc_shared_sse} & \hk{mpc_shared_ce} & \hk{mpc_shared_over} & \hk{mpc_shared_under}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The integral measures in \cref{tab:ctrl:heater} hardly distinguish the controllers: the squared error is dominated by the unavoidable delay after each setpoint step. The difference is in the shape of the responses (\cref{fig:ctrl:closed}). The linear model has one gain for the whole range, while the gain of the process varies several-fold across it (\cref{fig:dyn:static}). With this model the output overshoots the highest setpoint by \hk{mpc_linear_over}~°C and dips \hk{mpc_linear_under}~°C below the lowest. With the hinge tree with shared dynamics the overshoot is \hk{mpc_shared_over}~°C and the undershoot \hk{mpc_shared_under}~°C. One hinge, placed by the identification where the gain changes, gives the controller a model that is closer to the process at both ends of the range.
+
+The comparison also shows why \cref{ch:cons} matters for control. The controller divides by the local gain. A model whose local gain is wrong in sign or magnitude in a rarely visited region produces a controller that fails when the process goes there, and the failure does not show in any prediction error computed beforehand.
+
+\input{worked/ch10}
+
+\begin{summarybox}{Dynamic models}
+Wrap any estimator in \code{NARXModel}; choose the orders with \code{select\_orders}; judge by the free run and by the static curve. Use \code{HammersteinModel} or \code{WienerModel} when the structure is known. Refine a small model with \code{fit\_simulation} when it will be used for simulation or long-range prediction. Hand the model to \code{PredictiveController}, which reads its local linear model at every sampling instant.
+\end{summarybox}

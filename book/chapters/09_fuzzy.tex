@@ -1,0 +1,91 @@
+\chapter{The model as a fuzzy rule base}\label{ch:fuzzy}
+\begin{roadmap}
+Every hinge has a reading in the language of fuzzy systems, and the techniques that were developed to make sigmoid networks and support vector models readable carry over to hinges. This chapter makes the correspondence explicit. It reads a hinge as two rules with a soft boundary, factorises the oblique boundary into statements about single inputs, compares and maps the gates, and uses the soft boundary to turn a tree with jumps into a continuous model.
+\end{roadmap}
+
+\section{A hinge as two fuzzy rules}\label{sec:fuzzy:gate}
+
+The starting point is a statement about a single hinge. The statement ``plane 1 is in force'' is true on one side of the hinge and false on the other. Replace the crisp truth value with a degree,
+\begin{equation}\label{eq:read:gate}
+  \mu(\vx) = \frac{1}{1 + \exp\bigl(-\kappa\, d(\vx)\bigr)} ,
+\end{equation}
+where $d(\vx)$ is the signed distance of the point from the hinge and $\kappa$ a sharpness, and the hinge becomes two rules of a Takagi--Sugeno fuzzy model \cite{takagi:1985}: \emph{if $\vx$ is on the first side then $y$ is plane 1}, \emph{if $\vx$ is on the second side then $y$ is plane 2}, combined by the weighted average. As $\kappa$ grows the degree approaches a step and the fuzzy model approaches the hinge. In this sense every hinge model is the crisp limit of a fuzzy model, and \code{FuzzyHingeModel} makes the correspondence explicit. For a tree, built by \code{from\_tree}, every inner node and every leaf hinge is a gate, and a rule is a path from the root to one plane of a leaf: its degree of fulfilment is the product of the gate memberships along the path. For a sum of hinges, built by \code{from\_additive}, every hinge is a gate, and its rule switches the hinge's plane on.
+
+\begin{lstlisting}
+view = hk.FuzzyHingeModel.from_tree(tree, X, sharpness=50.0)   # or .from_additive(net, X)
+view.gate_memberships(X_new)     # (n, gates): degree of being on the first side
+view.rule_memberships(X_new)     # (n, rules): degrees of fulfilment, summing to one
+view.predict(X_new)              # the blended model
+view.local_models(X_new)         # the blended local planes
+\end{lstlisting}
+
+With \code{sharpness=np.inf} the memberships are steps and \code{predict} reproduces the hinge model exactly.
+
+\section{From an oblique gate to statements about single inputs}\label{sec:fuzzy:ior}
+
+The condition ``on the first side of an oblique hyperplane'' is still not something a person reads easily. Ben\'itez, Castro and Requena showed that a sigmoid of a weighted sum factorises exactly into univariate sigmoid memberships joined by a particular operator, the interactive-or \cite{benitez:1997}; we used the result to extract rules from sigmoid networks and from support vector models \cite{kenesei:2009,kenesei:2012}. Their identity reads
+\begin{equation}\label{eq:fuzzy:ior}
+  \sigma\Bigl(\sum_{j=1}^{d} z_j\Bigr) = \sigma(z_1) * \sigma(z_2) * \cdots * \sigma(z_d), \qquad a * b = \frac{ab}{ab + (1-a)(1-b)} ,
+\end{equation}
+where $\sigma$ is the logistic function. The operator $*$ is commutative and associative, has the neutral element $\tfrac12$, and behaves as an ``or'' above $\tfrac12$ and as an ``and'' below it. The exponent of the gate in \cref{eq:read:gate} is a weighted sum of the inputs, $\kappa\,d(\vx) = \sum_j \kappa w_j (x_j - c_j)$, once the offset is distributed over the inputs. Applied to this sum, the identity turns a hinge into statements about single inputs: \emph{$x_1$ is high}, \emph{$x_2$ is low}, each with a membership function whose centre is the projection of the data centre onto the hinge. Inputs with a small coefficient in the gate have a flat membership and are dropped from the text (\code{min\_relevance}).
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.9\textwidth]{fuzzy_memberships}
+\caption{The one-input membership functions into which the gates of a depth-one tree factorise, drawn by \code{plot\_memberships}. Each row is a gate, each panel an input; the ticks below the curves are the data.}\label{fig:fuzzy:memberships}
+\end{figure}
+
+\Cref{fig:fuzzy:memberships} shows the sets for the tree of the running example. A steep curve belongs to an input that decides on which side of the hinge a point lies; a flat one to an input that hardly matters for that gate. The sets are available as numbers through \code{univariate\_sets(gate)}, a list with the centre, the slope, the label (high or low) and the relevance of every input, and \code{set\_memberships(gate, X)} evaluates them. The module also exposes the building blocks: \code{sigmoid\_membership}, \code{gaussian\_membership}, \code{interactive\_or} and \code{interactive\_or\_reduce}.
+
+\begin{lstlisting}
+tree = hk.HingingHyperplaneTree(1, random_state=0).fit(X, y)
+view = hk.FuzzyHingeModel.from_tree(tree, X)
+print("\n".join(view.rules(["x1", "x2"])))
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+R1: IF (x1 is high (> -0.009) * x2 is low (< 0.066)) AND (x1 is low (< -0.026) * x2 is low (< -0.097))
+    THEN y = -1.24*x1 -0.00873*x2 -0.063
+R2: IF (x1 is high (> -0.009) * x2 is low (< 0.066)) AND (x1 is high (> -0.026) * x2 is high (> -0.097))
+    THEN y = -0.0419*x1 +0.944*x2 +0.0609
+R3: IF (x1 is low (< -0.009) * x2 is high (> 0.066)) AND (x1 is high (> 0.159) * x2 is high (> 0.050))
+    THEN y = +1.34*x1 +0.0488*x2 -0.125
+R4: IF (x1 is low (< -0.009) * x2 is high (> 0.066)) AND (x1 is low (< 0.159) * x2 is low (< 0.050))
+    THEN y = +0.0785*x1 -0.949*x2 +0.125
+\end{lstlisting}
+
+The four rules describe the saddle of $\sin(x_1)\,x_2$ quadrant by quadrant. Where $x_1$ is high and $x_2$ is not low, the output follows $x_2$ with a slope close to one (R2); in the opposite quadrant it follows $x_2$ with a slope close to minus one (R4); in the remaining two it depends on $x_1$. The asterisk in the antecedents stands for the interactive-or. The text is not an approximation of the model. In the crisp limit the rule base and the tree compute the same function.
+
+\section{Similar gates}\label{sec:fuzzy:similar}
+
+Seen as fuzzy sets over the data, two gates can be compared by the Jaccard index of their memberships,
+\begin{equation}\label{eq:fuzzy:jaccard}
+  S(A, B) = \frac{\sum_k \min(\mu_A(\vx_k), \mu_B(\vx_k))}{\sum_k \max(\mu_A(\vx_k), \mu_B(\vx_k))} ,
+\end{equation}
+which is the measure used for simplifying fuzzy rule bases \cite{setnes:1998}. The method \code{gate\_similarity(X)} returns the matrix, and \code{gate\_map(X)} places the gates on a plane by classical multidimensional scaling of $1 - S$; the map of \cref{fig:read:ranking} was drawn this way. The helper functions \code{jaccard\_similarity}, \code{gaussian\_similarity} and \code{merge\_similar\_values} are the generic versions for sets sampled on a grid.
+
+\section{A tree without jumps}\label{sec:fuzzy:soft}
+
+The fuzzy reading also solves a problem. With a finite sharpness, the rules of a tree blend into each other across the boundaries, and the model becomes continuous. The blended model is
+\begin{equation}\label{eq:fuzzy:blend}
+  \hat y(\vx) = \sum_{r=1}^{R} \beta_r(\vx)\, \vx_e\T\vtheta_r, \qquad \beta_r(\vx) = \prod_{g \in \text{path}(r)} \mu_g^{\pm}(\vx), \qquad \sum_r \beta_r(\vx) = 1 ,
+\end{equation}
+where $\mu_g^{+} = \mu_g$ and $\mu_g^{-} = 1 - \mu_g$ according to the side the path takes. The sharpness is one number, and it is fitted to the data by a one-dimensional search (\code{fit\_sharpness}); the planes are then refitted for the blended model by least squares on the regressors $\beta_r(\vx)\vx_e$ (\code{refit\_consequents}). This is a new use of an old idea: the smooth transition that fuzzy models have always had, applied to a tree found by hinge identification.
+
+\begin{lstlisting}
+view = hk.FuzzyHingeModel.from_tree(tree, X).fit_sharpness(X, y)
+view.refit_consequents(X, y)
+view.predict(X_new)
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{reading_soft_tree}
+\caption{Left: a cut through the depth-three tree with crisp and with soft splits. Right: the univariate membership functions extracted from the root hinge.}\label{fig:read:soft}
+\end{figure}
+
+For the tree of depth three the fitted sharpness is \hk{soft_sharpness}. Along the cut of \cref{fig:read:soft} the largest step of the crisp tree between neighbouring grid points is \hk{crisp_step}; the soft tree changes by at most \hk{soft_step}. The test error falls from \hk{crisp_rmse} to \hk{soft_rmse}. The model gains continuity and a little accuracy, and it keeps its rules, since the antecedents of the rule base are the same memberships that do the blending.
+
+
+\input{worked/ch09}
+
+\begin{summarybox}{The fuzzy view}
+\code{FuzzyHingeModel.from\_tree} and \code{from\_additive} build the rule base. \code{rules} prints it, \code{univariate\_sets} and \code{plot\_memberships} show its one-input sets, \code{gate\_similarity} and \code{gate\_map} compare the gates, and \code{fit\_sharpness} with \code{refit\_consequents} gives the continuous tree.
+\end{summarybox}

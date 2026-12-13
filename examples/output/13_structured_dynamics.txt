@@ -1,0 +1,15 @@
+Hammerstein system, free-run RMSE on test data:
+  linear ARX           0.602
+  NARX, sum of 4 hinges 0.028
+  Hammerstein model    0.023
+  pole of the linear part: 0.901 (true 0.9); knots: [-1.21 -0.41  0.4   1.15]
+  steady state at u = [-2. -1.  0.  1.  2.]: [3.91 1.   0.06 0.97 3.9 ] (true [4. 1. 0. 1. 4.])
+
+Wiener system, free-run RMSE on test data:
+  linear ARX    0.145
+  Wiener model  0.017
+  pole of the linear part: 0.799 (true 0.8)
+
+Water heater, free-run RMSE on test data before and after fitting to the free run:
+  hinge tree, one hinge  0.341 -> 0.268
+  sum of 2 hinges        0.254 -> 0.133

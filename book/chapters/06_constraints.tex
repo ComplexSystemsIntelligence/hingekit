@@ -1,0 +1,80 @@
+\chapter{Telling the model what is known}\label{ch:cons}
+\begin{roadmap}
+Data are rarely the only source of knowledge about a process. An engineer knows that a gain is positive, that a response is monotone, that the process is stable. This chapter shows how such statements become linear conditions on the planes of a hinge, how they enter the identification, and what they buy when the data are few or noisy.
+\end{roadmap}
+
+\section{Knowledge as linear conditions on the local models}\label{sec:cons:idea}
+
+A piecewise-linear model is linear in each region, and what is usually known about a process is a statement about its local behaviour. The two meet naturally. ``The output never decreases when the first input grows'' says that the first coefficient of every local model is non-negative. ``The steady-state gain lies between zero and forty-two'' is, for a dynamic model with output coefficients $a_i$ and input coefficients $b_j$, the pair of conditions $0 \le \sum_j b_j \le 42\,(1 - \sum_i a_i)$, which are linear in the parameters once the stability of the local model is assumed. Conditions of this kind were introduced for fuzzy models of the Takagi--Sugeno type \cite{abonyi:2000,abonyi:2003}; hinge models accept them in the same form.
+
+In the clustering of \cref{sec:hinge:fcrm} the two planes of a hinge are found by a quadratic programme. A set of conditions $\mA\vtheta \le \mathbf{b}$ is added to that programme as it stands, so the constrained planes are the best planes that satisfy the conditions, not an unconstrained fit repaired afterwards. In a tree the conditions are applied at every node, and therefore hold in every leaf.
+
+A constraint is a pair $(\mA, \mathbf{b})$ that acts on the stacked parameter vector of a hinge, $\vtheta = [\vtheta_1, \vtheta_2]$, each block holding the $d$ coefficients of a plane followed by its intercept. The condition ``both planes are non-decreasing in the first of two inputs'' is the pair of rows
+\begin{equation}\label{eq:cons:matrix}
+  \begin{bmatrix} -1 & 0 & 0 & 0 & 0 & 0\\ 0 & 0 & 0 & -1 & 0 & 0 \end{bmatrix} \vtheta \le \begin{bmatrix} 0\\ 0 \end{bmatrix} ,
+\end{equation}
+and this is what \code{constraints.monotone(2, 0)} returns. The constructors of the package write the common cases; any other linear condition can be passed as arrays of the same form.
+
+\begin{apibox}{Constraint constructors in \texttt{hingekit.constraints}}
+\code{monotone(n\_features, feature, increasing=True)} fixes the sign of a coefficient.\\
+\code{coefficient\_bounds(n\_features, feature, lower, upper)} bounds a coefficient.\\
+\code{gain\_bounds(n\_y, n\_u, lower, upper)} bounds the steady-state gain of a local ARX model.\\
+\code{shared\_coefficients(n\_features, features)} forces the two planes of a hinge to share coefficients (an equality constraint).\\
+\code{combine(...)} joins several sets of inequalities. Inequalities go to the argument \code{constraints} of an estimator, equalities to \code{equality\_constraints}.
+\end{apibox}
+
+\section{A monotone response from sixty samples}\label{sec:cons:monotone}
+
+The first example is static. Sixty noisy samples are drawn from a saturating curve, $y = 1 - e^{-1.5x}$, and a tree of depth two is fitted with and without the knowledge that the curve never decreases.
+
+\begin{lstlisting}
+from hingekit import constraints
+free = hk.HingingHyperplaneTree(2, min_samples_leaf=6, random_state=0).fit(X, y)
+bound = hk.HingingHyperplaneTree(2, min_samples_leaf=6, random_state=0,
+                                 constraints=constraints.monotone(1, 0)).fit(X, y)
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.75\textwidth]{constraints_monotone}
+\caption{A saturating curve identified from sixty noisy samples by a hinge tree, without and with the condition that every local model is non-decreasing.}\label{fig:cons:monotone}
+\end{figure}
+
+In \cref{fig:cons:monotone} the unconstrained tree follows the noise on the flat part of the curve, where its steepest downward slope is \hk{mono_free_slope}. The constrained tree has no negative slope anywhere, by construction. It is also the more accurate of the two: its error against the true curve is \hk{mono_bound_rmse}, compared with \hk{mono_free_rmse}. A correct constraint removes a way of being wrong, so it reduces the variance of the model without adding bias.
+
+The guarantee can be checked independently of how the model was built. The function \code{verify\_monotone} of \cref{ch:read} inspects every region of a fitted model inside a box and reports whether any local slope has the wrong sign.
+
+\section{Gains that stay physical}\label{sec:cons:gain}
+
+The second example is dynamic and anticipates \cref{ch:dyn}. A water heater is modelled from short records of 300 samples with measurement noise. Each leaf of the tree is a local linear dynamic model, and its steady-state gain is the ratio $\sum_j b_j / (1 - \sum_i a_i)$. When a local model is fitted to few noisy samples, the denominator can come close to zero, and the gain takes values that have nothing to do with the process.
+
+Over twenty such records, the unconstrained tree produces at least one local gain outside the physically possible range of $0$ to $42$~°C per unit of heating signal in \hk{gain_records_outside} cases; the gains found range from \hk{gain_free_min} to \hk{gain_free_max}. With \code{gain\_bounds(2, 2, lower=0.0, upper=42.0)} every local gain of every model lies between \hk{gain_bound_min} and \hk{gain_bound_max}. A controller that inverts the local gain, as the one in \cref{sec:ctrl:idea} does, works with the second kind of model and fails with the first.
+
+The bound comes from the definition of the gain. For a local model with output coefficients $a_i$ and input coefficients $b_j$ the steady state satisfies $y = \sum_i a_i y + \sum_j b_j u + c$, so the gain is $K = \sum_j b_j / (1 - \sum_i a_i)$. For a stable local model the denominator is positive, and $K_{\min} \le K \le K_{\max}$ becomes two linear inequalities,
+\begin{equation}\label{eq:cons:gain}
+  \sum_j b_j + K_{\max}\sum_i a_i \le K_{\max}, \qquad -\sum_j b_j - K_{\min}\sum_i a_i \le -K_{\min} ,
+\end{equation}
+to which the constructor adds $\sum_i a_i \le 1 - \varepsilon$ with a small margin, so that the assumption under which they were derived holds as well.
+
+\section{Shared dynamics}\label{sec:cons:shared}
+
+Equality constraints express structure. Many processes are nonlinear in their input and nearly linear in their dynamics: a static nonlinearity followed by a linear lag, the Hammerstein structure. In a hinge model this means that the two planes of a hinge differ only in the coefficients of the inputs and in the offset, while the coefficients of the past outputs are shared. The constraint \code{shared\_coefficients} imposes exactly this, and it halves the number of dynamic parameters that the data have to determine. Its effect on prediction and on control is the subject of \cref{ch:dyn}.
+
+For a model with two past outputs and two past inputs the regressor has four components, of which the first two are the past outputs:
+\begin{lstlisting}
+shared = constraints.shared_coefficients(4, [0, 1])    # the same a_1, a_2 in both planes
+tree = hk.HingingHyperplaneTree(1, equality_constraints=shared, random_state=0)
+\end{lstlisting}
+The two planes of every hinge then have the same poles and time constants, and differ in their gain and offset only. The local models of the tree describe one dynamic behaviour at several gains, which is what a process with a static input nonlinearity shows.
+
+\section{Constraints that cannot be met}\label{sec:cons:infeasible}
+
+Constraints can contradict each other, or leave no room for a hinge: with them the two planes cannot be made to cross where the data are. The quadratic programme then has no solution. The package handles the cases as follows. If one orientation of the crossing constraint is infeasible, the other is used. If no hinge satisfies the constraints at a node, the node receives the single best plane that does, and the tree stops growing there; contradictory constraints raise an error that names the problem.
+
+A fitted model can always be checked from outside, without trust in the identification, by \code{verify\_monotone} and by inspecting the local models through \code{linear\_regions} (\cref{ch:read}).
+
+\begin{hintbox}{When a constraint is wrong}
+A constraint is a claim, and the model will obey it even when the process does not. Compare the constrained and the unconstrained fit on held-out data. A constraint that costs much accuracy is a statement worth re-examining.
+\end{hintbox}
+
+\input{worked/ch06}
+

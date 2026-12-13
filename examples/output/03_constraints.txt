@@ -1,0 +1,15 @@
+A saturating curve that can only rise, 60 noisy samples, tree of depth 2
+                            smallest slope   RMSE to the true curve   local models   falling
+  no constraint                     -3.068                   0.0947              7         3
+  monotone increasing                0.000                   0.0534              3         0
+  largest fall of the monotone tree between two points of a grid: 0.000
+  other samples of the same curve: 27 of 40 monotone trees fall
+  somewhere, each time at a split between two local models
+
+Water heater, 20 records of 300 samples with measurement noise of 0.1 degrees
+                            records with an implausible gain   median free-run RMSE
+  no constraint                                           15                  0.720
+  gain between 0 and 42                                    0                  0.726
+  free-run error with the bounds: lower on 12 records, higher on 5, the same on 3
+  local gains, no constraint: from -626.5 to 2196.8
+  local gains, gain between 0 and 42: from -0.0 to 42.0

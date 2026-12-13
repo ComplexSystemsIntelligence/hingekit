@@ -1,0 +1,64 @@
+\chapter{Benchmarks and honest limits}\label{ch:bench}
+\begin{roadmap}
+The earlier chapters showed each tool on an example chosen to explain it. This chapter puts the regression models side by side under cross-validation, with a conventional tree, a linear model and a gradient-boosting ensemble as references, and then states plainly where hinge models are the wrong choice.
+\end{roadmap}
+
+\section{The protocol}\label{sec:bench:protocol}
+
+Three synthetic problems with known ground truth are used, each with 2000 noisy samples, and one real data set. Friedman's function has ten inputs, five of them irrelevant, and noise of unit standard deviation \cite{friedman:1991}. The sine product, $y = 3\sin(x_1)\sin(x_2)$, and the sinc surface are two-input problems from our original study \cite{kenesei:2013}; the first is smooth with four extrema, the second has a single sharp peak. The fourth set is real. The diabetes data that ship with scikit-learn have 442 samples and ten inputs, and a response that is close to linear in them.
+
+Every model is evaluated by five-fold cross-validation on the noisy data, with fixed hyperparameters and without tuning, so the errors include the noise and the comparison favours no model through its settings. The pruned tree is grown to depth four on three quarters of each training fold and pruned on the remaining quarter. The script \code{benchmarks/models.py} reproduces the tables, and with \code{-{}-data file.csv -{}-name label} it runs the same protocol on any table whose last column is the output.
+
+\section{Accuracy and cost}\label{sec:bench:results}
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Test RMSE, mean (standard deviation) over five folds. The noise level is $1.0$ on Friedman's function, $0.1$ on the sine product and $0.05$ on the sinc surface.}\label{tab:bench:rmse}
+\setlength{\tabcolsep}{3.5pt}\input{benchmark_rmse}
+\end{table}
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Fitting time per fold in seconds on two cores.}\label{tab:bench:time}
+\input{benchmark_time}
+\end{table}
+
+On Friedman's function every hinge model except PARC comes close to the noise level of $1.0$, and all of them are well ahead of the conventional tree and of gradient boosting with default settings (\cref{tab:bench:rmse}; CART is a conventional regression tree with at least ten samples per leaf). The function is made of smooth terms in few inputs, which a small number of oblique linear pieces approximates well and which axis-parallel constant pieces approximate poorly. The adaptive model in both variants and the boosted trees are the most accurate, and the EHH network and the sum of hinges are close behind. PARC is the weakest hinge model here: eight regions in ten inputs, half of them noise, are too few and too hard to separate.
+
+The sine product separates the models. The EHH network is far ahead: its intermediate nodes are exactly the two-input bumps this surface is made of. The pruned tree, the boosted trees and the Newton-fitted tree follow. The tree fitted by clustering and the sum of hinges have a large spread between folds: on this surface with four extrema the search for hinges has several good and several poor solutions, and a single run may end in either. More restarts cure this at a proportional cost.
+
+The sinc surface is the cautionary case for models with global hinges: its peak is narrow, most of the surface is nearly flat, and a few global hinges cannot isolate a local feature. Several of the hinge models do no better than the linear regression. The EHH network changes the picture. Minima of one-input hinges are local functions, and with them the network has the smallest error of all models, ahead of the conventional tree and of gradient boosting.
+
+The diabetes data are a reminder of the other limit. The response is nearly linear, there are few samples, and the linear regression wins; the best hinge models, which reduce to a few terms, come within a few per cent of it, and the models that insist on bends lose more.
+
+The costs in \cref{tab:bench:time} follow the methods of \cref{ch:hinge}. The Newton form is several times faster than the clustering. The adaptive model and the EHH network are the cheapest of the hinge models, since their selection is a sequence of linear problems. The boosted ensemble is the most expensive.
+
+\section{Where hinge models are the wrong tool}\label{sec:bench:limits}
+
+The results, and our experience with these models, suggest five limits.
+
+\emph{Local features.} A hinge extends across the whole input space. A relation that is flat almost everywhere with a narrow peak or a step needs many such hinges. Within the family, the models built from minima of one-input hinges are the ones with local basis functions and should be tried first; a step is still better served by an axis-parallel tree.
+
+\emph{Many inputs with little structure.} The hinge of a tree or of a sum has one coefficient per input. With hundreds of inputs and no selection the hinges are poorly determined. The adaptive model and the EHH network, which select inputs, are then the members of the family worth trying, and tree ensembles are the natural competitors.
+
+\emph{Large data and pure accuracy.} When the only aim is the smallest prediction error on a large table, boosted ensembles of conventional trees are faster to train and usually at least as accurate. The reason to use a hinge model is that the result is needed for something beyond prediction: reading, checking, linearising, optimising.
+
+\emph{Nearly linear data.} With few samples and a response that is close to linear, a linear model is hard to beat, and a hinge model should be allowed to reduce to one: prune it, or choose its size by cross-validation.
+
+\emph{Local optima.} Except for the mixed-integer formulation, every identification method here is a local search. The spread between folds in \cref{tab:bench:rmse} is the visible sign. Restarts, the tree initialisation of the additive model, and a comparison of methods are the practical safeguards, and the global method is available as a reference on small problems.
+
+\section{Choosing a model}\label{sec:bench:choose}
+
+The benchmarks and the limits lead to a short guide. It starts from what the model is for, since the purpose decides more than the data do.
+
+\begin{summarybox}{A short guide}
+\emph{A process model for control or analysis:} a hinge tree with constraints, wrapped in \code{NARXModel}, or a Hammerstein or Wiener model when the structure is known; check the static curve.\\
+\emph{A continuous surrogate to optimise over:} a sum of hinges, exported with \code{to\_milp}.\\
+\emph{Many inputs, few of them relevant:} the adaptive model or the EHH network, read through their terms.\\
+\emph{A local feature or a pure interaction:} the EHH network.\\
+\emph{An explicit partition for a hybrid system:} PARC.\\
+\emph{A relation known to be convex:} the max-affine model.\\
+\emph{A readable classifier with bent boundaries:} the additive hinge classifier.\\
+\emph{Accuracy first, still piecewise linear:} boosted hinge trees.\\
+\emph{A step, or hundreds of unstructured inputs:} another family of models.
+\end{summarybox}
+
+Whatever the choice, the tools of \cref{ch:read,ch:fuzzy,ch:trust,ch:use} apply to the result, because they depend only on the model being piecewise linear. That is the idea the package is built on: a model made of a few linear pieces can be understood and used as a whole.

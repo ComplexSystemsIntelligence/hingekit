@@ -1,0 +1,10 @@
+90 % prediction intervals     width left  width right  coverage left  coverage right
+  one width                        0.508        0.508          1.000           0.776
+  width by region                  0.065        0.656          0.887           0.893
+
+95 % confidence band of the local plane: +-0.003 (left), +-0.027 (right)
+
+Error after the change: 0.362 against 0.274 before; overall alarm: False
+  region 0:0: RMSE 0.399 -> 0.414  (x1.0)
+  region 0:1: RMSE 0.040 -> 0.302  (x7.5)  FLAGGED
+Page-Hinkley alarm after 83 samples of the changed process

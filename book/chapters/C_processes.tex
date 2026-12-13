@@ -1,0 +1,31 @@
+\chapter{Data sets and process simulators}\label{app:data}
+
+\section{Synthetic data}
+The functions of \code{hingekit.datasets} generate the data of the examples. Each returns the inputs and the output, or for dynamic data a record with the series \code{u} and \code{y}; all take \code{random\_state}.
+
+{\centering\small
+\begin{tabular}{@{}lp{0.58\textwidth}@{}}
+\toprule
+Function & Data\\
+\midrule
+\code{make\_hinge} & one hinge in one input with noise\\
+\code{make\_sine\_product} & $y = 3\sin(x_1)\sin(x_2)$ on $[-3,3]^2$\\
+\code{make\_sinc\_surface} & a two-input surface with one sharp peak\\
+\code{make\_piecewise\_classes} & classes cut from the level lines of a hinge\\
+\code{make\_hammerstein} & $y(k+1) = 0.9\,y(k) + 0.1\,u(k)^2$ with a random staircase input\\
+\code{make\_water\_heater} & identification record of the water heater\\
+\code{make\_ph\_process} & identification record of the pH process\\
+\bottomrule
+\end{tabular}\par}
+
+\section{The water heater}
+The class \code{processes.WaterHeater} simulates a laboratory electrical water heater \cite{abonyi:2003,kenesei:2015}. Water flows through a pair of pipes that contain a cartridge heater. The manipulated variable is the heating signal $u \in [0,1]$, the controlled variable the outlet temperature. The power of the heater is a static nonlinear function of the signal,
+\begin{equation}
+  Q(u) = Q_M\Bigl[u - \frac{\sin(2\pi u)}{2\pi}\Bigr] ,
+\end{equation}
+followed by linear heat-transfer dynamics: heat balances for the cartridge, the water and the pipe wall, with the pipe divided into compartments. The process is therefore of Hammerstein type; its gain, the derivative $Q_M[1 - \cos(2\pi u)]$ times a constant, is zero at both ends of the input range and largest in the middle. The sampling period is two seconds and the transport delay of the signal four seconds. Between two samples the balances are linear, and the simulator advances the state with the exact matrix exponential. The methods \code{reset(u)}, \code{step(u)} and \code{static\_output(u)} run and characterise the process.
+
+\section{The pH process}
+The class \code{processes.PHProcess} simulates the neutralisation of acetic acid with sodium hydroxide in a continuous stirred tank \cite{bhat:1990}. The manipulated variable is the flow rate of the base, the controlled variable the pH in the tank. The concentrations follow linear mixing balances; the pH follows from them through the electroneutrality condition, a static relation that is very steep near the equivalence point. The process is of Wiener type, with a gain that changes by more than an order of magnitude over the operating range.
+
+The function \code{make\_ph\_process} excites the simulator with a random sequence of steps of the base flow and returns the record. The method \code{static\_output} gives the titration curve, which the figures of \cref{ch:dyn} use as the reference.

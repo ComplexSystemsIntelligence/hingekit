@@ -1,0 +1,23 @@
+pH process: first-order NARX models y(k) = f(y(k-1), u(k-1)), RMSE in pH
+  model                             one step   free run
+  linear model                      0.2247     0.788
+  hinge tree, depth 2               0.1460     0.464
+  hinge tree with prior knowledge   0.1684     0.281
+  sum of 6 hinges                   0.1373     0.506
+  adaptive hinge model              0.1855     1.120
+
+Steady-state pH at six flow rates of NaOH (l/min)
+  flow      process   hinge tree, de   hinge tree wit   sum of 6 hinge   adaptive hinge
+    507      6.40              6.45             6.46             6.45             6.43
+    512      6.66              6.69             6.67             6.69             6.76
+    516      7.09              6.92             6.99             6.88             7.11
+    518      7.86              7.47             7.48             7.91             9.55
+    521     10.33              9.13            10.19             9.72             9.66
+    524     10.67             10.57            10.55             9.90            10.80
+
+Local linear models at three operating points: without and with prior knowledge
+  pH      flow    gain of the process   sum of 6 hinges        constrained tree
+                  (pH per l/min)        gain      stable       gain      stable
+   6.45     508        0.043            0.048   True        0.041   True
+   7.32     517        0.310           40.556   True        0.876   True
+  10.58     523        0.094           -0.083   False       0.119   True

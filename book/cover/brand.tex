@@ -1,0 +1,56 @@
+% ---------------------------------------------------------------------------
+% hingekit visual identity (the house style of the group's toolboxes): colors,
+% display font and the logo mark. Shared by the book (preamble.tex), the cover,
+% the banner and the software documentation. Colors: Pannon blue for structure,
+% the Okabe--Ito colors of the logo and of every data figure.
+% Works with pdfLaTeX (raleway package) and with LuaLaTeX/XeLaTeX (fontspec,
+% Raleway OpenType files).
+% ---------------------------------------------------------------------------
+\definecolor{fcnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{fcbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{fcink}{HTML}{1F2A36}    % running text in headings
+\definecolor{fcblue}{HTML}{0072B2}
+\definecolor{fcverm}{HTML}{D55E00}
+\definecolor{fcgreen}{HTML}{009E73}
+\definecolor{fcpurple}{HTML}{CC79A7}
+\definecolor{fcorange}{HTML}{E69F00}
+\definecolor{fcsky}{HTML}{56B4E9}
+\definecolor{fcgray}{HTML}{6B7785}
+\definecolor{fcpaper}{HTML}{F4F6F8}
+\definecolor{fclight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway
+\ifdefined\fcfontspec
+  \newfontfamily\fcdisplay{Raleway-v4013-Regular.otf}[Numbers=Lining]
+  \newfontfamily\fcblack{Raleway-v4013-Black.otf}[Numbers=Lining]
+  \newfontfamily\fcbold{Raleway-v4013-Bold.otf}[Numbers=Lining]
+  \newfontfamily\fcsemi{Raleway-v4013-SemiBold.otf}[Numbers=Lining]
+  \newfontfamily\fcmedium{Raleway-v4013-Medium.otf}[Numbers=Lining]
+  \newfontfamily\fclightface{Raleway-v4013-Light.otf}[Numbers=Lining]
+  \providecommand{\plexmono}{\ttfamily}
+\else
+  \providecommand{\fcdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+  \providecommand{\fcblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+  \providecommand{\fcbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+  \providecommand{\fcsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+  \providecommand{\fcmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+  \providecommand{\fclightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+\fi
+
+% logo mark of hingekit: a hinge. Two planes, drawn as lines, meet at a kink;
+% the active parts are heavy and coloured, their continuations thin, and the
+% samples the hinge was fitted to are dots around it.
+% \fclogo[<scale>]; unit = 1cm at scale 1.
+\newcommand{\fclogo}[1][1]{\fclogoink[#1]{fcgray}}
+\newcommand{\fclogoinv}[1][1]{\fclogoink[#1]{fclight}}
+\newcommand{\fclogoink}[2][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \draw[#2, line width=1.1pt, line cap=round] (-1.95,-0.8) -- (1.95,-0.8);
+    \draw[#2, line width=0.7pt, line cap=round, dash pattern=on 2pt off 2pt] (-0.3,0.05) -- (0.55,-0.55);
+    \draw[#2, line width=0.7pt, line cap=round, dash pattern=on 2pt off 2pt] (-0.3,0.05) -- (-1.0,-0.6);
+    \draw[fcblue, line width=3.2pt, line cap=round] (-1.75,1.07) -- (-0.3,0.05);
+    \draw[fcverm, line width=3.2pt, line cap=round] (-0.3,0.05) -- (1.75,1.95);
+    \foreach \x/\y/\c in {-1.45/1.12/fcblue, -0.95/0.28/fcblue, 0.25/0.82/fcverm, 0.9/0.92/fcverm, 1.35/1.82/fcverm}{
+      \fill[\c] (\x,\y) circle (0.09);}
+    \fill[fcorange] (-0.3,0.05) circle (0.15);
+  \end{tikzpicture}}

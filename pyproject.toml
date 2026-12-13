@@ -1,0 +1,131 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hingekit"
+version = "1.0"
+description = "Hinging hyperplane models from identification to use: trees, sums and generalised hinges, classification, constraints, exact analysis, fuzzy reading, dynamic models, predictive control and deployment tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Tamás Kenesei", email = "tamas.kenesei@gmail.com" },
+    { name = "János Abonyi", email = "janos@abonyilab.com" },
+]
+maintainers = [{ name = "János Abonyi" }]
+keywords = [
+    "piecewise linear",
+    "hinging hyperplanes",
+    "ReLU",
+    "regression tree",
+    "interpretability",
+    "fuzzy rule base",
+    "continuous piecewise affine",
+    "classification",
+    "MLOps",
+    "system identification",
+    "model predictive control",
+    "scikit-learn",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.6",
+]
+
+[project.urls]
+Homepage = "https://complexsystemsintelligence.github.io/hingekit"
+Repository = "https://github.com/ComplexSystemsIntelligence/hingekit"
+Documentation = "https://complexsystemsintelligence.github.io/hingekit"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+test = ["pytest>=8", "matplotlib>=3.8", "onnx>=1.15", "onnxruntime>=1.17"]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "matplotlib>=3.8",
+    "pandas>=2",
+    "onnx>=1.15",
+    "onnxruntime>=1.17",
+]
+onnx = ["onnx>=1.15"]
+docs = [
+    "sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc",
+    "myst-parser", "sphinx-copybutton", "sphinx-design", "matplotlib>=3.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hingekit"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/docs/_build", "/docs/_gallery_src", "/docs/auto_examples", "/docs/api/generated", "/docs/_extra",
+    "/book/_build_epub", "/book/_build_web", "/book/main.pdf",
+    "*.aux", "*.log", "*.bbl", "*.bcf", "*.blg", "*.fls", "*.fdb_latexmk", "*.out", "*.toc", "*.xdv", "*.run.xml",
+]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/benchmarks",
+    "/scripts",
+    "/docs",
+    "/book",
+    "/.zenodo.json",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CITATION.cff",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.coverage.run]
+source = ["hingekit"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY", "SIM", "RUF", "PT"]
+ignore = [
+    "RUF002", # Greek letters and typographic symbols are intentional in docstrings
+    "RUF003",
+    "PT018",  # compound assertions keep related checks on one line in tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/*" = ["E402", "E501", "E731"]
+"benchmarks/*" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"  # the NumPy 2 stubs need 3.12 syntax; the code itself runs on 3.10
+ignore_missing_imports = true
+warn_unused_ignores = true
+# Arguments arrive as ArrayLike and are converted to arrays under the same name.
+allow_redefinition = true

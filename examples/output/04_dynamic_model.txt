@@ -1,0 +1,25 @@
+RMSE in degrees Celsius
+Model                               train     test  free run
+Linear model                       0.0503   0.0505     0.732
+Hinge tree, 4 local models         0.0298   0.0309     0.341
+Hinge tree, shared dynamics        0.0281   0.0291     0.278
+Additive hinge model, 3 hinges     0.0190   0.0204     0.114
+
+The hinge tree with shared dynamics, as text:
+node 0 [N=996, RMSE=0.0447, rho=0.92]: y = min(h1, h2)
+  h1 = +1.53*y(k-1) -0.564*y(k-2) +0.333*u(k-3) -0.195*u(k-4) +0.965
+  h2 = +1.53*y(k-1) -0.564*y(k-2) +0.346*u(k-3) +0.426*u(k-4) +0.412
+  if h1 <= h2:
+    node 1 [N=298, RMSE=0.0193, rho=0.76]: y = min(h1, h2)
+      h1 = +1.5*y(k-1) -0.535*y(k-2) +0.327*u(k-3) -0.197*u(k-4) +1.04
+      h2 = +1.5*y(k-1) -0.535*y(k-2) +0.325*u(k-3) -0.0523*u(k-4) +0.913
+  else:
+    node 2 [N=698, RMSE=0.0311, rho=0.99]: y = max(h1, h2)
+      h1 = +1.52*y(k-1) -0.548*y(k-2) +0.478*u(k-3) +0.538*u(k-4) +0.295
+      h2 = +1.52*y(k-1) -0.548*y(k-2) -0.155*u(k-3) +0.368*u(k-4) +0.469
+
+Steady-state gains along the operating range, degrees per unit of heating signal
+  process                          from 0.0 to 41.5
+  Linear model                     22.9
+  Hinge tree, 4 local models       4.7, 30.5, 1.1
+  Additive hinge model, 3 hinges   7.1, 36.3, 5.6

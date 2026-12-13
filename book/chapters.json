@@ -1,0 +1,93 @@
+[
+ {
+  "n": 1,
+  "label": "ch:intro",
+  "file": "01_introduction",
+  "title": "One function, two literatures",
+  "web": "01-one-function-two-literatures.html"
+ },
+ {
+  "n": 2,
+  "label": "ch:hinge",
+  "file": "02_one_hinge",
+  "title": "Finding one hinge",
+  "web": "02-finding-one-hinge.html"
+ },
+ {
+  "n": 3,
+  "label": "ch:tree",
+  "file": "03_trees",
+  "title": "Hinge trees",
+  "web": "03-hinge-trees.html"
+ },
+ {
+  "n": 4,
+  "label": "ch:sums",
+  "file": "04_sums",
+  "title": "Sums, maxima and shared hinges",
+  "web": "04-sums-maxima-and-shared-hinges.html"
+ },
+ {
+  "n": 5,
+  "label": "ch:struct",
+  "file": "05_structure",
+  "title": "Models that find their own structure",
+  "web": "05-models-that-find-their-own.html"
+ },
+ {
+  "n": 6,
+  "label": "ch:cons",
+  "file": "06_constraints",
+  "title": "Telling the model what is known",
+  "web": "06-telling-the-model-what-is.html"
+ },
+ {
+  "n": 7,
+  "label": "ch:class",
+  "file": "07_classification",
+  "title": "Classification with hinges",
+  "web": "07-classification-with-hinges.html"
+ },
+ {
+  "n": 8,
+  "label": "ch:read",
+  "file": "08_reading",
+  "title": "Reading and questioning a fitted model",
+  "web": "08-reading-and-questioning-a-fitted.html"
+ },
+ {
+  "n": 9,
+  "label": "ch:fuzzy",
+  "file": "09_fuzzy",
+  "title": "The model as a fuzzy rule base",
+  "web": "09-the-model-as-a-fuzzy.html"
+ },
+ {
+  "n": 10,
+  "label": "ch:dyn",
+  "file": "10_dynamics",
+  "title": "Dynamic systems, local linear models and predictive control",
+  "web": "10-dynamic-systems-local-linear-models.html"
+ },
+ {
+  "n": 11,
+  "label": "ch:trust",
+  "file": "11_trust",
+  "title": "How far to trust a prediction",
+  "web": "11-how-far-to-trust-a.html"
+ },
+ {
+  "n": 12,
+  "label": "ch:use",
+  "file": "12_use",
+  "title": "From a fitted model to a model in use",
+  "web": "12-from-a-fitted-model-to.html"
+ },
+ {
+  "n": 13,
+  "label": "ch:bench",
+  "file": "13_benchmarks",
+  "title": "Benchmarks and honest limits",
+  "web": "13-benchmarks-and-honest-limits.html"
+ }
+]

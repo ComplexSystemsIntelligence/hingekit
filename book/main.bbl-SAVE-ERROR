@@ -1,0 +1,1085 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{kenesei:2013}{article}{}
+      \name{author}{2}{}{%
+        {{hash=138f5dbb7531900123cb6511e4af93fe}{%
+           family={Kenesei},
+           familyi={K\bibinitperiod},
+           given={Tamás},
+           giveni={T\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{fullhash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{bibnamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authorbibnamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authornamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authorfullhash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Applied Soft Computing}
+      \field{number}{2}
+      \field{title}{Hinging hyperplane based regression tree identified by fuzzy clustering and its application}
+      \field{volume}{13}
+      \field{year}{2013}
+      \field{pages}{782\bibrangedash 792}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/j.asoc.2012.09.027
+      \endverb
+    \endentry
+    \entry{kenesei:2015}{book}{}
+      \name{author}{2}{}{%
+        {{hash=138f5dbb7531900123cb6511e4af93fe}{%
+           family={Kenesei},
+           familyi={K\bibinitperiod},
+           given={Tamás},
+           giveni={T\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{fullhash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{bibnamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authorbibnamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authornamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authorfullhash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{SpringerBriefs in Computer Science}
+      \field{title}{Interpretability of Computational Intelligence-Based Regression Models}
+      \field{year}{2015}
+      \verb{doi}
+      \verb 10.1007/978-3-319-21942-4
+      \endverb
+    \endentry
+    \entry{pedregosa:2011}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=bab4e5caee2d67831e464ce575022b37}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod}}}%
+        {{hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod}}}%
+        {{hash=12ebe424e1c87de156c57e8fa7683f46}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{026cfc129149d06bacef9a7806267d69}
+      \strng{fullhash}{026cfc129149d06bacef9a7806267d69}
+      \strng{bibnamehash}{026cfc129149d06bacef9a7806267d69}
+      \strng{authorbibnamehash}{026cfc129149d06bacef9a7806267d69}
+      \strng{authornamehash}{026cfc129149d06bacef9a7806267d69}
+      \strng{authorfullhash}{026cfc129149d06bacef9a7806267d69}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{title}{Scikit-learn: machine learning in {Python}}
+      \field{volume}{12}
+      \field{year}{2011}
+      \field{pages}{2825\bibrangedash 2830}
+      \range{pages}{6}
+    \endentry
+    \entry{breiman:1993}{article}{}
+      \name{author}{1}{}{%
+        {{hash=132b7100417675d55d5d4d8b244f7a34}{%
+           family={Breiman},
+           familyi={B\bibinitperiod},
+           given={Leo},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{fullhash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{bibnamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorbibnamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authornamehash}{132b7100417675d55d5d4d8b244f7a34}
+      \strng{authorfullhash}{132b7100417675d55d5d4d8b244f7a34}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Theory}
+      \field{number}{3}
+      \field{title}{Hinging hyperplanes for regression, classification, and function approximation}
+      \field{volume}{39}
+      \field{year}{1993}
+      \field{pages}{999\bibrangedash 1013}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1109/18.256506
+      \endverb
+    \endentry
+    \entry{nair:2010}{inproceedings}{}
+      \name{author}{2}{}{%
+        {{hash=0719e279192084705efab5d7e0505f52}{%
+           family={Nair},
+           familyi={N\bibinitperiod},
+           given={Vinod},
+           giveni={V\bibinitperiod}}}%
+        {{hash=813bd95fe553e6079cd53a567b238287}{%
+           family={Hinton},
+           familyi={H\bibinitperiod},
+           given={Geoffrey\bibnamedelima E.},
+           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{08d64b697ddc0d522928febb8e7c119b}
+      \strng{fullhash}{08d64b697ddc0d522928febb8e7c119b}
+      \strng{bibnamehash}{08d64b697ddc0d522928febb8e7c119b}
+      \strng{authorbibnamehash}{08d64b697ddc0d522928febb8e7c119b}
+      \strng{authornamehash}{08d64b697ddc0d522928febb8e7c119b}
+      \strng{authorfullhash}{08d64b697ddc0d522928febb8e7c119b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 27th International Conference on Machine Learning}
+      \field{title}{Rectified linear units improve restricted {Boltzmann} machines}
+      \field{year}{2010}
+      \field{pages}{807\bibrangedash 814}
+      \range{pages}{8}
+    \endentry
+    \entry{arora:2018}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=4bee638b9f161fadf198744b6b7629e5}{%
+           family={Arora},
+           familyi={A\bibinitperiod},
+           given={Raman},
+           giveni={R\bibinitperiod}}}%
+        {{hash=98caae40fbee01c9e0c0ac5d2aec5255}{%
+           family={Basu},
+           familyi={B\bibinitperiod},
+           given={Amitabh},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4c4c814fd02b40c99d664efc7f0b5cec}{%
+           family={Mianjy},
+           familyi={M\bibinitperiod},
+           given={Poorya},
+           giveni={P\bibinitperiod}}}%
+        {{hash=ea0d2f79fd70d506801766d5a886046b}{%
+           family={Mukherjee},
+           familyi={M\bibinitperiod},
+           given={Anirbit},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{aeef900986abf0f4488a54cc4d31cbf6}
+      \strng{fullhash}{fd78cd8fbb5f3069622b8b619d15ade3}
+      \strng{bibnamehash}{fd78cd8fbb5f3069622b8b619d15ade3}
+      \strng{authorbibnamehash}{fd78cd8fbb5f3069622b8b619d15ade3}
+      \strng{authornamehash}{aeef900986abf0f4488a54cc4d31cbf6}
+      \strng{authorfullhash}{fd78cd8fbb5f3069622b8b619d15ade3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations}
+      \field{title}{Understanding deep neural networks with rectified linear units}
+      \field{year}{2018}
+    \endentry
+    \entry{montufar:2014}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=778f2fa472048f8ccd100f85511870d9}{%
+           family={Montúfar},
+           familyi={M\bibinitperiod},
+           given={Guido},
+           giveni={G\bibinitperiod}}}%
+        {{hash=7045b009b04d57bd2e19b5dfa0864d4f}{%
+           family={Pascanu},
+           familyi={P\bibinitperiod},
+           given={Razvan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=3da7501a79d9346572c7fd6e41b615df}{%
+           family={Cho},
+           familyi={C\bibinitperiod},
+           given={Kyunghyun},
+           giveni={K\bibinitperiod}}}%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{e65ec649c4c46db1f3998caa6bd7e272}
+      \strng{fullhash}{a6805bfd176681173531d035dbe2ac4d}
+      \strng{bibnamehash}{a6805bfd176681173531d035dbe2ac4d}
+      \strng{authorbibnamehash}{a6805bfd176681173531d035dbe2ac4d}
+      \strng{authornamehash}{e65ec649c4c46db1f3998caa6bd7e272}
+      \strng{authorfullhash}{a6805bfd176681173531d035dbe2ac4d}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{On the number of linear regions of deep neural networks}
+      \field{volume}{27}
+      \field{year}{2014}
+    \endentry
+    \entry{tao:2022}{article}{}
+      \name{author}{6}{}{%
+        {{hash=f70c2c312e4ae433ca7fa9e413bbb773}{%
+           family={Tao},
+           familyi={T\bibinitperiod},
+           given={Qinghua},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=502de95c3193f5c283f4ef712520a97e}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=7993497d18754d33cb4336d7fca6c5a7}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Xiaolin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=f029c16bcdf09273264da3e5d917ff2f}{%
+           family={Xi},
+           familyi={X\bibinitperiod},
+           given={Xiangming},
+           giveni={X\bibinitperiod}}}%
+        {{hash=e8e2ba89252dd511be3eda885fcebe9f}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shuning},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e916c1ce0adf1ccdd6876b8d3121e20c}{%
+           family={Suykens},
+           familyi={S\bibinitperiod},
+           given={Johan\bibnamedelimb A.\bibnamedelimi K.},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{f578fe444bc8f45f0411f52c2f017787}
+      \strng{fullhash}{d2dd8f58a1c6b0e7be767b19d967ff90}
+      \strng{bibnamehash}{d2dd8f58a1c6b0e7be767b19d967ff90}
+      \strng{authorbibnamehash}{d2dd8f58a1c6b0e7be767b19d967ff90}
+      \strng{authornamehash}{f578fe444bc8f45f0411f52c2f017787}
+      \strng{authorfullhash}{d2dd8f58a1c6b0e7be767b19d967ff90}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature Reviews Methods Primers}
+      \field{title}{Piecewise linear neural networks and deep learning}
+      \field{volume}{2}
+      \field{year}{2022}
+      \field{pages}{42}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s43586-022-00125-7
+      \endverb
+    \endentry
+    \entry{pucar:1998}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ef674211d09c9b506ca75e1bc6a9d68d}{%
+           family={Pucar},
+           familyi={P\bibinitperiod},
+           given={Predrag},
+           giveni={P\bibinitperiod}}}%
+        {{hash=70a9806b3e5846ce619a104ff9acc31b}{%
+           family={Sjöberg},
+           familyi={S\bibinitperiod},
+           given={Jonas},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{528031d21ee4e3e58e14fd1108dbf92b}
+      \strng{fullhash}{528031d21ee4e3e58e14fd1108dbf92b}
+      \strng{bibnamehash}{528031d21ee4e3e58e14fd1108dbf92b}
+      \strng{authorbibnamehash}{528031d21ee4e3e58e14fd1108dbf92b}
+      \strng{authornamehash}{528031d21ee4e3e58e14fd1108dbf92b}
+      \strng{authorfullhash}{528031d21ee4e3e58e14fd1108dbf92b}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Theory}
+      \field{number}{3}
+      \field{title}{On the hinge-finding algorithm for hinging hyperplanes}
+      \field{volume}{44}
+      \field{year}{1998}
+      \field{pages}{1310\bibrangedash 1319}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/18.669422
+      \endverb
+    \endentry
+    \entry{li:2026}{inproceedings}{}
+      \name{author}{3}{}{%
+        {{hash=6a7861f54bd58dc46bf384608d710356}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Hongyi},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c45041a21cae1810bcae31407cb05516}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Han},
+           giveni={H\bibinitperiod}}}%
+        {{hash=05ed36bcb6a44b5b9e4d52219469373d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{2249b3a984d82fc86d3ec044c1d7cd97}
+      \strng{fullhash}{2249b3a984d82fc86d3ec044c1d7cd97}
+      \strng{bibnamehash}{2249b3a984d82fc86d3ec044c1d7cd97}
+      \strng{authorbibnamehash}{2249b3a984d82fc86d3ec044c1d7cd97}
+      \strng{authornamehash}{2249b3a984d82fc86d3ec044c1d7cd97}
+      \strng{authorfullhash}{2249b3a984d82fc86d3ec044c1d7cd97}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations}
+      \field{title}{Hinge regression tree: a {Newton} method for oblique regression tree splitting}
+      \field{year}{2026}
+    \endentry
+    \entry{hathaway:1993}{article}{}
+      \name{author}{2}{}{%
+        {{hash=7a3e1a01c877134909dc50f0f9810c88}{%
+           family={Hathaway},
+           familyi={H\bibinitperiod},
+           given={Richard\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=9bc317c854b8895530b7b24770d46267}{%
+           family={Bezdek},
+           familyi={B\bibinitperiod},
+           given={James\bibnamedelima C.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{8ba1d77941e64d5b0c9d15341e10de16}
+      \strng{fullhash}{8ba1d77941e64d5b0c9d15341e10de16}
+      \strng{bibnamehash}{8ba1d77941e64d5b0c9d15341e10de16}
+      \strng{authorbibnamehash}{8ba1d77941e64d5b0c9d15341e10de16}
+      \strng{authornamehash}{8ba1d77941e64d5b0c9d15341e10de16}
+      \strng{authorfullhash}{8ba1d77941e64d5b0c9d15341e10de16}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Fuzzy Systems}
+      \field{number}{3}
+      \field{title}{Switching regression models and fuzzy clustering}
+      \field{volume}{1}
+      \field{year}{1993}
+      \field{pages}{195\bibrangedash 204}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/91.236552
+      \endverb
+    \endentry
+    \entry{roll:2004}{article}{}
+      \name{author}{3}{}{%
+        {{hash=b4347b981ecb89d610deb31cf3087978}{%
+           family={Roll},
+           familyi={R\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod}}}%
+        {{hash=08cd00186045f5193f38f238d6caee47}{%
+           family={Bemporad},
+           familyi={B\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f7cffd38dd9d98d3fd91ec52f00c4c77}{%
+           family={Ljung},
+           familyi={L\bibinitperiod},
+           given={Lennart},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{b0ee6aaed3390b6b59758c2832e4b417}
+      \strng{fullhash}{b0ee6aaed3390b6b59758c2832e4b417}
+      \strng{bibnamehash}{b0ee6aaed3390b6b59758c2832e4b417}
+      \strng{authorbibnamehash}{b0ee6aaed3390b6b59758c2832e4b417}
+      \strng{authornamehash}{b0ee6aaed3390b6b59758c2832e4b417}
+      \strng{authorfullhash}{b0ee6aaed3390b6b59758c2832e4b417}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Automatica}
+      \field{number}{1}
+      \field{title}{Identification of piecewise affine systems via mixed-integer programming}
+      \field{volume}{40}
+      \field{year}{2004}
+      \field{pages}{37\bibrangedash 50}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1016/j.automatica.2003.08.006
+      \endverb
+    \endentry
+    \entry{ernst:1998}{inproceedings}{}
+      \name{author}{1}{}{%
+        {{hash=607aa7d5624e159e2c378aaeb02e750e}{%
+           family={Ernst},
+           familyi={E\bibinitperiod},
+           given={Susanne},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{607aa7d5624e159e2c378aaeb02e750e}
+      \strng{fullhash}{607aa7d5624e159e2c378aaeb02e750e}
+      \strng{bibnamehash}{607aa7d5624e159e2c378aaeb02e750e}
+      \strng{authorbibnamehash}{607aa7d5624e159e2c378aaeb02e750e}
+      \strng{authornamehash}{607aa7d5624e159e2c378aaeb02e750e}
+      \strng{authorfullhash}{607aa7d5624e159e2c378aaeb02e750e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 37th IEEE Conference on Decision and Control}
+      \field{title}{Hinging hyperplane trees for approximation and identification}
+      \field{volume}{2}
+      \field{year}{1998}
+      \field{pages}{1266\bibrangedash 1271}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/CDC.1998.758452
+      \endverb
+    \endentry
+    \entry{wang:2005}{article}{}
+      \name{author}{2}{}{%
+        {{hash=e8e2ba89252dd511be3eda885fcebe9f}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shuning},
+           giveni={S\bibinitperiod}}}%
+        {{hash=8777a9a1285b87b5190727872d72485c}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Xusheng},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{eca9baeb43ec609b0ed2497d3a21907c}
+      \strng{fullhash}{eca9baeb43ec609b0ed2497d3a21907c}
+      \strng{bibnamehash}{eca9baeb43ec609b0ed2497d3a21907c}
+      \strng{authorbibnamehash}{eca9baeb43ec609b0ed2497d3a21907c}
+      \strng{authornamehash}{eca9baeb43ec609b0ed2497d3a21907c}
+      \strng{authorfullhash}{eca9baeb43ec609b0ed2497d3a21907c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Theory}
+      \field{number}{12}
+      \field{title}{Generalization of hinging hyperplanes}
+      \field{volume}{51}
+      \field{year}{2005}
+      \field{pages}{4425\bibrangedash 4431}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1109/TIT.2005.859246
+      \endverb
+    \endentry
+    \entry{siahkamari:2020}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=1000d0c4f7e56c87fc74a178bca89e81}{%
+           family={Siahkamari},
+           familyi={S\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0aa055f33b10c295407f5e67c39cf152}{%
+           family={Gangrade},
+           familyi={G\bibinitperiod},
+           given={Aditya},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e24b01c6124a3bb04d49303b7ec58d29}{%
+           family={Kulis},
+           familyi={K\bibinitperiod},
+           given={Brian},
+           giveni={B\bibinitperiod}}}%
+        {{hash=5292ad7a965d3892e67bed1262d5e8a3}{%
+           family={Saligrama},
+           familyi={S\bibinitperiod},
+           given={Venkatesh},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{6dde25e1ca5eb1eb4e25f5f33db999c3}
+      \strng{fullhash}{2f023283d274a1847c5b71ebe3792683}
+      \strng{bibnamehash}{2f023283d274a1847c5b71ebe3792683}
+      \strng{authorbibnamehash}{2f023283d274a1847c5b71ebe3792683}
+      \strng{authornamehash}{6dde25e1ca5eb1eb4e25f5f33db999c3}
+      \strng{authorfullhash}{2f023283d274a1847c5b71ebe3792683}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 37th International Conference on Machine Learning}
+      \field{series}{PMLR}
+      \field{title}{Piecewise linear regression via a difference of convex functions}
+      \field{volume}{119}
+      \field{year}{2020}
+      \field{pages}{8895\bibrangedash 8904}
+      \range{pages}{10}
+    \endentry
+    \entry{xu:2009}{article}{}
+      \name{author}{3}{}{%
+        {{hash=05ed36bcb6a44b5b9e4d52219469373d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=7993497d18754d33cb4336d7fca6c5a7}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Xiaolin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=e8e2ba89252dd511be3eda885fcebe9f}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shuning},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{b58b83c61ea097219310a49e0ee0e416}
+      \strng{fullhash}{b58b83c61ea097219310a49e0ee0e416}
+      \strng{bibnamehash}{b58b83c61ea097219310a49e0ee0e416}
+      \strng{authorbibnamehash}{b58b83c61ea097219310a49e0ee0e416}
+      \strng{authornamehash}{b58b83c61ea097219310a49e0ee0e416}
+      \strng{authorfullhash}{b58b83c61ea097219310a49e0ee0e416}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Automatica}
+      \field{number}{10}
+      \field{title}{Adaptive hinging hyperplanes and its applications in dynamic system identification}
+      \field{volume}{45}
+      \field{year}{2009}
+      \field{pages}{2325\bibrangedash 2332}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1016/j.automatica.2009.06.013
+      \endverb
+    \endentry
+    \entry{friedman:1991}{article}{}
+      \name{author}{1}{}{%
+        {{hash=ce884cc144616c39e723a8fe2eb3c879}{%
+           family={Friedman},
+           familyi={F\bibinitperiod},
+           given={Jerome\bibnamedelima H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{ce884cc144616c39e723a8fe2eb3c879}
+      \strng{fullhash}{ce884cc144616c39e723a8fe2eb3c879}
+      \strng{bibnamehash}{ce884cc144616c39e723a8fe2eb3c879}
+      \strng{authorbibnamehash}{ce884cc144616c39e723a8fe2eb3c879}
+      \strng{authornamehash}{ce884cc144616c39e723a8fe2eb3c879}
+      \strng{authorfullhash}{ce884cc144616c39e723a8fe2eb3c879}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Annals of Statistics}
+      \field{number}{1}
+      \field{title}{Multivariate adaptive regression splines}
+      \field{volume}{19}
+      \field{year}{1991}
+      \field{pages}{1\bibrangedash 67}
+      \range{pages}{67}
+      \verb{doi}
+      \verb 10.1214/aos/1176347963
+      \endverb
+    \endentry
+    \entry{abonyi:2000}{article}{}
+      \name{author}{4}{}{%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+        {{hash=52d751b8154263b8d578e55bb22bc4c6}{%
+           family={Babuška},
+           familyi={B\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a5197299528b6d32a07921d7ad7daa84}{%
+           family={Verbruggen},
+           familyi={V\bibinitperiod},
+           given={Henk\bibnamedelima B.},
+           giveni={H\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=020134c27218f724b45b83f17b17653e}{%
+           family={Szeifert},
+           familyi={S\bibinitperiod},
+           given={Ferenc},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{016e4e80ce354994b60523ffc014df93}
+      \strng{fullhash}{ca64089644c685cf4d41b97e13ca5af0}
+      \strng{bibnamehash}{ca64089644c685cf4d41b97e13ca5af0}
+      \strng{authorbibnamehash}{ca64089644c685cf4d41b97e13ca5af0}
+      \strng{authornamehash}{016e4e80ce354994b60523ffc014df93}
+      \strng{authorfullhash}{ca64089644c685cf4d41b97e13ca5af0}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Systems Science}
+      \field{number}{5}
+      \field{title}{Incorporating prior knowledge in fuzzy model identification}
+      \field{volume}{31}
+      \field{year}{2000}
+      \field{pages}{657\bibrangedash 667}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1080/002077200290966
+      \endverb
+    \endentry
+    \entry{abonyi:2003}{book}{}
+      \name{author}{1}{}{%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boston}%
+      }
+      \list{publisher}{1}{%
+        {Birkhäuser}%
+      }
+      \strng{namehash}{3d18dded4e15863916b165336c00714e}
+      \strng{fullhash}{3d18dded4e15863916b165336c00714e}
+      \strng{bibnamehash}{3d18dded4e15863916b165336c00714e}
+      \strng{authorbibnamehash}{3d18dded4e15863916b165336c00714e}
+      \strng{authornamehash}{3d18dded4e15863916b165336c00714e}
+      \strng{authorfullhash}{3d18dded4e15863916b165336c00714e}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Fuzzy Model Identification for Control}
+      \field{year}{2003}
+      \verb{doi}
+      \verb 10.1007/978-1-4612-0027-7
+      \endverb
+    \endentry
+    \entry{kenesei:2009}{incollection}{}
+      \name{author}{3}{}{%
+        {{hash=138f5dbb7531900123cb6511e4af93fe}{%
+           family={Kenesei},
+           familyi={K\bibinitperiod},
+           given={Tamás},
+           giveni={T\bibinitperiod}}}%
+        {{hash=77abecda144518ce6dd7c457b11da12e}{%
+           family={Feil},
+           familyi={F\bibinitperiod},
+           given={Balázs},
+           giveni={B\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{bec168ee98266f44a01b5cb3dde572ea}
+      \strng{fullhash}{bec168ee98266f44a01b5cb3dde572ea}
+      \strng{bibnamehash}{bec168ee98266f44a01b5cb3dde572ea}
+      \strng{authorbibnamehash}{bec168ee98266f44a01b5cb3dde572ea}
+      \strng{authornamehash}{bec168ee98266f44a01b5cb3dde572ea}
+      \strng{authorfullhash}{bec168ee98266f44a01b5cb3dde572ea}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Applications of Soft Computing}
+      \field{series}{Advances in Soft Computing}
+      \field{title}{Visualization and complexity reduction of neural networks}
+      \field{volume}{52}
+      \field{year}{2009}
+      \field{pages}{43\bibrangedash 52}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1007/978-3-540-88079-0_5
+      \endverb
+    \endentry
+    \entry{chen:1989}{article}{}
+      \name{author}{3}{}{%
+        {{hash=64288176f389838aa5917ebca5ce2455}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Sheng},
+           giveni={S\bibinitperiod}}}%
+        {{hash=442186561a6a7f2afba79f33c28e30f3}{%
+           family={Billings},
+           familyi={B\bibinitperiod},
+           given={Stephen\bibnamedelima A.},
+           giveni={S\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=55cab9452836795d9df5db61b3b87f39}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Wan},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{a0960401132ab596c80be82f5cdef0a4}
+      \strng{fullhash}{a0960401132ab596c80be82f5cdef0a4}
+      \strng{bibnamehash}{a0960401132ab596c80be82f5cdef0a4}
+      \strng{authorbibnamehash}{a0960401132ab596c80be82f5cdef0a4}
+      \strng{authornamehash}{a0960401132ab596c80be82f5cdef0a4}
+      \strng{authorfullhash}{a0960401132ab596c80be82f5cdef0a4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Control}
+      \field{number}{5}
+      \field{title}{Orthogonal least squares methods and their application to non-linear system identification}
+      \field{volume}{50}
+      \field{year}{1989}
+      \field{pages}{1873\bibrangedash 1896}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1080/00207178908953472
+      \endverb
+    \endentry
+    \entry{setnes:1998}{article}{}
+      \name{author}{4}{}{%
+        {{hash=0cc52c7b94910672a94132b0caeae88a}{%
+           family={Setnes},
+           familyi={S\bibinitperiod},
+           given={Magne},
+           giveni={M\bibinitperiod}}}%
+        {{hash=52d751b8154263b8d578e55bb22bc4c6}{%
+           family={Babuška},
+           familyi={B\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=142d8d19220de00d7acfdcb7c2e8f3bb}{%
+           family={Kaymak},
+           familyi={K\bibinitperiod},
+           given={Uzay},
+           giveni={U\bibinitperiod}}}%
+        {{hash=a7f4893a772d4ff4229fe68a4db9dd81}{%
+           family={Nauta\bibnamedelima Lemke},
+           familyi={N\bibinitperiod\bibinitdelim L\bibinitperiod},
+           given={Hans\bibnamedelima R.},
+           giveni={H\bibinitperiod\bibinitdelim R\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+      }
+      \strng{namehash}{b0a50f05e34f4d5ad09d3174165063ac}
+      \strng{fullhash}{b1f01613fc66195a8dc1875b28f32f62}
+      \strng{bibnamehash}{b1f01613fc66195a8dc1875b28f32f62}
+      \strng{authorbibnamehash}{b1f01613fc66195a8dc1875b28f32f62}
+      \strng{authornamehash}{b0a50f05e34f4d5ad09d3174165063ac}
+      \strng{authorfullhash}{b1f01613fc66195a8dc1875b28f32f62}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Systems, Man, and Cybernetics, Part B}
+      \field{number}{3}
+      \field{title}{Similarity measures in fuzzy rule base simplification}
+      \field{volume}{28}
+      \field{year}{1998}
+      \field{pages}{376\bibrangedash 386}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/3477.678632
+      \endverb
+    \endentry
+    \entry{takagi:1985}{article}{}
+      \name{author}{2}{}{%
+        {{hash=b193a52705230fffa668ea9cf65f9903}{%
+           family={Takagi},
+           familyi={T\bibinitperiod},
+           given={Tomohiro},
+           giveni={T\bibinitperiod}}}%
+        {{hash=59477af47c8143744934c15fe6ea4d9b}{%
+           family={Sugeno},
+           familyi={S\bibinitperiod},
+           given={Michio},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{10eff5167c1ab3db82185302cf3c3418}
+      \strng{fullhash}{10eff5167c1ab3db82185302cf3c3418}
+      \strng{bibnamehash}{10eff5167c1ab3db82185302cf3c3418}
+      \strng{authorbibnamehash}{10eff5167c1ab3db82185302cf3c3418}
+      \strng{authornamehash}{10eff5167c1ab3db82185302cf3c3418}
+      \strng{authorfullhash}{10eff5167c1ab3db82185302cf3c3418}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Systems, Man, and Cybernetics}
+      \field{number}{1}
+      \field{title}{Fuzzy identification of systems and its applications to modeling and control}
+      \field{volume}{15}
+      \field{year}{1985}
+      \field{pages}{116\bibrangedash 132}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1109/TSMC.1985.6313399
+      \endverb
+    \endentry
+    \entry{benitez:1997}{article}{}
+      \name{author}{3}{}{%
+        {{hash=3d5088c710c261b098bf406f653b75f7}{%
+           family={Benítez},
+           familyi={B\bibinitperiod},
+           given={José\bibnamedelima Manuel},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=8d799264d3fa976eaa36c730cd8564c6}{%
+           family={Castro},
+           familyi={C\bibinitperiod},
+           given={Juan\bibnamedelima Luis},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=8a01dab0d4979d0a0898318be14bd64b}{%
+           family={Requena},
+           familyi={R\bibinitperiod},
+           given={Ignacio},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{a6e0c48b913b27aee0194c0781e4cc14}
+      \strng{fullhash}{a6e0c48b913b27aee0194c0781e4cc14}
+      \strng{bibnamehash}{a6e0c48b913b27aee0194c0781e4cc14}
+      \strng{authorbibnamehash}{a6e0c48b913b27aee0194c0781e4cc14}
+      \strng{authornamehash}{a6e0c48b913b27aee0194c0781e4cc14}
+      \strng{authorfullhash}{a6e0c48b913b27aee0194c0781e4cc14}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Neural Networks}
+      \field{number}{5}
+      \field{title}{Are artificial neural networks black boxes?}
+      \field{volume}{8}
+      \field{year}{1997}
+      \field{pages}{1156\bibrangedash 1164}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/72.623216
+      \endverb
+    \endentry
+    \entry{kenesei:2012}{article}{}
+      \name{author}{2}{}{%
+        {{hash=138f5dbb7531900123cb6511e4af93fe}{%
+           family={Kenesei},
+           familyi={K\bibinitperiod},
+           given={Tamás},
+           giveni={T\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{fullhash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{bibnamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authorbibnamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authornamehash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \strng{authorfullhash}{388d068d0f4b1ae15e6b4907b482e2f0}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Artificial Intelligence Research}
+      \field{number}{2}
+      \field{title}{Interpretable support vector regression}
+      \field{volume}{1}
+      \field{year}{2012}
+      \field{pages}{11\bibrangedash 21}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.5430/air.v1n2p11
+      \endverb
+    \endentry
+    \entry{nelles:2001}{book}{}
+      \name{author}{1}{}{%
+        {{hash=a6482c9439d17117e06bb1190135d3f1}{%
+           family={Nelles},
+           familyi={N\bibinitperiod},
+           given={Oliver},
+           giveni={O\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{a6482c9439d17117e06bb1190135d3f1}
+      \strng{fullhash}{a6482c9439d17117e06bb1190135d3f1}
+      \strng{bibnamehash}{a6482c9439d17117e06bb1190135d3f1}
+      \strng{authorbibnamehash}{a6482c9439d17117e06bb1190135d3f1}
+      \strng{authornamehash}{a6482c9439d17117e06bb1190135d3f1}
+      \strng{authorfullhash}{a6482c9439d17117e06bb1190135d3f1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Nonlinear System Identification}
+      \field{year}{2001}
+      \verb{doi}
+      \verb 10.1007/978-3-662-04323-3
+      \endverb
+    \endentry
+    \entry{bhat:1990}{article}{}
+      \name{author}{2}{}{%
+        {{hash=63fee23800b9ce0a9165c833a498c795}{%
+           family={Bhat},
+           familyi={B\bibinitperiod},
+           given={Naveen},
+           giveni={N\bibinitperiod}}}%
+        {{hash=c7371491adcc30b097cebf615742a535}{%
+           family={McAvoy},
+           familyi={M\bibinitperiod},
+           given={Thomas\bibnamedelima J.},
+           giveni={T\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{eb38442d0c3426fd277cd2645e58e035}
+      \strng{fullhash}{eb38442d0c3426fd277cd2645e58e035}
+      \strng{bibnamehash}{eb38442d0c3426fd277cd2645e58e035}
+      \strng{authorbibnamehash}{eb38442d0c3426fd277cd2645e58e035}
+      \strng{authornamehash}{eb38442d0c3426fd277cd2645e58e035}
+      \strng{authorfullhash}{eb38442d0c3426fd277cd2645e58e035}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{4--5}
+      \field{title}{Use of neural nets for dynamic modeling and control of chemical process systems}
+      \field{volume}{14}
+      \field{year}{1990}
+      \field{pages}{573\bibrangedash 582}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1016/0098-1354(90)87028-N
+      \endverb
+    \endentry
+    \entry{chikkula:1998}{article}{}
+      \name{author}{3}{}{%
+        {{hash=9622369667e6d041051ef97ca7cc0d1f}{%
+           family={Chikkula},
+           familyi={C\bibinitperiod},
+           given={Yugender},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=476344bb30d750e92d349d76126fa921}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Jay\bibnamedelima H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=a96e37c1717a7c0890a66f42944d33dc}{%
+           family={Ogunnaike},
+           familyi={O\bibinitperiod},
+           given={Babatunde\bibnamedelima A.},
+           giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{d422dd28b6b04afd83866b677d1d35f9}
+      \strng{fullhash}{d422dd28b6b04afd83866b677d1d35f9}
+      \strng{bibnamehash}{d422dd28b6b04afd83866b677d1d35f9}
+      \strng{authorbibnamehash}{d422dd28b6b04afd83866b677d1d35f9}
+      \strng{authornamehash}{d422dd28b6b04afd83866b677d1d35f9}
+      \strng{authorfullhash}{d422dd28b6b04afd83866b677d1d35f9}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{12}
+      \field{title}{Dynamically scheduled {MPC} of nonlinear processes using hinging hyperplane models}
+      \field{volume}{44}
+      \field{year}{1998}
+      \field{pages}{2658\bibrangedash 2674}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1002/aic.690441208
+      \endverb
+    \endentry
+    \entry{kamper:2021}{article}{}
+      \name{author}{4}{}{%
+        {{hash=24c3cfbe0a018f6b16e0627b4bf1b8f0}{%
+           family={Kämper},
+           familyi={K\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=6392e82e3240ddc0810cb81c5370be8d}{%
+           family={Holtwerth},
+           familyi={H\bibinitperiod},
+           given={Alexander},
+           giveni={A\bibinitperiod}}}%
+        {{hash=6cd887d65835b4b80d1c8c655af177a8}{%
+           family={Leenders},
+           familyi={L\bibinitperiod},
+           given={Ludger},
+           giveni={L\bibinitperiod}}}%
+        {{hash=fd03c790c12211b75b16ce32065406a6}{%
+           family={Bardow},
+           familyi={B\bibinitperiod},
+           given={André},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{05fafad9c1ce0043098dce0c025683d0}
+      \strng{fullhash}{59f832afa3317a50092c2a820be1f204}
+      \strng{bibnamehash}{59f832afa3317a50092c2a820be1f204}
+      \strng{authorbibnamehash}{59f832afa3317a50092c2a820be1f204}
+      \strng{authornamehash}{05fafad9c1ce0043098dce0c025683d0}
+      \strng{authorfullhash}{59f832afa3317a50092c2a820be1f204}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in Energy Research}
+      \field{title}{{AutoMoG 3D}: automated data-driven model generation of multi-energy systems using hinging hyperplanes}
+      \field{volume}{9}
+      \field{year}{2021}
+      \field{pages}{719658}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3389/fenrg.2021.719658
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

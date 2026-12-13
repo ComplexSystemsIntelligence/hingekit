@@ -1,0 +1,105 @@
+\chapter{Sums, maxima and shared hinges}\label{ch:sums}
+\begin{roadmap}
+A tree gives each hinge a part of the data. The models of this chapter let every hinge act on the whole input space. Adding hinges gives Breiman's original model, which is a neural network with one hidden layer. Taking the maximum of many planes gives convex models, and signed sums of maxima give every continuous piecewise-linear function. The chapter ends with a model in which several outputs share one set of hinges, and with the choice of the number of hinges.
+\end{roadmap}
+
+\section{Sums of hinges}\label{sec:sums:sum}
+
+Breiman's original model adds hinges instead of nesting them \cite{breiman:1993}:
+\begin{equation}\label{eq:sums:sum}
+  \hat y(\vx) = \vx_e\T\vtheta_0 + \sum_{j=1}^{K} s_j \max\bigl(0,\; s_j\,\vx_e\T\vw_j\bigr), \qquad s_j \in \{-1, +1\} .
+\end{equation}
+A term with $s_j = +1$ is a convex bend, $\max(0, \vx_e\T\vw_j)$; a term with $s_j = -1$ is a concave one, $\min(0, \vx_e\T\vw_j)$. By \cref{eq:intro:relu} the model is a neural network with one hidden layer of $K$ rectified linear units and a direct linear path. Each hinge acts on the whole input space, so the model is continuous everywhere, and $K$ hinges can form many more than $K$ regions.
+
+Two counts describe the capacity of the model. It has $(K+1)(d+1)$ parameters, a plane for every hinge and one for the linear part, where $d$ is the number of inputs. Its regions are the cells into which $K$ hyperplanes cut the input space, and $K$ hyperplanes in general position form
+\begin{equation}\label{eq:sums:regions}
+  R(K, d) = \sum_{i=0}^{\min(K,d)} \binom{K}{i}
+\end{equation}
+cells. Eight hinges in two inputs can therefore form up to $1 + 8 + 28 = 37$ regions with $27$ parameters, where a tree with eight leaves has at most sixteen. The regions of a sum are not free, however: the planes of neighbouring cells differ by exactly one hinge term, which is what keeps the surface continuous. Breiman showed that this constrained family is still rich. For functions that are smooth enough, in the sense of a bounded second moment of their Fourier transform, the best sum of $K$ hinges has an integrated squared error that falls as $1/K$, at a rate that does not depend on the number of inputs \cite{breiman:1993}. The rate is the one known for sigmoid networks, and it explains why sums of hinges remain usable in problems with many inputs, where a grid of local models is out of reach.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.72\textwidth]{relu_units}
+\caption{A sum of three hinges on the sine wave. The thin lines are the individual units, each zero on one side of its hinge; the thick line is their sum with the linear part.}\label{fig:sums:units}
+\end{figure}
+
+\Cref{fig:sums:units} shows the parts of a fitted model. The parameters are found by nonlinear least squares (\cref{alg:additive}). Once the active side of every hinge is fixed, the model is linear in its parameters, so the Jacobian is exact and cheap, and the trust-region solver of SciPy converges in a few dozen iterations. The starting point matters more than the solver. The package offers two: random hyperplanes through the data, and the hinges of a tree fitted first. A hinge that is active for almost no sample, or for almost all, has turned into a part of the linear term; such starts are redrawn (\code{min\_active}).
+
+\begin{algobox}{Fitting a sum of hinges}{additive}
+\KwIn{data; number of hinges $K$; number of restarts}
+standardise the inputs and the output\;
+\For{every restart and every pattern of signs tried}{
+  start the hinges: random planes through data points, or the hinges of a tree with $K$ leaves\;
+  minimise $\sum_k (y_k - \hat y(\vx_k))^2$ over $\vtheta_0, \vw_1, \ldots, \vw_K$ by trust-region least squares with the exact Jacobian\;
+}
+keep the solution with the smallest error and transform it back to the original units\;
+\end{algobox}
+
+\begin{lstlisting}
+net = hk.AdditiveHingeRegressor(n_hinges=8, init="tree", n_restarts=2, random_state=0)
+net.fit(X, y)
+net.linear_, net.hinges_, net.signs_    # the plane, the hinge directions, their signs
+net.active(X_new)                       # which hinges are active at each row
+print(hk.interpret.describe_additive(net, feature_names))
+\end{lstlisting}
+
+The last line prints the model as a formula, one line per hinge, as in \cref{sec:read:rank}.
+
+\section{Convex and difference-of-convex models}\label{sec:sums:ghh}
+
+A single maximum can be taken over more than two planes. The maximum of $M$ planes is a convex piecewise-linear function, the max-affine model, and it is the right model when the relation is known to be convex: a cost curve, an energy demand. With \code{convex=False} the minimum is taken, for concave relations. Wang and Sun proved that every continuous piecewise-linear function is a signed sum of such maxima, the generalised hinging hyperplane model \cite{wang:2005},
+\begin{equation}\label{eq:sums:ghh}
+  \hat y(\vx) = \sum_{i=1}^{I} s_i \max\bigl(\vx_e\T\vtheta_{i,1}, \ldots, \vx_e\T\vtheta_{i,M_i}\bigr), \qquad s_i \in \{-1,+1\} ,
+\end{equation}
+with at most $d+1$ planes in each maximum. The smallest useful case is the difference of two maxima, a convex part minus a convex part \cite{siahkamari:2020}. The form is general, and it keeps a structure that optimisation methods can use.
+
+These models are fitted by the generalisation of the hinge-finding idea. Each sample is assigned to the plane that is in force for it in every unit; with the assignments fixed the model is linear and is solved by least squares; the assignments are updated, and the alternation is finished by a nonlinear least-squares polish over all planes.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{convex_dc}
+\caption{Left: a convex relation fitted by the maximum of four planes. Right: a wavy relation fitted by a difference-of-convex model; the convex and the concave parts, shifted to a common level, add up to the fitted curve.}\label{fig:sums:dc}
+\end{figure}
+
+\Cref{fig:sums:dc} shows both models in one input. On the left the fitted curve is the upper envelope of four lines and cannot be anything but convex, however noisy the data are. On the right neither part follows the data, yet their sum does, with a coefficient of determination of \hk{dc_r2}.
+
+\begin{lstlisting}
+convex = hk.MaxAffineRegressor(n_pieces=4, random_state=0).fit(X, y)        # convex.planes_
+dc = hk.DCHingeRegressor(n_convex=3, n_concave=3, random_state=0).fit(X, y)  # dc.convex_, dc.concave_
+ghh = hk.GeneralizedHingeRegressor(n_units=4, order=3, random_state=0).fit(X, y)
+\end{lstlisting}
+
+In \code{GeneralizedHingeRegressor}, \code{n\_units} is the number of maxima, \code{order} the number of planes in each, and \code{signs} their signs (alternating by default). All three share the attributes \code{pieces\_} and \code{signs\_} and the methods \code{active} and \code{local\_models}.
+
+\section{Several outputs with shared hinges}\label{sec:sums:multi}
+
+A process often has several outputs that change their behaviour at the same operating boundaries: a temperature and a conversion that both respond to the same saturation. Fitting one model per output would place the hinges separately, and the two models would have different regions. The shared-hinge model uses one set of hinges for all outputs,
+\begin{equation}\label{eq:sums:multi}
+  \hat y_o(\vx) = \vx_e\T\vtheta_o + \sum_{j=1}^{K} c_{oj} \max\bigl(0, \vx_e\T\vw_j\bigr), \qquad o = 1, \ldots, n_{\mathrm{out}} ,
+\end{equation}
+so the model has one partition of the input space, and only the planes inside the regions differ between outputs. For fixed hinges the weights $c_{oj}$ and the linear parts follow from least squares for all outputs at once, so only the hinges are searched.
+
+\begin{lstlisting}
+shared = hk.MultiOutputHingeRegressor(n_hinges=1, random_state=0).fit(X, Y)   # Y: N x 2
+shared.hinges_                 # the common hinges
+coef, intercept = shared.local_models(X_new)   # (n, outputs, d) and (n, outputs)
+\end{lstlisting}
+
+In a test with two outputs that both bend along the line $x_1 + 0.5x_2 = 0$, with different slopes on either side and noise of $0.05$, one shared hinge recovers the line as $x_1 + \hk{multi_w2}\,x_2 = 0$ and fits the outputs with errors of \hk{multi_rmse_a} and \hk{multi_rmse_b}, the noise level.
+
+\section{How many hinges}\label{sec:sums:size}
+
+The number of hinges is the one size parameter of a sum. Too few and the model misses bends; too many and it follows the noise. Cross-validation answers the question directly: \code{select\_size} fits every candidate size on the folds and reports the mean error and its spread.
+
+\begin{lstlisting}
+result = hk.select_size(
+    lambda k: hk.AdditiveHingeRegressor(k, n_restarts=2, init="tree", random_state=0),
+    X, y, sizes=[2, 4, 6, 8, 10], cv=4)
+result["mean"], result["std"], result["best"], result["best_one_se"]
+\end{lstlisting}
+
+The right panel of \cref{fig:tree:size} shows the result for a surface with four hills. The error falls steeply up to six hinges and slowly after; the spread over the folds is large at six and eight hinges, a sign that the search finds solutions of different quality there, and small at ten. Both the smallest error and the one-standard-error rule select \hk{size_best} hinges. The same function chooses any size parameter, such as the depth of a tree or the number of pieces of a convex model, and \code{information\_criteria} of \cref{sec:tree:ic} gives a second opinion without refitting.
+
+\input{worked/ch04}
+
+\begin{summarybox}{Models whose hinges act everywhere}
+A sum of hinges is the continuous all-purpose model; start it from a tree. Use the max-affine model when convexity is known and the difference-of-convex model when an optimiser needs that structure. Share the hinges when several outputs belong to one process. Choose the number of hinges by cross-validation.
+\end{summarybox}

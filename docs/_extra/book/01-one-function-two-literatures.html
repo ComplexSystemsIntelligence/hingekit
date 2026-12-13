@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 One function, two literatures · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/01-one-function-two-literatures.html" />
+<meta property="og:title" content="1 One function, two literatures · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/01-one-function-two-literatures.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!--l. 1-->
+<h2 class="chapterHead"><span class="titlemark">Chapter 1</span><br/><a id="x3-20001"></a>One function, two literatures</h2>
+<div class="box roadmap">
+<!--l. 3--><p class="indent">   A hinge is two planes and the line along which one takes over from the other.
+This chapter introduces the function with a small example, shows that it is the
+rectified linear unit under an older name, and explains why models built
+from it are worth a toolbox of their own. It closes with a map of the
+book.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">1.1   </span> <a id="x3-30001.1"></a>A bend in the data</h3>
+<!--l. 8--><p class="noindent">Consider a process whose output falls slowly with an input up to a point and
+rises steeply beyond it. A straight line through the measurements is too high at
+one end and too low at the other. The simplest repair is to use two lines, one for
+each part of the range, and to let them meet. The model is then the larger of the
+two lines at every point, </p><table class="equation"><tr><td>
+<!--l. 9--><p class="indent">
+</p><!--l. 9--><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mstyle class="label" id="x3-3001r1"></mstyle><!--endlabel--><mi>h</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> max</mtext><mo> ⁡<!--FUNCTION APPLICATION--> </mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><mstyle mathvariant="bold"><mi>𝜃</mi><msub><mrow></mrow></msub></mstyle></mrow><mrow>
+<mn>1</mn></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><mstyle mathvariant="bold"><mi>𝜃</mi><msub><mrow></mrow></msub></mstyle></mrow><mrow>
+<mn>2</mn></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mo class="MathClass-open" stretchy="false">[</mo><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mspace class="thickpace" width="0.28em"></mspace><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</math></td><td class="eq-no">(1.1)</td></tr></table>
+<!--l. 12--><p class="indent">   or the smaller of the two when the curve bends the other way.
+This is the <span class="ec-lmri-10x-x-109">hinge function </span>of Breiman [<a id="x3-3002"></a><a href="bibliography.html#cite.0@breiman:1993">4</a>]. With several inputs the
+two lines become two hyperplanes, and the place where they meet,
+<!--l. 12--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>𝜃</mi><msub><mrow></mrow></msub></mstyle><mrow><mn>1</mn></mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>𝜃</mi><msub><mrow></mrow></msub></mstyle><mrow><mn>2</mn></mrow><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></math>, is
+itself a hyperplane: the hinge. It divides the input space into two regions, and in
+each of them one linear model holds.
+</p>
+<figure class="figure">
+<!--l. 15--><p class="noindent"><img alt="Figure1.1" src="main_web0x.svg"/>
+<a id="x3-3003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 1.1</span><span class="ec-lmbx-10">. </span></span><span class="content"><span class="ec-lmr-10">A hinge with one input. The model is the larger of two lines; the</span>
+<span class="ec-lmr-10">dashed continuations are never used. The hinge is the point where the lines cross,</span>
+<span class="ec-lmr-10">and it separates the regions in which each line is the model.</span>
+</span></figcaption><!--tex4ht:label?: x3-3003r1 -->
+</figure>
+<!--l. 33--><p class="indent">   Figure <a href="#x3-3003r1">1.1</a> shows everything there is to the function. It has two properties
+that the rest of the book exploits. The model is linear on either side of the hinge,
+so each side can be read like a linear regression: a coefficient is the change of the
+output per unit of an input, in the units of the data. And the model is
+continuous, because the hinge lies exactly where the two planes agree;
+nothing jumps when an operating point moves from one region to the
+other.
+</p><!--l. 35--><p class="indent">   A hinge is therefore the smallest nonlinear model that is still made
+of linear models. With <span class="ec-lmtt-10x-x-109">hingekit </span>it is found and printed in three lines:
+</p><!--l. 36-->
+<pre class="lstlisting" id="listing-1"><span class="label"><a id="x3-3004r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">hingekit</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">HingingHyperplaneTree</span></span> 
+<span class="label"><a id="x3-3005r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">HingingHyperplaneTree</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">max_depth</span></span><span style="color:#000000"><span class="ec-lmtt-9">=0,</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">random_state</span></span><span style="color:#000000"><span class="ec-lmtt-9">=0)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-3006r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">describe</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!--l. 41-->
+<pre class="lstlisting" id="listing-2"><span class="label"><a id="x3-3007r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">node</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">0</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">N</span></span><span style="color:#000000"><span class="ec-lmtt-9">=600,</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#000000"><span class="ec-lmtt-9">=0.051,</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">rho</span></span><span style="color:#000000"><span class="ec-lmtt-9">=1.00]:</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">h1</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">h2</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-3008r2"></a></span><span style="color:#000000"> </span><span style="color:#000000"> </span><span style="color:#000000"> </span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">h1</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">-0.991*</span></span><span style="color:#000000"><span class="ec-lmtt-9">x1</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">+0.499*</span></span><span style="color:#000000"><span class="ec-lmtt-9">x2</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">+0.501</span></span> 
+<span class="label"><a id="x3-3009r3"></a></span><span style="color:#000000"> </span><span style="color:#000000"> </span><span style="color:#000000"> </span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">h2</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">+1.05*</span></span><span style="color:#000000"><span class="ec-lmtt-9">x1</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">+1*</span></span><span style="color:#000000"><span class="ec-lmtt-9">x2</span></span><span style="color:#000000"> </span><span style="color:#000000"><span class="ec-lmtt-9">-0.0272</span></span></pre>
+<!--l. 46--><p class="indent">   The printed text is the whole model: two planes and the rule that picks
+between them.
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.2   </span> <a id="x3-40001.2"></a>The hinge and the rectified linear unit</h3>
+<!--l. 50--><p class="noindent">The unit that neural networks are built from today,
+<!--l. 50--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mtext class="qopname">max</mtext><mo> ⁡<!--FUNCTION APPLICATION--> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><msup><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo></math>, is a
+hinge whose second plane is zero [<a id="x3-4001"></a><a href="bibliography.html#cite.0@nair:2010">5</a>]. The converse holds as well, since
+</p><table class="equation"><tr><td>
+<!--l. 51--><p class="indent">
+</p><!--l. 51--><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mstyle class="label" id="x3-4002r2"></mstyle><!--endlabel--><mtext class="qopname">max</mtext><mo> ⁡<!--FUNCTION APPLICATION--> </mo><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo><mtext class="qopname"> max</mtext><mo> ⁡<!--FUNCTION APPLICATION--> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>a</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mtext class="qopname">min</mtext><mo> ⁡<!--FUNCTION APPLICATION--> </mo><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>b</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">max</mtext><mo> ⁡<!--FUNCTION APPLICATION--> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</math></td><td class="eq-no">(1.2)</td></tr></table>
+<!--l. 54--><p class="indent">   Every hinge is a plane plus a rectified linear unit, and a sum of hinges is a
+network with one hidden layer of such units and a linear connection from the
+inputs to the output. Networks of rectified linear units compute continuous
+piecewise-linear functions, and every such function can be computed by one [<a id="x3-4003"></a><a href="bibliography.html#cite.0@arora:2018">6</a>];
+the number of linear regions they can form grows quickly with their size [<a id="x3-4004"></a><a href="bibliography.html#cite.0@montufar:2014">7</a>]. Tao
+and co-authors review this family of models and its roots in hinging hyperplanes
+[<a id="x3-4005"></a><a href="bibliography.html#cite.0@tao:2022">8</a>].
+</p><!--l. 56--><p class="indent">   The two literatures ask different questions about the same function. Deep
+learning trains very many units by stochastic gradient descent and treats the
+result as a black box. The older literature of system identification uses few
+units, places each of them with care, and then works with what a small
+piecewise-linear model offers: local linear models that can be read and used. This
+book takes the second view, and borrows from the first where it helps. It
+keeps the older vocabulary because it puts the local linear models at the
+centre.
+</p><!--l. 58--><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.3   </span> <a id="x3-50001.3"></a>What a piecewise-linear model offers</h3>
+<!--l. 60--><p class="noindent">A model made of a handful of linear pieces sits between a linear model and a
+black box, and it inherits something from each. From the black box it takes the
+ability to follow a bend, a saturation or an interaction. From the linear model it
+takes the following.
+</p>
+<ul class="itemize1">
+<li class="itemize">
+<!--l. 63--><p class="noindent"><span class="ec-lmri-10x-x-109">It can be read. </span>Inside a region the model is a list of coefficients with
+     units.
+     </p></li>
+<li class="itemize">
+<!--l. 64--><p class="noindent"><span class="ec-lmri-10x-x-109">It can be told what is known. </span>A statement such as “more heating never
+     lowers the temperature” is a linear condition on the coefficients of
+     each piece and can be imposed exactly while the model is identified
+     (chapter <a href="06-telling-the-model-what-is.html#x8-590006">6</a>).
+     </p></li>
+<li class="itemize">
+<!--l. 65--><p class="noindent"><span class="ec-lmri-10x-x-109">It can be analysed exactly. </span>The regions are polyhedra and can be listed.
+     The largest value of the model on a box, or whether it ever decreases in
+     an input, is then a matter of a few linear programmes, not of sampling
+     (chapter <a href="08-reading-and-questioning-a-fitted.html#x10-800008">8</a>).
+     </p></li>
+<li class="itemize">
+<!--l. 66--><p class="noindent"><span class="ec-lmri-10x-x-109">It linearises itself. </span>A controller needs a linear model at the current
+     operating  point.  Here  that  model  is  read  off,  not  computed  by
+     differentiation (chapter <a href="10-dynamic-systems-local-linear-models.html#x12-10200010">10</a>).
+     </p></li>
+<li class="itemize">
+<!--l. 67--><p class="noindent"><span class="ec-lmri-10x-x-109">It fits into an optimisation problem. </span>A piecewise-linear model is a set of
+     mixed-integer linear constraints, so a solver can search over its inputs
+     to proven optimality (chapter <a href="12-from-a-fitted-model-to.html#x14-12900012">12</a>).</p></li></ul>
+<!--l. 70--><p class="indent">   None of these depends on how the hinges were found, and the package
+separates the two questions accordingly. Several estimators build models from
+hinges, in different arrangements and with different search methods; one set of
+tools then works on all of them, through a single method, <span class="ec-lmtt-10x-x-109">local_models</span>, that
+returns the linear model in force at any point.
+</p><!--l. 72--><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.4   </span> <a id="x3-60001.4"></a>The family at a glance</h3>
+<!--l. 74--><p class="noindent">Hinges can be combined in a small number of ways, and each way has been
+proposed as a model class of its own. Figure <a href="#x3-6001r2">1.2</a> arranges them by how the
+hinges are put together. The toolbox implements all of them behind one
+interface.
+</p>
+<figure class="figure">
+<!--l. 77--><p class="noindent"><img alt="Figure1.2" src="main_web1x.svg"/>
+<a id="x3-6001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 1.2</span><span class="ec-lmbx-10">. </span></span><span class="content"><span class="ec-lmr-10">The model family of the book. Every box is a way of combining hinges,</span>
+<span class="ec-lmr-10">and every model in it is piecewise linear, so the tools for constraints, analysis,</span>
+<span class="ec-lmr-10">dynamics and deployment apply to all of them.</span>
+</span></figcaption><!--tex4ht:label?: x3-6001r2 -->
+</figure>
+<!--l. 97--><p class="indent">   A tree nests hinges, so that each hinge works on a part of the data
+(chapter <a href="03-hinge-trees.html#x5-230003">3</a>). A sum adds hinges that each act everywhere, which is the
+one-hidden-layer network (chapter <a href="04-sums-maxima-and-shared-hinges.html#x6-350004">4</a>). A maximum over more than two planes
+gives convex models, and signed sums of such maxima give every continuous
+piecewise-linear function. Minima of one-input hinges give models that select
+their inputs and decompose into curves and interactions, and a partition by
+a maximum of planes gives the PARC model; these are the subject of
+chapter <a href="05-models-that-find-their-own.html#x7-470005">5</a>.
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.5   </span> <a id="x3-70001.5"></a>Notation</h3>
+<!--l. 101--><p class="noindent">Vectors are bold lower-case letters and matrices bold capitals. An input vector
+<!--l. 101--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>x</mi></mstyle></math> has
+<!--l. 101--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math> components; the
+extended vector <!--l. 101--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mo class="MathClass-open" stretchy="false">[</mo><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mspace class="thickpace" width="0.28em"></mspace><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></math>
+carries a one for the intercept, so a plane is
+<!--l. 101--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></math> with
+<!--l. 101--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></math>
+parameters.
+</p><!--l. 103--><p class="indent">   A model is identified from <!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>
+samples <!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></math>. In the
+code, <span class="ec-lmtt-10x-x-109">X </span>is the <!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi> <mo class="MathClass-bin" stretchy="false">×</mo><mi>d</mi></math>
+matrix of inputs and <span class="ec-lmtt-10x-x-109">y </span>the vector of outputs; a plane is stored as
+a row with the intercept last. Dynamic models use the output
+<!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></math> and the input
+<!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></math> at the sampling instant
+<!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>. Fitted quantities
+carry a hat, as in <!--l. 103--><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ŷ</mi></math>,
+and the names of fitted attributes in the code end in an underscore, following
+scikit-learn.
+</p><!--l. 105--><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.6   </span> <a id="x3-80001.6"></a>The way through the book</h3>
+<!--l. 107--><p class="noindent">The chapters follow a model through its life. Chapter <a href="02-finding-one-hinge.html#x4-90002">2</a> finds a single hinge in
+four ways. Chapter <a href="03-hinge-trees.html#x5-230003">3</a> grows hinges into a tree, chooses its size and prunes it.
+Chapter <a href="04-sums-maxima-and-shared-hinges.html#x6-350004">4</a> adds hinges into sums, convex and difference-of-convex models, and
+models with several outputs. Chapter <a href="05-models-that-find-their-own.html#x7-470005">5</a> presents the models that find their own
+structure: adaptive hinges, EHH networks, PARC and boosted trees. Chapter <a href="06-telling-the-model-what-is.html#x8-590006">6</a>
+builds prior knowledge into the local models, and chapter <a href="07-classification-with-hinges.html#x9-710007">7</a> turns to
+classification.
+</p><!--l. 109--><p class="indent">   The second half is about the fitted model. Chapter <a href="08-reading-and-questioning-a-fitted.html#x10-800008">8</a> lists its regions,
+answers questions about it exactly, and ranks and merges its hinges.
+Chapter <a href="09-the-model-as-a-fuzzy.html#x11-920009">9</a> reads it as a fuzzy rule base, which also yields a tree without
+jumps. Chapter <a href="10-dynamic-systems-local-linear-models.html#x12-10200010">10</a> uses hinge models for dynamic systems, with general
+and with structured models, and runs a predictive controller on them.
+Chapter <a href="11-how-far-to-trust-a.html#x13-11900011">11</a> attaches intervals to the predictions and watches the error.
+Chapter <a href="12-from-a-fitted-model-to.html#x14-12900012">12</a> covers what a model needs once it leaves the notebook, and
+chapter <a href="13-benchmarks-and-honest-limits.html#x15-14400013">13</a> compares the models on benchmark data and says where each of
+them fails. The appendices give an overview of the package, a one-line
+description of every public function, and the equations of the simulated
+processes.
+                                                                     
+
+                                                                     
+</p>
+<!--l. 1-->
+<!--l. 1--><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-finding-one-hinge.html'><small>Next</small>Finding one hinge</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-30001.1'>1.1 A bend in the data</a></li><li><a href='#x3-40001.2'>1.2 The hinge and the rectified linear unit</a></li><li><a href='#x3-50001.3'>1.3 What a piecewise-linear model offers</a></li><li><a href='#x3-60001.4'>1.4 The family at a glance</a></li><li><a href='#x3-70001.5'>1.5 Notation</a></li><li><a href='#x3-80001.6'>1.6 The way through the book</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

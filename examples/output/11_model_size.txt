@@ -1,0 +1,41 @@
+Pruning sequence (validation RMSE):
+  leaves  alpha     RMSE
+      22     0.00  0.358
+      21     0.04  0.356
+      20     0.16  0.356
+      19     0.24  0.356
+      18     0.35  0.356
+      17     0.42  0.355
+      16     0.57  0.356
+      15     1.03  0.358
+      14     1.20  0.356
+      12     2.14  0.358
+      11     2.66  0.361
+      10     3.69  0.362
+       9     9.17  0.372
+       8    18.33  0.392
+       7    47.16  0.471
+       6    71.68  0.551
+       5    87.59  0.598
+       3   165.91  0.857
+       2   253.34  0.995
+       1   375.73  1.144
+
+Test RMSE against the noise-free surface:
+  full tree        22 leaves  0.189
+  best subtree     17 leaves  0.182
+  one-SE subtree   10 leaves  0.202
+
+Information criteria on the training data:
+  model            parameters      BIC      GCV
+  full tree              192   -1044.7  0.1431
+  best subtree           150   -1322.0  0.1309
+  one-SE subtree          87   -1624.5  0.1296
+
+Sum of hinges, 4-fold cross-validation:
+   2 hinges  1.069 +- 0.026
+   4 hinges  0.815 +- 0.028
+   6 hinges  0.461 +- 0.131
+   8 hinges  0.421 +- 0.158
+  10 hinges  0.331 +- 0.016
+  smallest error: 10 hinges; one-SE rule: 10 hinges
