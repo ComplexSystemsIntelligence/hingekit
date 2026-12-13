@@ -41,6 +41,5 @@ book/build.log
 book/_build_epub/
 book/_build_web/
 book/main.pdf
-book/crossref.json
 book/web_pages.json
 book/cover/*.pdf.bak

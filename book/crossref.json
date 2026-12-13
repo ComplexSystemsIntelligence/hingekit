@@ -1,0 +1,1792 @@
+{
+ "HingeFit": {
+  "module": "hingekit.hinge",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.hinge.HingeFit.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02_one_hinge"
+  ],
+  "examples": []
+ },
+ "HingeFunction": {
+  "module": "hingekit.hinge",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.hinge.HingeFunction.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "HingeNode": {
+  "module": "hingekit.hinge",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.hinge.HingeNode.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": []
+ },
+ "HingingHyperplaneTree": {
+  "module": "hingekit.hinge",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.hinge.HingingHyperplaneTree.html",
+  "chapters": [
+   1,
+   3,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees",
+   "ch06_constraints",
+   "ch08_reading",
+   "ch09_fuzzy",
+   "ch10_dynamics_control",
+   "ch11_trust",
+   "ch12_use"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_relu_network",
+   "03_constraints",
+   "04_dynamic_model",
+   "05_predictive_control",
+   "06_generalised_and_adaptive",
+   "08_reading_the_model",
+   "09_deployment",
+   "10_ph_process",
+   "11_model_size",
+   "12_uncertainty",
+   "13_structured_dynamics"
+  ]
+ },
+ "fit_hinge": {
+  "module": "hingekit.hinge",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.hinge.fit_hinge.html",
+  "chapters": [
+   2,
+   3
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02_one_hinge"
+  ],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "fit_hinge_classical": {
+  "module": "hingekit.hingefinding",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.hingefinding.fit_hinge_classical.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02_one_hinge"
+  ],
+  "examples": []
+ },
+ "GlobalHingeFit": {
+  "module": "hingekit.globalfit",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.globalfit.GlobalHingeFit.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": []
+ },
+ "fit_hinges_global": {
+  "module": "hingekit.globalfit",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.globalfit.fit_hinges_global.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02_one_hinge"
+  ],
+  "examples": []
+ },
+ "AdditiveHingeRegressor": {
+  "module": "hingekit.additive",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.additive.AdditiveHingeRegressor.html",
+  "chapters": [
+   4,
+   8,
+   9,
+   10,
+   12
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04_sums",
+   "ch08_reading",
+   "ch09_fuzzy",
+   "ch10_dynamics_control",
+   "ch12_use"
+  ],
+  "examples": [
+   "02_relu_network",
+   "04_dynamic_model",
+   "06_generalised_and_adaptive",
+   "08_reading_the_model",
+   "09_deployment",
+   "10_ph_process",
+   "11_model_size",
+   "13_structured_dynamics"
+  ]
+ },
+ "DCHingeRegressor": {
+  "module": "hingekit.general",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.general.DCHingeRegressor.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "06_generalised_and_adaptive"
+  ]
+ },
+ "GeneralizedHingeRegressor": {
+  "module": "hingekit.general",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.general.GeneralizedHingeRegressor.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "MaxAffineRegressor": {
+  "module": "hingekit.general",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.general.MaxAffineRegressor.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04_sums"
+  ],
+  "examples": [
+   "06_generalised_and_adaptive"
+  ]
+ },
+ "EHHRegressor": {
+  "module": "hingekit.lattice",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.lattice.EHHRegressor.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05_structure"
+  ],
+  "examples": [
+   "14_ehh_parc_multioutput"
+  ]
+ },
+ "MultiOutputHingeRegressor": {
+  "module": "hingekit.lattice",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.lattice.MultiOutputHingeRegressor.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04_sums"
+  ],
+  "examples": [
+   "14_ehh_parc_multioutput"
+  ]
+ },
+ "PARCRegressor": {
+  "module": "hingekit.lattice",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.lattice.PARCRegressor.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05_structure"
+  ],
+  "examples": [
+   "14_ehh_parc_multioutput"
+  ]
+ },
+ "AdaptiveHingeRegressor": {
+  "module": "hingekit.adaptive",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.adaptive.AdaptiveHingeRegressor.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05_structure"
+  ],
+  "examples": [
+   "06_generalised_and_adaptive",
+   "10_ph_process",
+   "14_ehh_parc_multioutput"
+  ]
+ },
+ "BasisFunction": {
+  "module": "hingekit.adaptive",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.adaptive.BasisFunction.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": []
+ },
+ "HingeBoostingRegressor": {
+  "module": "hingekit.ensemble",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.ensemble.HingeBoostingRegressor.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05_structure"
+  ],
+  "examples": [
+   "06_generalised_and_adaptive"
+  ]
+ },
+ "AdditiveHingeClassifier": {
+  "module": "hingekit.classify",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.classify.AdditiveHingeClassifier.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07_classification"
+  ],
+  "examples": [
+   "07_classification"
+  ]
+ },
+ "HingeTreeClassifier": {
+  "module": "hingekit.classify",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.classify.HingeTreeClassifier.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07_classification"
+  ],
+  "examples": [
+   "07_classification"
+  ]
+ },
+ "information_criteria": {
+  "module": "hingekit.selection",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.selection.information_criteria.html",
+  "chapters": [
+   3,
+   4
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees",
+   "ch04_sums"
+  ],
+  "examples": [
+   "11_model_size"
+  ]
+ },
+ "n_parameters": {
+  "module": "hingekit.selection",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.selection.n_parameters.html",
+  "chapters": [
+   3
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees"
+  ],
+  "examples": [
+   "11_model_size"
+  ]
+ },
+ "prune_tree": {
+  "module": "hingekit.selection",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.selection.prune_tree.html",
+  "chapters": [
+   3
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees"
+  ],
+  "examples": [
+   "11_model_size"
+  ]
+ },
+ "pruning_path": {
+  "module": "hingekit.selection",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.selection.pruning_path.html",
+  "chapters": [
+   3
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees"
+  ],
+  "examples": [
+   "11_model_size"
+  ]
+ },
+ "select_size": {
+  "module": "hingekit.selection",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.selection.select_size.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04_sums"
+  ],
+  "examples": [
+   "11_model_size"
+  ]
+ },
+ "coefficient_bounds": {
+  "module": "hingekit.constraints",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.constraints.coefficient_bounds.html",
+  "chapters": [
+   6,
+   10
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints"
+  ],
+  "examples": [
+   "10_ph_process"
+  ]
+ },
+ "combine": {
+  "module": "hingekit.constraints",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.constraints.combine.html",
+  "chapters": [
+   6,
+   10
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints"
+  ],
+  "examples": [
+   "10_ph_process"
+  ]
+ },
+ "gain_bounds": {
+  "module": "hingekit.constraints",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.constraints.gain_bounds.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints"
+  ],
+  "examples": [
+   "03_constraints"
+  ]
+ },
+ "monotone": {
+  "module": "hingekit.constraints",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.constraints.monotone.html",
+  "chapters": [
+   6,
+   8,
+   10
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints",
+   "ch08_reading"
+  ],
+  "examples": [
+   "03_constraints",
+   "10_ph_process"
+  ]
+ },
+ "shared_coefficients": {
+  "module": "hingekit.constraints",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.constraints.shared_coefficients.html",
+  "chapters": [
+   6,
+   10
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints",
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "04_dynamic_model",
+   "05_predictive_control"
+  ]
+ },
+ "Region": {
+  "module": "hingekit.analysis",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.Region.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": []
+ },
+ "continuity_gaps": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.continuity_gaps.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "extrema": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.extrema.html",
+  "chapters": [
+   8,
+   12,
+   13
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading",
+   "ch12_use"
+  ],
+  "examples": [
+   "08_reading_the_model",
+   "09_deployment"
+  ]
+ },
+ "linear_regions": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.linear_regions.html",
+  "chapters": [
+   4,
+   6,
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch04_sums",
+   "ch06_constraints",
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model",
+   "14_ehh_parc_multioutput"
+  ]
+ },
+ "lipschitz_constant": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.lipschitz_constant.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "region_ids": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.region_ids.html",
+  "chapters": [
+   8,
+   11
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch11_trust"
+  ],
+  "examples": []
+ },
+ "region_table": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.region_table.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "verify_monotone": {
+  "module": "hingekit.analysis",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.analysis.verify_monotone.html",
+  "chapters": [
+   6,
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints",
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "describe_additive": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.describe_additive.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04_sums"
+  ],
+  "examples": []
+ },
+ "feature_importance": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.feature_importance.html",
+  "chapters": [
+   7,
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": [
+   "07_classification"
+  ]
+ },
+ "hinge_similarity": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.hinge_similarity.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "local_sensitivity": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.local_sensitivity.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": []
+ },
+ "merge_hinges": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.merge_hinges.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "prune_hinges": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.prune_hinges.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "rank_hinges": {
+  "module": "hingekit.interpret",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.interpret.rank_hinges.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "OLSResult": {
+  "module": "hingekit.ols",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.ols.OLSResult.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": []
+ },
+ "error_reduction_ratios": {
+  "module": "hingekit.ols",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.ols.error_reduction_ratios.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "forward_selection": {
+  "module": "hingekit.ols",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.ols.forward_selection.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "FuzzyHingeModel": {
+  "module": "hingekit.fuzzy",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.FuzzyHingeModel.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09_fuzzy"
+  ],
+  "examples": [
+   "08_reading_the_model"
+  ]
+ },
+ "gaussian_membership": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.gaussian_membership.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "gaussian_similarity": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.gaussian_similarity.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "interactive_or": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.interactive_or.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09_fuzzy"
+  ],
+  "examples": []
+ },
+ "interactive_or_reduce": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.interactive_or_reduce.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "jaccard_similarity": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.jaccard_similarity.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "merge_similar_values": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.merge_similar_values.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "sigmoid_membership": {
+  "module": "hingekit.fuzzy",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.fuzzy.sigmoid_membership.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "NARXModel": {
+  "module": "hingekit.dynamics",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.dynamics.NARXModel.html",
+  "chapters": [
+   6,
+   10,
+   12,
+   13
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints",
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "10_ph_process",
+   "13_structured_dynamics"
+  ]
+ },
+ "arx_properties": {
+  "module": "hingekit.dynamics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.dynamics.arx_properties.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "free_run": {
+  "module": "hingekit.dynamics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.dynamics.free_run.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "03_constraints",
+   "04_dynamic_model"
+  ]
+ },
+ "narx_regressors": {
+  "module": "hingekit.dynamics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.dynamics.narx_regressors.html",
+  "chapters": [
+   6,
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints",
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "03_constraints",
+   "04_dynamic_model",
+   "05_predictive_control"
+  ]
+ },
+ "select_orders": {
+  "module": "hingekit.dynamics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.dynamics.select_orders.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": []
+ },
+ "HammersteinModel": {
+  "module": "hingekit.structured",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.structured.HammersteinModel.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "13_structured_dynamics"
+  ]
+ },
+ "WienerModel": {
+  "module": "hingekit.structured",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.structured.WienerModel.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "13_structured_dynamics"
+  ]
+ },
+ "fit_simulation": {
+  "module": "hingekit.structured",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.structured.fit_simulation.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "13_structured_dynamics"
+  ]
+ },
+ "PredictiveController": {
+  "module": "hingekit.control",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.control.PredictiveController.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "05_predictive_control"
+  ]
+ },
+ "arx_step_response": {
+  "module": "hingekit.control",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.control.arx_step_response.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "local_linear_model": {
+  "module": "hingekit.control",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.control.local_linear_model.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "run_closed_loop": {
+  "module": "hingekit.control",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.control.run_closed_loop.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "05_predictive_control"
+  ]
+ },
+ "ConformalIntervals": {
+  "module": "hingekit.uncertainty",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.uncertainty.ConformalIntervals.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11_trust"
+  ],
+  "examples": [
+   "12_uncertainty"
+  ]
+ },
+ "PerformanceMonitor": {
+  "module": "hingekit.uncertainty",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.uncertainty.PerformanceMonitor.html",
+  "chapters": [
+   11,
+   12
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11_trust"
+  ],
+  "examples": [
+   "12_uncertainty"
+  ]
+ },
+ "local_confidence_band": {
+  "module": "hingekit.uncertainty",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.uncertainty.local_confidence_band.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11_trust"
+  ],
+  "examples": [
+   "12_uncertainty"
+  ]
+ },
+ "DriftMonitor": {
+  "module": "hingekit.mlops",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.DriftMonitor.html",
+  "chapters": [
+   11,
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "MILPModel": {
+  "module": "hingekit.mlops",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.MILPModel.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": []
+ },
+ "RecursiveUpdater": {
+  "module": "hingekit.mlops",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.RecursiveUpdater.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "from_dict": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.from_dict.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "load_model": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.load_model.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "model_card": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.model_card.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "optimize_output": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.optimize_output.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "save_model": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.save_model.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "to_dict": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.to_dict.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "to_milp": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.to_milp.html",
+  "chapters": [
+   12,
+   13
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "to_onnx": {
+  "module": "hingekit.mlops",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.mlops.to_onnx.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": [
+   "09_deployment"
+  ]
+ },
+ "PHProcess": {
+  "module": "hingekit.processes",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.processes.PHProcess.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "C",
+  "worked": [],
+  "examples": [
+   "10_ph_process"
+  ]
+ },
+ "WaterHeater": {
+  "module": "hingekit.processes",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.processes.WaterHeater.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "04_dynamic_model",
+   "05_predictive_control"
+  ]
+ },
+ "make_hammerstein": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_hammerstein.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "C",
+  "worked": [],
+  "examples": [
+   "13_structured_dynamics"
+  ]
+ },
+ "make_hinge": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_hinge.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "C",
+  "worked": [],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "make_ph_process": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_ph_process.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "C",
+  "worked": [],
+  "examples": [
+   "10_ph_process"
+  ]
+ },
+ "make_piecewise_classes": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_piecewise_classes.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07_classification"
+  ],
+  "examples": [
+   "07_classification"
+  ]
+ },
+ "make_sinc_surface": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_sinc_surface.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "C",
+  "worked": [],
+  "examples": []
+ },
+ "make_sine_product": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_sine_product.html",
+  "chapters": [
+   3,
+   5
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees",
+   "ch05_structure"
+  ],
+  "examples": [
+   "06_generalised_and_adaptive",
+   "11_model_size",
+   "14_ehh_parc_multioutput"
+  ]
+ },
+ "make_water_heater": {
+  "module": "hingekit.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.datasets.make_water_heater.html",
+  "chapters": [
+   6,
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch06_constraints",
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "03_constraints",
+   "04_dynamic_model",
+   "05_predictive_control",
+   "13_structured_dynamics"
+  ]
+ },
+ "plot_additive_units_1d": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_additive_units_1d.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": [
+   "02_relu_network"
+  ]
+ },
+ "plot_closed_loop": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_closed_loop.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "05_predictive_control"
+  ]
+ },
+ "plot_decision_regions_2d": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_decision_regions_2d.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07_classification"
+  ],
+  "examples": []
+ },
+ "plot_drift": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_drift.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12_use"
+  ],
+  "examples": []
+ },
+ "plot_error_reduction": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_error_reduction.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08_reading"
+  ],
+  "examples": []
+ },
+ "plot_gate_map": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_gate_map.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09_fuzzy"
+  ],
+  "examples": []
+ },
+ "plot_hinge_tree_1d": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_hinge_tree_1d.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "plot_intervals": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_intervals.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11_trust"
+  ],
+  "examples": [
+   "12_uncertainty"
+  ]
+ },
+ "plot_memberships": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_memberships.html",
+  "chapters": [
+   9
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09_fuzzy"
+  ],
+  "examples": []
+ },
+ "plot_pruning_path": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_pruning_path.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": [
+   "11_model_size"
+  ]
+ },
+ "plot_regions_2d": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_regions_2d.html",
+  "chapters": [
+   3,
+   4
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03_trees",
+   "ch04_sums"
+  ],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "plot_simulation": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_simulation.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10_dynamics_control"
+  ],
+  "examples": [
+   "04_dynamic_model"
+  ]
+ },
+ "plot_static_curve": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_static_curve.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": [
+   "13_structured_dynamics"
+  ]
+ },
+ "plot_tree_1d": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.plot_tree_1d.html",
+  "chapters": [],
+  "chapter": null,
+  "appendix": "A",
+  "worked": [],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "style": {
+  "module": "hingekit.plotting",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.plotting.style.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch02_one_hinge",
+   "ch03_trees",
+   "ch04_sums",
+   "ch05_structure",
+   "ch07_classification",
+   "ch08_reading",
+   "ch09_fuzzy",
+   "ch10_dynamics_control",
+   "ch11_trust",
+   "ch12_use"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_relu_network",
+   "03_constraints",
+   "04_dynamic_model",
+   "05_predictive_control",
+   "11_model_size",
+   "12_uncertainty",
+   "13_structured_dynamics"
+  ]
+ },
+ "rmse": {
+  "module": "hingekit",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/hingekit/api/generated/hingekit.rmse.html",
+  "chapters": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [
+   "ch02_one_hinge",
+   "ch03_trees",
+   "ch04_sums",
+   "ch05_structure",
+   "ch06_constraints",
+   "ch08_reading",
+   "ch09_fuzzy",
+   "ch10_dynamics_control",
+   "ch11_trust",
+   "ch12_use"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_relu_network",
+   "03_constraints",
+   "04_dynamic_model",
+   "06_generalised_and_adaptive",
+   "08_reading_the_model",
+   "09_deployment",
+   "11_model_size",
+   "12_uncertainty",
+   "14_ehh_parc_multioutput"
+  ]
+ }
+}
