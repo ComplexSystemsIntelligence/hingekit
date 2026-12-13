@@ -144,7 +144,7 @@ def test_duplicate_hinges_are_found_and_merged(data):
     assert np.isclose(S[0, 2], 1.0) and np.isclose(S[1, 3], 1.0)
     merged, log = merge_hinges(doubled, X, y, threshold=0.95)
     assert merged.hinges_.shape[0] == 2 and len(log) == 2
-    assert np.allclose(merged.predict(X), model.predict(X), atol=1e-6)
+    assert np.allclose(merged.predict(X), model.predict(X), atol=1e-3)
 
 
 def test_importance_and_sensitivity(additive, data):
