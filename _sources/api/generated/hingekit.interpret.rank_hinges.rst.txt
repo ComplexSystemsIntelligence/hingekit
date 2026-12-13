@@ -1,0 +1,15 @@
+﻿hingekit.interpret.rank\_hinges
+===============================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: rank_hinges
+
+.. include:: /api/book_links/hingekit.interpret.rank_hinges.rst
+
+.. minigallery:: hingekit.interpret.rank_hinges hingekit.rank_hinges
+   :add-heading: Examples that use rank_hinges
+
+.. raw:: html
+
+    <div class="clearer"></div>

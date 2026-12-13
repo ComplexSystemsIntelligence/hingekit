@@ -1,0 +1,18 @@
+﻿hingekit.uncertainty.PerformanceMonitor
+=======================================
+
+.. currentmodule:: hingekit.uncertainty
+
+.. autoclass:: PerformanceMonitor
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: /api/book_links/hingekit.uncertainty.PerformanceMonitor.rst
+
+.. minigallery:: hingekit.uncertainty.PerformanceMonitor hingekit.PerformanceMonitor
+   :add-heading: Examples that use PerformanceMonitor
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_piecewise\_classes
+==========================================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_piecewise_classes
+
+.. include:: /api/book_links/hingekit.datasets.make_piecewise_classes.rst
+
+.. minigallery:: hingekit.datasets.make_piecewise_classes hingekit.make_piecewise_classes
+   :add-heading: Examples that use make_piecewise_classes
+
+.. raw:: html
+
+    <div class="clearer"></div>

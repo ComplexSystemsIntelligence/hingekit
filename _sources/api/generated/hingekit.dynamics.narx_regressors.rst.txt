@@ -1,0 +1,15 @@
+﻿hingekit.dynamics.narx\_regressors
+==================================
+
+.. currentmodule:: hingekit.dynamics
+
+.. autofunction:: narx_regressors
+
+.. include:: /api/book_links/hingekit.dynamics.narx_regressors.rst
+
+.. minigallery:: hingekit.dynamics.narx_regressors hingekit.narx_regressors
+   :add-heading: Examples that use narx_regressors
+
+.. raw:: html
+
+    <div class="clearer"></div>

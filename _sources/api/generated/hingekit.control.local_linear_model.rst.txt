@@ -1,0 +1,15 @@
+﻿hingekit.control.local\_linear\_model
+=====================================
+
+.. currentmodule:: hingekit.control
+
+.. autofunction:: local_linear_model
+
+.. include:: /api/book_links/hingekit.control.local_linear_model.rst
+
+.. minigallery:: hingekit.control.local_linear_model hingekit.local_linear_model
+   :add-heading: Examples that use local_linear_model
+
+.. raw:: html
+
+    <div class="clearer"></div>

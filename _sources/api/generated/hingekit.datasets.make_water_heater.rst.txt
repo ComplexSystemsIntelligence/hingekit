@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_water\_heater
+=====================================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_water_heater
+
+.. include:: /api/book_links/hingekit.datasets.make_water_heater.rst
+
+.. minigallery:: hingekit.datasets.make_water_heater hingekit.make_water_heater
+   :add-heading: Examples that use make_water_heater
+
+.. raw:: html
+
+    <div class="clearer"></div>

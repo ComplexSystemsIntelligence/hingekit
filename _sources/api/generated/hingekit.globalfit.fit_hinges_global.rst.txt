@@ -1,0 +1,15 @@
+﻿hingekit.globalfit.fit\_hinges\_global
+======================================
+
+.. currentmodule:: hingekit.globalfit
+
+.. autofunction:: fit_hinges_global
+
+.. include:: /api/book_links/hingekit.globalfit.fit_hinges_global.rst
+
+.. minigallery:: hingekit.globalfit.fit_hinges_global hingekit.fit_hinges_global
+   :add-heading: Examples that use fit_hinges_global
+
+.. raw:: html
+
+    <div class="clearer"></div>

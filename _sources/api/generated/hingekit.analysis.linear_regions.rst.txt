@@ -1,0 +1,15 @@
+﻿hingekit.analysis.linear\_regions
+=================================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: linear_regions
+
+.. include:: /api/book_links/hingekit.analysis.linear_regions.rst
+
+.. minigallery:: hingekit.analysis.linear_regions hingekit.linear_regions
+   :add-heading: Examples that use linear_regions
+
+.. raw:: html
+
+    <div class="clearer"></div>

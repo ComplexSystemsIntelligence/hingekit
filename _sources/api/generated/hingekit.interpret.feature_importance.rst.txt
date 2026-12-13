@@ -1,0 +1,15 @@
+﻿hingekit.interpret.feature\_importance
+======================================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: feature_importance
+
+.. include:: /api/book_links/hingekit.interpret.feature_importance.rst
+
+.. minigallery:: hingekit.interpret.feature_importance hingekit.feature_importance
+   :add-heading: Examples that use feature_importance
+
+.. raw:: html
+
+    <div class="clearer"></div>

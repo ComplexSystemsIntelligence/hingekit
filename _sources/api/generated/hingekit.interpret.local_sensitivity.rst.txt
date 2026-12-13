@@ -1,0 +1,15 @@
+﻿hingekit.interpret.local\_sensitivity
+=====================================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: local_sensitivity
+
+.. include:: /api/book_links/hingekit.interpret.local_sensitivity.rst
+
+.. minigallery:: hingekit.interpret.local_sensitivity hingekit.local_sensitivity
+   :add-heading: Examples that use local_sensitivity
+
+.. raw:: html
+
+    <div class="clearer"></div>

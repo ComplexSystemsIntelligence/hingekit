@@ -1,0 +1,15 @@
+﻿hingekit.mlops.model\_card
+==========================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: model_card
+
+.. include:: /api/book_links/hingekit.mlops.model_card.rst
+
+.. minigallery:: hingekit.mlops.model_card hingekit.model_card
+   :add-heading: Examples that use model_card
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.constraints.monotone
+=============================
+
+.. currentmodule:: hingekit.constraints
+
+.. autofunction:: monotone
+
+.. include:: /api/book_links/hingekit.constraints.monotone.rst
+
+.. minigallery:: hingekit.constraints.monotone hingekit.monotone
+   :add-heading: Examples that use monotone
+
+.. raw:: html
+
+    <div class="clearer"></div>

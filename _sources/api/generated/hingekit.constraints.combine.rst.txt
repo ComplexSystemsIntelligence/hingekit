@@ -1,0 +1,15 @@
+﻿hingekit.constraints.combine
+============================
+
+.. currentmodule:: hingekit.constraints
+
+.. autofunction:: combine
+
+.. include:: /api/book_links/hingekit.constraints.combine.rst
+
+.. minigallery:: hingekit.constraints.combine hingekit.combine
+   :add-heading: Examples that use combine
+
+.. raw:: html
+
+    <div class="clearer"></div>

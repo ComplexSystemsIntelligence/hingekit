@@ -1,0 +1,15 @@
+﻿hingekit.mlops.optimize\_output
+===============================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: optimize_output
+
+.. include:: /api/book_links/hingekit.mlops.optimize_output.rst
+
+.. minigallery:: hingekit.mlops.optimize_output hingekit.optimize_output
+   :add-heading: Examples that use optimize_output
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.constraints.gain\_bounds
+=================================
+
+.. currentmodule:: hingekit.constraints
+
+.. autofunction:: gain_bounds
+
+.. include:: /api/book_links/hingekit.constraints.gain_bounds.rst
+
+.. minigallery:: hingekit.constraints.gain_bounds hingekit.gain_bounds
+   :add-heading: Examples that use gain_bounds
+
+.. raw:: html
+
+    <div class="clearer"></div>

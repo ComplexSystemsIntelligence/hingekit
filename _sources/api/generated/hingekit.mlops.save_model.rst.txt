@@ -1,0 +1,15 @@
+﻿hingekit.mlops.save\_model
+==========================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: save_model
+
+.. include:: /api/book_links/hingekit.mlops.save_model.rst
+
+.. minigallery:: hingekit.mlops.save_model hingekit.save_model
+   :add-heading: Examples that use save_model
+
+.. raw:: html
+
+    <div class="clearer"></div>

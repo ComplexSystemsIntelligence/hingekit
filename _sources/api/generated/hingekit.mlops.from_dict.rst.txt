@@ -1,0 +1,15 @@
+﻿hingekit.mlops.from\_dict
+=========================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: from_dict
+
+.. include:: /api/book_links/hingekit.mlops.from_dict.rst
+
+.. minigallery:: hingekit.mlops.from_dict hingekit.from_dict
+   :add-heading: Examples that use from_dict
+
+.. raw:: html
+
+    <div class="clearer"></div>

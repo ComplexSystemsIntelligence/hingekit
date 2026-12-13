@@ -1,0 +1,15 @@
+﻿hingekit.analysis.continuity\_gaps
+==================================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: continuity_gaps
+
+.. include:: /api/book_links/hingekit.analysis.continuity_gaps.rst
+
+.. minigallery:: hingekit.analysis.continuity_gaps hingekit.continuity_gaps
+   :add-heading: Examples that use continuity_gaps
+
+.. raw:: html
+
+    <div class="clearer"></div>

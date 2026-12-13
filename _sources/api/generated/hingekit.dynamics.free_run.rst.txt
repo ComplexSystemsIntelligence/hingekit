@@ -1,0 +1,15 @@
+﻿hingekit.dynamics.free\_run
+===========================
+
+.. currentmodule:: hingekit.dynamics
+
+.. autofunction:: free_run
+
+.. include:: /api/book_links/hingekit.dynamics.free_run.rst
+
+.. minigallery:: hingekit.dynamics.free_run hingekit.free_run
+   :add-heading: Examples that use free_run
+
+.. raw:: html
+
+    <div class="clearer"></div>

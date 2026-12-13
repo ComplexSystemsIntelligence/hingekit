@@ -1,0 +1,15 @@
+﻿hingekit.analysis.region\_ids
+=============================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: region_ids
+
+.. include:: /api/book_links/hingekit.analysis.region_ids.rst
+
+.. minigallery:: hingekit.analysis.region_ids hingekit.region_ids
+   :add-heading: Examples that use region_ids
+
+.. raw:: html
+
+    <div class="clearer"></div>

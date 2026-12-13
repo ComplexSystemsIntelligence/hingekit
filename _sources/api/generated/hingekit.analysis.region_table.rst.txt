@@ -1,0 +1,15 @@
+﻿hingekit.analysis.region\_table
+===============================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: region_table
+
+.. include:: /api/book_links/hingekit.analysis.region_table.rst
+
+.. minigallery:: hingekit.analysis.region_table hingekit.region_table
+   :add-heading: Examples that use region_table
+
+.. raw:: html
+
+    <div class="clearer"></div>

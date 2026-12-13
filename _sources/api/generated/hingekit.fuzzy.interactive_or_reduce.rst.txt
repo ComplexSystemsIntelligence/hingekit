@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.interactive\_or\_reduce
+======================================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: interactive_or_reduce
+
+.. include:: /api/book_links/hingekit.fuzzy.interactive_or_reduce.rst
+
+.. minigallery:: hingekit.fuzzy.interactive_or_reduce hingekit.interactive_or_reduce
+   :add-heading: Examples that use interactive_or_reduce
+
+.. raw:: html
+
+    <div class="clearer"></div>

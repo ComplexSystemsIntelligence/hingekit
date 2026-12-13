@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_intervals
+=================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_intervals
+
+.. include:: /api/book_links/hingekit.plotting.plot_intervals.rst
+
+.. minigallery:: hingekit.plotting.plot_intervals hingekit.plot_intervals
+   :add-heading: Examples that use plot_intervals
+
+.. raw:: html
+
+    <div class="clearer"></div>

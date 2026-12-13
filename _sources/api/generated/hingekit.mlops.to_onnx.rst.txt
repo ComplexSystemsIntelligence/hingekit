@@ -1,0 +1,15 @@
+﻿hingekit.mlops.to\_onnx
+=======================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: to_onnx
+
+.. include:: /api/book_links/hingekit.mlops.to_onnx.rst
+
+.. minigallery:: hingekit.mlops.to_onnx hingekit.to_onnx
+   :add-heading: Examples that use to_onnx
+
+.. raw:: html
+
+    <div class="clearer"></div>

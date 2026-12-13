@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_hammerstein
+===================================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_hammerstein
+
+.. include:: /api/book_links/hingekit.datasets.make_hammerstein.rst
+
+.. minigallery:: hingekit.datasets.make_hammerstein hingekit.make_hammerstein
+   :add-heading: Examples that use make_hammerstein
+
+.. raw:: html
+
+    <div class="clearer"></div>

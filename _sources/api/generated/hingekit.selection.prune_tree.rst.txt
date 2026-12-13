@@ -1,0 +1,15 @@
+﻿hingekit.selection.prune\_tree
+==============================
+
+.. currentmodule:: hingekit.selection
+
+.. autofunction:: prune_tree
+
+.. include:: /api/book_links/hingekit.selection.prune_tree.rst
+
+.. minigallery:: hingekit.selection.prune_tree hingekit.prune_tree
+   :add-heading: Examples that use prune_tree
+
+.. raw:: html
+
+    <div class="clearer"></div>

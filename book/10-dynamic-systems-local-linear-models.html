@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10 Dynamic systems, local linear models and predictive control · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/10-dynamic-systems-local-linear-models.html" />
+<meta property="og:title" content="10 Dynamic systems, local linear models and predictive control · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/10-dynamic-systems-local-linear-models.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Open-access book on hinging hyperplanes in Python with the hingekit toolbox: identification of hinges, trees, sums, convex and adaptive piecewise-linear models, prior knowledge as constraints, exact analysis of linear regions, fuzzy rule bases, dynamic models, model predictive control, and deployment, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li class='current'><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 10</span><br/><a id="x12-10200010"></a>Dynamic systems, local linear models and predictive control</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The original purpose of our hinge models was the identification of nonlinear
+processes. This chapter shows how a static hinge model becomes a dynamic one,
+why one-step-ahead accuracy says little and free-run simulation says a lot, and
+how the local linear models give gains, poles and time constants at every
+operating point. Two simulated processes serve as examples: a water heater and a
+pH neutralisation. The chapter then turns to models with a prescribed structure,
+Hammerstein and Wiener, and to fitting a model to its free run, and it closes
+with model predictive control, in which the local linear models are put to
+work.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">10.1   </span> <a id="x12-10300010.1"></a>From regression to dynamics</h3>
+<!-- l. 8 --><p class="noindent">A dynamic model predicts the next output of a process from its recent past. In
+the NARX structure the regression vector collects past outputs and past inputs,
+</p><table class="equation"><tr><td>
+<!-- l. 9 --><p class="indent">
+</p><!-- l. 9 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-103001r1"></mstyle><!-- endlabel --><mi>ŷ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>f</mi><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>y</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thickpace" width="0.28em"></mspace><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.1)</td></tr></table>
+<!-- l. 12 --><p class="indent">   with the orders <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>y</mi></mrow></msub></math>,
+<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub></math> and the delay
+<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>. Any regression model
+can take the place of <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>
+[<a id="x12-103002"></a><a href="bibliography.html#cite.0@nelles:2001">31</a>]. When <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>
+                                                                     
+
+                                                                     
+is a hinge model, each of its regions holds a linear difference equation, a local
+ARX model: the process is described by a small number of linear dynamic models
+and by the hinges that say where each one applies.
+</p><!-- l. 14 --><p class="indent">   The class <a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference"><span class="ec-lmtt-10x-x-109">NARXModel</span></a> wraps any estimator of the package, or of scikit-learn,
+and takes care of the bookkeeping of lags.
+</p>
+<!-- l. 16 -->
+<pre class="lstlisting" id="listing-116"><span class="label"><a id="x12-103003r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hingekit.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_water_heater</span> 
+</span><span class="label"><a id="x12-103004r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = make_water_heater(1000, random_state=0), make_water_heater(1000, random_state=1)</span> 
+</span><span class="label"><a id="x12-103005r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference">NARXModel</a>(hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(3, random_state=0),</span> 
+</span><span class="label"><a id="x12-103006r4"></a></span><span style="color:#000000">                     <span class="ec-lmtt-9">n_y=2, n_u=2, delay=3, sample_time=2.0).fit(train.y, train.u)</span> 
+</span><span class="label"><a id="x12-103007r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">predict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test.u)</span>                    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">one step ahead</span> 
+</span><span class="label"><a id="x12-103008r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">simulate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test.u, clip=(0, 60))</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">free run</span></span></pre>
+<!-- l. 24 --><p class="indent">   The regressors are built by <span class="ec-lmtt-10x-x-109">narx_regressors(y, u, n_y,
+n_u, delay)</span>, which returns the matrix with the columns
+<!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>y</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and the
+target <!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>;
+it can be used directly with any estimator. The orders and the delay are chosen
+by <a class="api" href="../api/generated/hingekit.dynamics.select_orders.html" title="hingekit.dynamics.select_orders in the API reference"><span class="ec-lmtt-10x-x-109">select_orders</span></a>, which fits every combination of the candidates and ranks
+them by their free-run error on a validation record:
+</p>
+<!-- l. 26 -->
+<pre class="lstlisting" id="listing-117"><span class="label"><a id="x12-103009r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.dynamics.select_orders.html" title="hingekit.dynamics.select_orders in the API reference">select_orders</a>(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(1, random_state=0),</span> 
+</span><span class="label"><a id="x12-103010r2"></a></span><span style="color:#000000">                         <span class="ec-lmtt-9">train.y, train.u, valid.y, valid.u,</span> 
+</span><span class="label"><a id="x12-103011r3"></a></span><span style="color:#000000">                         <span class="ec-lmtt-9">n_y=(1, 2, 3), n_u=(1, 2), delay=(2, 3, 4))</span> 
+</span><span class="label"><a id="x12-103012r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span><span style="color:#000000">      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the best combination: orders, delay, one-step and free-run error</span></span></pre>
+<!-- l. 33 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">10.2   </span> <a id="x12-10400010.2"></a>One step ahead and free run</h3>
+<!-- l. 35 --><p class="noindent">The two prediction modes in the listing differ in what the model is given. One
+step ahead, it receives the measured past outputs at every step. In free run it
+receives only the input signal and its own past predictions, so its errors feed back
+and accumulate. A sampled process changes little between two samples, so almost
+any model predicts the next sample well; the free run exposes whether the
+model has learnt the dynamics. The function <a class="api" href="../api/generated/hingekit.dynamics.free_run.html" title="hingekit.dynamics.free_run in the API reference"><span class="ec-lmtt-10x-x-109">free_run</span></a> performs the
+simulation for any prediction function, and <span class="ec-lmtt-10x-x-109">free_run_rmse</span> compares it with a
+record.
+</p><!-- l. 37 --><p class="indent">   The water heater of the example is a tube heated electrically; the outlet
+temperature responds to the heating signal with a delay, and its gain depends
+                                                                     
+
+                                                                     
+strongly on the operating point: it is largest in the middle of the range and falls
+towards both ends [<a id="x12-104001"></a><a href="bibliography.html#cite.0@abonyi:2003">24</a>]. Table <a href="#x12-104002r1">10.1</a> compares four models of the same
+orders.
+</p>
+<div class="table">
+<!-- l. 39 --><p class="indent"> </p><figure class="float">
+<a id="x12-104002r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.1. </span></span><span class="content"><span class="ec-lmr-10">Water heater: one-step-ahead and free-run error on test data, in </span><span class="ts1-lmr10-">°</span><span class="ec-lmr-10">C.</span></span></figcaption><!-- tex4ht:label?: x12-104002r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-9"><colgroup id="TBL-9-1g"><col id="TBL-9-1"/><col id="TBL-9-2"/><col id="TBL-9-3"/></colgroup><tr id="TBL-9-1-"><td class="td11" id="TBL-9-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Model                              </span></td><td class="td11" id="TBL-9-1-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">One step ahead  </span></td><td class="td11" id="TBL-9-1-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Free run  </span></td>
+</tr><tr id="TBL-9-2-"><td class="td11" id="TBL-9-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Linear ARX                       </span></td><td class="td11" id="TBL-9-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.05         </span></td><td class="td11" id="TBL-9-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.73     </span></td></tr><tr id="TBL-9-3-"><td class="td11" id="TBL-9-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Hinge tree, one hinge </span></td><td class="td11" id="TBL-9-3-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.031 </span></td><td class="td11" id="TBL-9-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.34</span></td>
+</tr><tr id="TBL-9-4-"><td class="td11" id="TBL-9-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Hinge tree, shared dynamics  </span></td><td class="td11" id="TBL-9-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.029         </span></td><td class="td11" id="TBL-9-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.28     </span></td>
+</tr><tr id="TBL-9-5-"><td class="td11" id="TBL-9-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Sum of 3 hinges                  </span></td><td class="td11" id="TBL-9-5-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.02         </span></td><td class="td11" id="TBL-9-5-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.11     </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 53 --><p class="indent">   One step ahead, all four models are accurate to a few hundredths of a degree,
+and the differences look unimportant. In free run the linear model is
+off by 0.73 <span class="ts1-lmr10-x-x-109">°</span>C, a single hinge halves the error, and three hinges bring
+it to 0.11 <span class="ts1-lmr10-x-x-109">°</span>C. The shared-dynamics constraint of section <a href="06-telling-the-model-what-is.html#x8-630006.4">6.4</a> improves
+the tree in free run: with fewer dynamic parameters to estimate, the
+local models are more consistent with each other. Figure <a href="#x12-104003r1">10.1</a> shows the
+simulations.
+</p>
+<figure class="figure">
+<!-- l. 56 --><p class="noindent"><img alt="Figure 10.1" class="exfig" src="figures/dynamics_free_run.png"/> <a id="x12-104003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.1. </span></span><span class="content"><span class="ec-lmr-10">Free-run simulation of the water heater on test data. The models
+see only the heating signal of the lower panel. The linear model is wrong at both
+ends of the operating range, where the gain of the process is far below the single
+gain of the model.</span> </span></figcaption><!-- tex4ht:label?: x12-104003r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">10.3   </span> <a id="x12-10500010.3"></a>Linearisation without differentiation</h3>
+<!-- l. 62 --><p class="noindent">A nonlinear model is usually linearised by differentiating it at an operating point.
+A hinge model needs no differentiation: the local model at the operating point <span class="ec-lmri-10x-x-109">is</span>
+the linearisation, and it is exact throughout the region. The method <span class="ec-lmtt-10x-x-109">local_arx</span>
+returns it together with the quantities an engineer reads from a linear
+model.
+</p>
+<!-- l. 64 -->
+<pre class="lstlisting" id="listing-118"><span class="label"><a id="x12-105001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">local</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= model.local_arx(y_past=[25.0, 25.0], u_past=[0.5, 0.5])</span> 
+</span><span class="label"><a id="x12-105002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">local</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">local[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">local[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">local[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">poles</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">local[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time_constants</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span></pre>
+<!-- l. 68 --><p class="indent">   At an outlet temperature of 25 <span class="ts1-lmr10-x-x-109">°</span>C and a heating signal of
+<!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>, the
+model with three hinges has a local gain of 36.3 <span class="ts1-lmr10-x-x-109">°</span>C per unit of signal,
+two real poles inside the unit circle, and a dominant time constant of
+24.6 s.
+</p><!-- l. 70 --><p class="indent">   The quantities follow from the coefficients of the local model,
+<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow><mo> ∑</mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>j</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>c</mi></mrow></math>. The gain is
+<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mo>∑</mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>, the poles are
+the roots of <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>z</mi></mrow><mrow><mi>n</mi></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub><msup><mrow><mi>z</mi></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><mo class="MathClass-rel" stretchy="false">⋯</mo> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>n</mi></mrow></msub></mrow></math>,
+the local model is stable when all poles lie inside the unit circle, and a real pole
+<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> inside it corresponds to
+the time constant <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-rel" stretchy="false">|</mo><mi>p</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> with
+the sampling period <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>T</mi></mrow><mrow><mi>s</mi></mrow></msub></math>.
+The function <span class="ec-lmtt-10x-x-109">arx_properties(a, b, sample_time)</span> computes them for any
+coefficients.
+</p><!-- l. 72 --><p class="indent">   Repeating the computation along the operating range gives the steady-state
+characteristic of the model. For a constant input, <span class="ec-lmtt-10x-x-109">steady_state(u)</span> iterates the
+model to its equilibrium, and <span class="ec-lmtt-10x-x-109">static_curve</span> does so for a grid of inputs and
+records the output and the local gain at each.
+</p>
+<figure class="figure">
+<!-- l. 75 --><p class="noindent"><img alt="Figure 10.2" class="exfig" src="figures/dynamics_static.png"/> <a id="x12-105003r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.2.  </span></span><span class="content"><span class="ec-lmr-10">Steady-state  behaviour  of  the  heater  model  with  three  hinges
+compared  with  the  simulated  process.  Left:  outlet  temperature  against  heating
+signal. Right: the gain, which for the model is constant within each region.</span> </span></figcaption><!-- tex4ht:label?: x12-105003r2  -->
+</figure>
+<!-- l. 79 --><p class="indent">   Figure <a href="#x12-105003r2">10.2</a> compares the result with the process. The model was
+identified from dynamic data only, and no steady-state experiment was
+made; its static curve nevertheless follows that of the process. Three
+hinges give three levels of gain, high in the middle of the range and low
+at both ends, which is a coarse but correct picture of the bell-shaped
+gain of the heater. A comparison of this kind is the most informative
+single check of a nonlinear dynamic model, because a wrong gain will
+not show in one-step-ahead errors and will dominate the behaviour of a
+controller.
+</p>
+<h3 class="sectionHead"><span class="titlemark">10.4   </span> <a id="x12-10600010.4"></a>A hard case: pH neutralisation</h3>
+<!-- l. 83 --><p class="noindent">The second process is a continuous stirred tank in which acetic acid is neutralised
+by sodium hydroxide [<a id="x12-106001"></a><a href="bibliography.html#cite.0@bhat:1990">32</a>]. Its titration curve is steep near the equivalence point:
+the gain from flow rate to pH varies by more than an order of magnitude
+over the operating range, which makes the process a standard difficult
+benchmark.
+</p><!-- l. 85 --><p class="indent">   Two things are known about it without any data. The pH rises with the flow
+rate of the base, and the process is a stable first-order lag. Both are linear
+conditions on a first-order local model: a positive input coefficient, and an output
+coefficient between zero and one.
+</p>
+<!-- l. 87 -->
+<pre class="lstlisting" id="listing-119"><span class="label"><a id="x12-106002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">known</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= constraints.<a class="api" href="../api/generated/hingekit.constraints.combine.html" title="hingekit.constraints.combine in the API reference">combine</a>(constraints.<a class="api" href="../api/generated/hingekit.constraints.monotone.html" title="hingekit.constraints.monotone in the API reference">monotone</a>(2, 1),</span> 
+</span><span class="label"><a id="x12-106003r2"></a></span><span style="color:#000000">                            <span class="ec-lmtt-9">constraints.<a class="api" href="../api/generated/hingekit.constraints.coefficient_bounds.html" title="hingekit.constraints.coefficient_bounds in the API reference">coefficient_bounds</a>(2, 0, lower=0.0, upper=0.97))</span> 
+</span><span class="label"><a id="x12-106004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">est</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(2, constraints=known, random_state=0)</span> 
+</span><span class="label"><a id="x12-106005r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference">NARXModel</a>(est, n_y=1, n_u=1, delay=1, sample_time=0.2).fit(train.y, train.u)</span></span></pre>
+<figure class="figure">
+<!-- l. 95 --><p class="noindent"><img alt="Figure 10.3" class="exfig" src="figures/dynamics_ph.png"/> <a id="x12-106006r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.3. </span></span><span class="content"><span class="ec-lmr-10">Steady-state pH against the flow rate of the base: the process, a
+hinge tree of depth two, and the same tree identified with prior knowledge about
+monotonicity and stability.</span> </span></figcaption><!-- tex4ht:label?: x12-106006r3  -->
+</figure>
+<!-- l. 99 --><p class="indent">   In free run on test data the linear model has an error of 0.79 pH units, the
+unconstrained tree 0.46, and the tree with prior knowledge 0.28. Figure <a href="#x12-106006r3">10.3</a>
+shows where the improvement comes from. Away from the steep part, the
+excitation signal visits each operating point briefly, and the local models of the
+unconstrained tree are poorly determined; its static curve places the steep
+rise in two steps, one of them far from where the process has it. The
+constraints keep every local model physically meaningful, and the curve stays
+close to the process over the whole range. Both curves have small jumps,
+because the tree is not continuous across the boundaries of its inner
+nodes.
+</p>
+<h3 class="sectionHead"><span class="titlemark">10.5   </span> <a id="x12-10700010.5"></a>Hammerstein models</h3>
+<!-- l. 103 --><p class="noindent">A NARX model on a hinge model is general: it can represent any dependence on
+the past. Many processes have a simpler structure, and a model that has the
+same structure needs fewer parameters and can be read more directly. In a
+Hammerstein system a static nonlinearity of the input is followed by linear
+dynamics, </p><table class="equation"><tr><td>
+<!-- l. 104 --><p class="indent">
+</p><!-- l. 104 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-107001r2"></mstyle><!-- endlabel --><mtable class="aligned"><mtr><mtd columnalign="right"><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>y</mi></mrow></msub>
+</mrow></munderover><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub>
+</mrow></munderover><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>f</mi><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>j</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo></mtd><mtd columnalign="right"></mtd>
+</mtr><mtr><mtd columnalign="right"><mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi><mo class="MathClass-close" stretchy="false">)</mo></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>w</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>u</mi> <mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>m</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>M</mi></mrow></munderover><msub><mrow><mi>w</mi></mrow><mrow>
+<mi>m</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>u</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>κ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo></mtd>
+</mtr> </mtable>
+</mrow></math></td><td class="eq-no">(10.2)</td></tr></table>
+<!-- l. 107 --><p class="indent">   The curve <!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> is a sum of
+one-input hinges with knots <!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>κ</mi></mrow><mrow><mi>m</mi></mrow></msub></math>.
+With the knots fixed, the model is linear in the products
+<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math>.
+These are estimated by ordinary least squares and separated into
+                                                                     
+
+                                                                     
+<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math> and
+<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>w</mi></math> by a
+rank-one decomposition, the over-parameterisation method of Bai [<a id="x12-107002"></a><a href="bibliography.html#cite.0@bai:1998">33</a>].
+All parameters, the knots included, are then refined by nonlinear least
+squares. The model is scaled so that the linear part has unit gain; the curve
+<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> is
+then the steady-state characteristic of the model, up to the offset.
+</p>
+<!-- l. 109 -->
+<pre class="lstlisting" id="listing-120"><span class="label"><a id="x12-107003r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ham</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.structured.HammersteinModel.html" title="hingekit.structured.HammersteinModel in the API reference">HammersteinModel</a>(n_knots=4, n_y=1, n_u=1, delay=1).fit(y, u)</span> 
+</span><span class="label"><a id="x12-107004r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ham</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">a_</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ham.b_, ham.knots_, ham.weights_</span> 
+</span><span class="label"><a id="x12-107005r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ham</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nonlinearity</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">u_grid</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the curve f</span> 
+</span><span class="label"><a id="x12-107006r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ham</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">static_curve</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">u_grid</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">steady-state output</span> 
+</span><span class="label"><a id="x12-107007r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ham</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">linear_properties</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000">        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">gain (one), poles, time constants of the linear part</span> 
+</span><span class="label"><a id="x12-107008r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ham</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">simulate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y_init</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">u);  ham.free_run_rmse(y_test, u_test)</span></span></pre>
+<!-- l. 118 --><p class="indent">   On the system <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.9</mn><mspace class="thinspace" width="0.17em"></mspace><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.1</mn><mspace class="thinspace" width="0.17em"></mspace><mi>u</mi><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+the model recovers the pole as 0.901 and reaches a free-run error of 0.023, against
+0.6 for a linear model. The water heater is itself of Hammerstein type: the
+heating power is a static function of the signal, followed by linear heat
+transfer. A Hammerstein model with four knots and the orders of table <a href="#x12-104002r1">10.1</a>
+reaches a free-run error of 0.12 <span class="ts1-lmr10-x-x-109">°</span>C on the test record, close to the sum of
+three hinges, with fewer parameters and a curve that can be plotted
+(fig. <a href="#x12-107009r4">10.4</a>).
+</p>
+<figure class="figure">
+<!-- l. 121 --><p class="noindent"><img alt="Figure 10.4" class="exfig" src="figures/dynamics_structured.png"/> <a id="x12-107009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.4. </span></span><span class="content"><span class="ec-lmr-10">Static curves recovered by structured models from dynamic data.
+Left: Hammerstein model of a system with a quadratic input curve. Middle: Wiener
+model of a system with a saturating output. Right: Hammerstein model of the water
+heater.</span> </span></figcaption><!-- tex4ht:label?: x12-107009r4  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">10.6   </span> <a id="x12-10800010.6"></a>Wiener models</h3>
+<!-- l. 127 --><p class="noindent">In a Wiener system the order is reversed: linear dynamics come first, and a static
+nonlinearity acts on their output, as when a linear process is seen through a
+saturating sensor, </p><table class="equation"><tr><td>
+<!-- l. 128 --><p class="indent">
+</p><!-- l. 128 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-108001r3"></mstyle><!-- endlabel --><mi>x</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>y</mi></mrow></msub>
+</mrow></munderover><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>x</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub>
+</mrow></munderover><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>j</mi> <mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>c</mi><mo class="MathClass-bin" stretchy="false">+</mo><mi>g</mi><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mi>x</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.3)</td></tr></table>
+<!-- l. 131 --><p class="indent">   with <!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>
+again a sum of one-input hinges. The intermediate signal
+<!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> is not
+measured, so the model cannot be written as a regression on measured values. It
+is fitted to the simulated output instead: starting from a linear model, all
+parameters are adjusted by nonlinear least squares so that the output of
+eq. (<a href="#x12-108001r3">10.3</a>) follows the record. The linear part is scaled to unit gain, so
+<!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> is the
+steady-state curve.
+</p>
+<!-- l. 133 -->
+<pre class="lstlisting" id="listing-121"><span class="label"><a id="x12-108002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wiener</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.structured.WienerModel.html" title="hingekit.structured.WienerModel in the API reference">WienerModel</a>(n_knots=4, n_y=1, n_u=1, delay=1).fit(y, u)</span> 
+</span><span class="label"><a id="x12-108003r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wiener</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">simulate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">u_test</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">;</span></span><span style="color:#000000">  <span class="ec-lmtt-9">wiener.static_curve(u_grid);  wiener.linear_properties()</span></span></pre>
+<!-- l. 138 --><p class="indent">   For a first-order lag with the pole
+<!-- l. 138 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.8</mn></mrow></math> followed by the
+saturation <!-- l. 138 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">tanh</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mn>1.5</mn><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+the model finds the pole as 0.799 and a free-run error of 0.017, where a
+linear model has 0.145. The middle panel of fig. <a href="#x12-107009r4">10.4</a> shows the recovered
+                                                                     
+
+                                                                     
+curve.
+</p><!-- l. 140 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">10.7   </span> <a id="x12-10900010.7"></a>Fitting a model to its free run</h3>
+<!-- l. 142 --><p class="noindent">The models of the first sections are fitted to the one-step-ahead error, and judged
+by the free run. The two can be brought together. With the structure of a fitted
+model kept, its planes can be re-estimated to minimise the error of the free run
+itself, </p><table class="equation"><tr><td>
+<!-- l. 143 --><p class="indent">
+</p><!-- l. 143 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-109001r4"></mstyle><!-- endlabel --><msub><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow></msub><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi></mrow></msub><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>ŷ</mi></mrow><mrow><mstyle mathvariant="normal"><mi>sim</mi></mstyle></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">;</mo><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.4)</td></tr></table>
+<!-- l. 146 --><p class="indent">   where <!-- l. 146 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ŷ</mi></mrow><mrow><mstyle mathvariant="normal"><mi>sim</mi></mstyle></mrow></msub></math>
+is produced by feeding the model its own past outputs. The problem is nonlinear,
+because every simulated value depends on the earlier ones, and it is solved by
+nonlinear least squares from the one-step solution, with a small penalty that
+keeps the parameters near their start. For a tree the splits of the inner nodes stay
+fixed and the planes of the leaves move; for a sum of hinges all planes move and
+the signs stay.
+</p>
+<!-- l. 148 -->
+<pre class="lstlisting" id="listing-122"><span class="label"><a id="x12-109002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference">NARXModel</a>(hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(2, random_state=0),</span> 
+</span><span class="label"><a id="x12-109003r2"></a></span><span style="color:#000000">                     <span class="ec-lmtt-9">n_y=2, n_u=2, delay=3).fit(train.y, train.u)</span> 
+</span><span class="label"><a id="x12-109004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.structured.fit_simulation.html" title="hingekit.structured.fit_simulation in the API reference"><span class="ec-lmtt-9">fit_simulation</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train.y, train.u)</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">changes the model in place</span></span></pre>
+<!-- l. 154 --><p class="indent">   On the water heater the free-run error on test data falls from 0.34 to 0.27 <span class="ts1-lmr10-x-x-109">°</span>C
+for a tree with one hinge, and from 0.25 to 0.13 <span class="ts1-lmr10-x-x-109">°</span>C for a sum of two hinges. The
+gain is largest for small models, whose one-step fit leaves the most room. The
+method needs a record that is long enough: on a short record it fits the
+                                                                     
+
+                                                                     
+particular input sequence, and the improvement does not carry over to new
+data.
+</p><!-- l. 156 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">10.8   </span> <a id="x12-11000010.8"></a>Predictive control with the local linear models</h3>
+<!-- l. 158 --><p class="noindent">A model predictive controller needs a model that predicts well and that the
+optimiser can handle. A hinge model offers both, since it hands the controller a
+linear model at every sampling instant. The remaining sections of the chapter
+describe the controller of the package and compare, on the water heater,
+controllers that differ only in their internal model.
+</p><!-- l. 161 --><p class="indent">   Model predictive control computes, at every sampling instant, the sequence of
+future inputs that brings the predicted output to its setpoint over a horizon,
+applies the first element, and repeats. With a linear model and a quadratic cost
+the optimisation is a quadratic programme with a unique solution. With a
+general nonlinear model it is a nonconvex problem that has to be solved in real
+time.
+</p><!-- l. 163 --><p class="indent">   Hinge models allow a middle way that has been used since the first
+applications to process control [<a id="x12-110001"></a><a href="bibliography.html#cite.0@kenesei:2013">1</a>, <a id="x12-110002"></a><a href="bibliography.html#cite.0@chikkula:1998">34</a>]. At each instant the controller
+asks the model for the local linear model at the current operating point,
+computes its step response, and solves the linear problem with it. At the next
+instant the operating point may lie in another region, and the controller
+receives another model. The nonlinearity of the process is handled by the
+schedule of local models, and each optimisation remains a small convex
+problem.
+</p>
+<figure class="figure">
+<!-- l. 166 --><p class="noindent"><img alt="Figure 10.5" src="main_web12x.svg"/>
+<a id="x12-110003r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.5. </span></span><span class="content"><span class="ec-lmr-10">The control loop. At every sampling instant the hinge model supplies
+the linear model that is valid at the current operating point, and the controller
+solves a linear predictive control problem with it.</span>
+</span></figcaption><!-- tex4ht:label?: x12-110003r5  -->
+</figure>
+<!-- l. 183 --><p class="indent">   Figure <a href="#x12-110003r5">10.5</a> shows the loop. The controller of the package minimises the
+squared deviation from the setpoint over a prediction horizon and the squared
+input moves over a control horizon, subject to bounds on the input. The
+mismatch between the model and the process is handled in the manner of
+internal model control: the difference between the measured and the predicted
+output is filtered and added to the predictions, which removes steady-state
+offset.
+</p><!-- l. 185 --><p class="indent">   In formulas, with the step-response coefficients
+<!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo></mrow></math>
+of the current local model, the predicted outputs over the horizon
+<!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi>p</mi></mrow></msub></math> are
+<!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>f</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>S</mi></mstyle><mspace class="thinspace" width="0.17em"></mspace><mi mathvariant="normal">Δ</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow></math>, where
+<!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>f</mi></mstyle></math> is the
+free response (the future of the output if the input stayed constant),
+<!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow></math> holds the
+<!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi>c</mi></mrow></msub></math> future input
+moves, and <!-- l. 185 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>
+is the matrix of step-response coefficients. The controller minimises </p><table class="equation"><tr><td>
+<!-- l. 186 --><p class="indent">
+</p><!-- l. 186 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-110004r5"></mstyle><!-- endlabel --><mi>J</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mstyle mathvariant="bold"><mi>r</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>f</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>S</mi></mstyle><mspace class="thinspace" width="0.17em"></mspace><mi mathvariant="normal">Δ</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>λ</mi><msup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mi mathvariant="normal">Δ</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup>
+</mrow></math></td><td class="eq-no">(10.5)</td></tr></table>
+<!-- l. 189 --><p class="indent">   subject to the bounds on the input and on its moves, where
+<!-- l. 189 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>r</mi></mstyle></math> is the future
+setpoint and <!-- l. 189 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math>
+the move penalty.
+</p><!-- l. 191 --><p class="indent">   The quantities of eq. (<a href="#x12-110004r5">10.5</a>) follow from the local model in a few lines. For the local
+difference equation <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow><mo> ∑</mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+with dead time <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>,
+the step-response coefficients obey the recursion </p><table class="equation"><tr><td>
+<!-- l. 192 --><p class="indent">
+</p><!-- l. 192 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-110005r6"></mstyle><!-- endlabel --><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>d</mi></mrow></munderover><msub><mrow><mi>b</mi></mrow><mrow>
+<mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>m</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>y</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><mi>i</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></munderover><msub><mrow><mi>a</mi></mrow><mrow>
+<mi>m</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>m</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>i</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>H</mi></mrow><mrow><mi>p</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.6)</td></tr></table>
+<!-- l. 195 --><p class="indent">   with <!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math> beyond the
+input order, so the first <!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+coefficients are zero and the sequence tends to the local gain
+<!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mo>∑</mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. Column
+<!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> of
+<!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math> is this sequence
+shifted down by <!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math> rows,
+since a move made <!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+instants from now acts that much later. Without bounds the minimiser of
+eq. (<a href="#x12-110004r5">10.5</a>) is </p><table class="equation"><tr><td>
+<!-- l. 196 --><p class="indent">
+</p><!-- l. 196 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-110006r7"></mstyle><!-- endlabel --><mi mathvariant="normal">Δ</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>S</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>λ</mi><mstyle mathvariant="bold"><mi>I</mi></mstyle></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>r</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.7)</td></tr></table>
+<!-- l. 199 --><p class="indent">   a ridge regression of the predicted control error on the step response. The
+formula shows the role of the three tuning parameters. The move penalty
+<!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math>
+shrinks the moves as a ridge parameter shrinks coefficients; its effect depends on
+the size of the local gain, so a model with the right gain gives the same
+                                                                     
+
+                                                                     
+<!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math> the
+same meaning over the whole operating range. The prediction horizon
+<!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi>p</mi></mrow></msub></math>
+has to reach beyond the dead time and well into the response, or
+<!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math> contains little but zeros.
+The control horizon <!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi>c</mi></mrow></msub></math>
+is the number of free moves; one or two are usual. With bounds on the input and on
+its moves the same cost is minimised by a small quadratic programme. The free
+response <!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>f</mi></mstyle></math>
+is computed with the full hinge model, not with the local one, so only the effect
+of the future moves is linearised.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web13x.svg"/><a id="x12-110007r1"></a><a id="x12-110008r10"></a><a id="x12-110009r1"></a><a id="x12-110010r2"></a><a id="x12-110011r3"></a><a id="x12-110012r4"></a><a id="x12-110013r5"></a><a id="x12-110014r6"></a>
+</p><!-- l. 212 -->
+<pre class="lstlisting" id="listing-123"><span class="label"><a id="x12-110015r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">controller</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.control.PredictiveController.html" title="hingekit.control.PredictiveController in the API reference">PredictiveController</a>(model, n_y=2, n_u=2, delay=3, horizon=9,</span> 
+</span><span class="label"><a id="x12-110016r2"></a></span><span style="color:#000000">                                     <span class="ec-lmtt-9">control_horizon=2, move_penalty=20.0, error_filter=0.95)</span> 
+</span><span class="label"><a id="x12-110017r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">u = hk.<a class="api" href="../api/generated/hingekit.control.run_closed_loop.html" title="hingekit.control.run_closed_loop in the API reference">run_closed_loop</a>(controller, heater, setpoint, u_start=u_start, preview=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 217 --><p class="indent">   The helper functions are public as well: <span class="ec-lmtt-10x-x-109">local_linear_model(model,
+x)</span> returns the coefficients and the offset at one operating point, by
+<span class="ec-lmtt-10x-x-109">local_models</span> where the model has it and by finite differences otherwise, and
+<span class="ec-lmtt-10x-x-109">arx_step_response(a, b, delay, horizon)</span> the step response of a local
+model. A single control move is computed by <span class="ec-lmtt-10x-x-109">controller.control(y_history,
+u_history, setpoint)</span>, which is what an application calls at every sampling
+instant; <a class="api" href="../api/generated/hingekit.control.run_closed_loop.html" title="hingekit.control.run_closed_loop in the API reference"><span class="ec-lmtt-10x-x-109">run_closed_loop</span></a> wraps it around a simulated process. Any
+                                                                     
+
+                                                                     
+estimator can serve as <span class="ec-lmtt-10x-x-109">model</span>; for a plain linear regression the local model
+is the same everywhere, and the controller reduces to a classical linear
+one.
+</p>
+<h3 class="sectionHead"><span class="titlemark">10.9   </span> <a id="x12-11100010.9"></a>The heater under three controllers</h3>
+<!-- l. 221 --><p class="noindent">The experiment moves the setpoint of the heater in steps across its operating
+range, between 16 and 34 <span class="ts1-lmr10-x-x-109">°</span>C. Three controllers with identical tuning differ only
+in the model: a linear ARX model, a hinge tree with one hinge, and the same tree
+with shared dynamics.
+</p>
+<figure class="figure">
+<!-- l. 224 --><p class="noindent"><img alt="Figure 10.6" class="exfig" src="figures/control_closed_loop.png"/> <a id="x12-111001r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.6.  </span></span><span class="content"><span class="ec-lmr-10">Setpoint  tracking  on  the  water  heater.  The  controller  with  the
+linear model overshoots at the highest setpoint and undershoots at the lowest; the
+controller with the hinge model behaves alike at all levels.</span> </span></figcaption><!-- tex4ht:label?: x12-111001r6  -->
+</figure>
+<div class="table">
+<!-- l. 228 --><p class="indent"> </p><figure class="float">
+<a id="x12-111002r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.2. </span></span><span class="content"><span class="ec-lmr-10">Closed-loop performance on the heater: sum of squared control errors,
+sum of squared input moves, and the largest overshoot and undershoot at the
+extreme setpoints.</span> </span></figcaption><!-- tex4ht:label?: x12-111002r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/><col id="TBL-10-3"/><col id="TBL-10-4"/><col id="TBL-10-5"/></colgroup><tr id="TBL-10-1-"><td class="td11" id="TBL-10-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Internal model                   </span></td><td class="td11" id="TBL-10-1-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Error  </span></td><td class="td11" id="TBL-10-1-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Moves  </span></td><td class="td11" id="TBL-10-1-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Overshoot, </span><span class="ts1-lmr10-">°</span><span class="ec-lmr-10">C  </span></td><td class="td11" id="TBL-10-1-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Undershoot, </span><span class="ts1-lmr10-">°</span><span class="ec-lmr-10">C  </span></td>
+</tr><tr id="TBL-10-2-"><td class="td11" id="TBL-10-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Linear ARX                       </span></td><td class="td11" id="TBL-10-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">700   </span></td><td class="td11" id="TBL-10-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.83   </span></td><td class="td11" id="TBL-10-2-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.71        </span></td><td class="td11" id="TBL-10-2-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.78         </span></td>
+</tr><tr id="TBL-10-3-"><td class="td11" id="TBL-10-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Hinge tree                         </span></td><td class="td11" id="TBL-10-3-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">679   </span></td><td class="td11" id="TBL-10-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.88   </span></td><td class="td11" id="TBL-10-3-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.33        </span></td><td class="td11" id="TBL-10-3-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.19         </span></td>
+</tr><tr id="TBL-10-4-"><td class="td11" id="TBL-10-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Hinge tree, shared dynamics  </span></td><td class="td11" id="TBL-10-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">702   </span></td><td class="td11" id="TBL-10-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.85   </span></td><td class="td11" id="TBL-10-4-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.13        </span></td><td class="td11" id="TBL-10-4-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.19         </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 241 --><p class="indent">   The integral measures in table <a href="#x12-111002r2">10.2</a> hardly distinguish the controllers: the
+squared error is dominated by the unavoidable delay after each setpoint step. The
+difference is in the shape of the responses (fig. <a href="#x12-111001r6">10.6</a>). The linear model has one
+gain for the whole range, while the gain of the process varies several-fold across it
+(fig. <a href="#x12-105003r2">10.2</a>). With this model the output overshoots the highest setpoint by
+0.71 <span class="ts1-lmr10-x-x-109">°</span>C and dips 0.78 <span class="ts1-lmr10-x-x-109">°</span>C below the lowest. With the hinge tree with
+shared dynamics the overshoot is 0.13 <span class="ts1-lmr10-x-x-109">°</span>C and the undershoot 0.19 <span class="ts1-lmr10-x-x-109">°</span>C.
+One hinge, placed by the identification where the gain changes, gives
+the controller a model that is closer to the process at both ends of the
+range.
+</p><!-- l. 243 --><p class="indent">   The comparison also shows why chapter <a href="06-telling-the-model-what-is.html#x8-590006">6</a> matters for control. The controller
+divides by the local gain. A model whose local gain is wrong in sign or magnitude
+in a rarely visited region produces a controller that fails when the process goes
+there, and the failure does not show in any prediction error computed
+beforehand.
+</p>
+<h3 class="sectionHead" id="worked-example"><span class="titlemark">10.10   </span> <a id="x12-11200010.10"></a>Worked example: a process model from the record to the
+controller</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hingekit/blob/gh-pages/notebooks/auto_examples/book/ch10_dynamics_control.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch10_dynamics_control.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch10_dynamics_control.py</code></a></p>
+<!-- l. 4 --><p class="noindent">The water heater of chapter <a href="#x12-10200010">10</a> is taken through the whole chain: regressors,
+choice of the orders, one-step and free-run accuracy, local linear models, the
+static curve, a structured alternative, a refinement on the free run, and finally a
+predictive controller with its tuning parameters.
+</p><!-- l. 9 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch10_dynamics_control.py</span> of
+the repository; the  <a href="https://complexsystemsintelligence.github.io/hingekit/auto_examples/book/ch10_dynamics_control.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its
+outputs and offers it as a notebook.
+</p><!-- l. 11 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.10.1   </span> <a id="x12-11300010.10.1"></a>The record and the regressors</h4>
+<!-- l. 13 --><p class="noindent"><a class="api" href="../api/generated/hingekit.datasets.make_water_heater.html" title="hingekit.datasets.make_water_heater in the API reference"><span class="ec-lmtt-10x-x-109">make_water_heater</span></a> returns an identification record: the heating signal <span class="ec-lmtt-10x-x-109">u</span> between
+zero and one, held for random intervals, and the outlet temperature <span class="ec-lmtt-10x-x-109">y</span>, sampled
+                                                                     
+
+                                                                     
+every two seconds. <a class="api" href="../api/generated/hingekit.dynamics.narx_regressors.html" title="hingekit.dynamics.narx_regressors in the API reference"><span class="ec-lmtt-10x-x-109">narx_regressors</span></a> turns the two series into a regression problem;
+with two past outputs, two past inputs and a delay of three samples a row is
+<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>u</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>4</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> and the
+target is <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+</p>
+<!-- l. 20 -->
+<pre class="lstlisting" id="listing-124"><span class="label"><a id="x12-113001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x12-113002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sklearn.linear_model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">LinearRegression</span> 
+</span><span class="label"><a id="x12-113003r3"></a></span> 
+<span class="label"><a id="x12-113004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit as hk</span> 
+</span><span class="label"><a id="x12-113005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">make_water_heater</span> 
+</span><span class="label"><a id="x12-113006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit.processes</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">WaterHeater</span> 
+</span><span class="label"><a id="x12-113007r7"></a></span> 
+<span class="label"><a id="x12-113008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">train</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">valid, test = (</span> 
+</span><span class="label"><a id="x12-113009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">make_water_heater(1000, random_state=s)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0, 2, 1)</span> 
+</span><span class="label"><a id="x12-113010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-113011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Xr</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">target = hk.<a class="api" href="../api/generated/hingekit.dynamics.narx_regressors.html" title="hingekit.dynamics.narx_regressors in the API reference">narx_regressors</a>(train.y, train.u, n_y=2, n_u=2, delay=3)</span> 
+</span><span class="label"><a id="x12-113012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">set_printoptions</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">precision</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=3,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">suppress=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-113013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">record</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">train.y.shape,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">regressors:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">Xr.shape)</span> 
+</span><span class="label"><a id="x12-113014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">first</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">row:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">Xr[0],</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">target:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">target</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[0],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">3))</span></span></pre>
+<!-- l. 36 -->
+<pre class="lstlisting" id="listing-125"><span class="label"><a id="x12-113015r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">record</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1000,)  regressors: (996, 4)</span> 
+</span><span class="label"><a id="x12-113016r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">first</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">row: [35.252 35.252  1.     1.   ]  target: 35.252</span></span></pre>
+<!-- l. 41 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.10.2   </span> <a id="x12-11400010.10.2"></a>Choosing the orders</h4>
+<!-- l. 43 --><p class="noindent"><a class="api" href="../api/generated/hingekit.dynamics.select_orders.html" title="hingekit.dynamics.select_orders in the API reference"><span class="ec-lmtt-10x-x-109">select_orders</span></a> fits every combination of the candidate orders and delays on the
+training record and ranks them by the free-run error on a validation record. The
+table shows the four best and the two worst of the sixteen candidates.
+Second-order models with a delay of three or four samples lead. The process
+responds to its input after three samples, and models with a shorter delay are at
+the bottom of the list: their free run is unstable, because they have to explain a
+response from inputs that have not yet acted. The rest of the example uses two
+past outputs, two past inputs and the delay of three that the physics of the
+process gives.
+</p>
+<!-- l. 53 -->
+<pre class="lstlisting" id="listing-126"><span class="label"><a id="x12-114001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">table</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.dynamics.select_orders.html" title="hingekit.dynamics.select_orders in the API reference">select_orders</a>(</span> 
+</span><span class="label"><a id="x12-114002r2"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(</span> 
+</span><span class="label"><a id="x12-114003r3"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">1, method=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">newton</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">random_state=0</span> 
+</span><span class="label"><a id="x12-114004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x12-114005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">train.y,</span> 
+</span><span class="label"><a id="x12-114006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">train.u,</span> 
+</span><span class="label"><a id="x12-114007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">valid.y,</span> 
+</span><span class="label"><a id="x12-114008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">valid.u,</span> 
+</span><span class="label"><a id="x12-114009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">n_y=(1, 2),</span> 
+</span><span class="label"><a id="x12-114010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">n_u=(1, 2),</span> 
+</span><span class="label"><a id="x12-114011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">delay=(1, 2, 3, 4),</span> 
+</span><span class="label"><a id="x12-114012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-114013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rank</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">n_y  n_u  delay  free-run RMSE on the validation record"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-114014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">rank</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0, 1, 2, 3,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">table</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">- 2,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">table</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">- 1):</span> 
+</span><span class="label"><a id="x12-114015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">row = table[rank]</span> 
+</span><span class="label"><a id="x12-114016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">error = row[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">free_run_rmse</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x12-114017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">shown = f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">error</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:13.3</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">error &lt; 1e3</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">else</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">     <span class="ec-lmtt-8x-x-90">unstable"</span> 
+</span><span class="label"><a id="x12-114018r18"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-114019r19"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rank</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">+ 1:4d}  {row[’n_y’]:3d}  {row[’n_u’]:3d}  {row[’delay’]:5d}  {shown}"</span> 
+</span><span class="label"><a id="x12-114020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 75 -->
+<pre class="lstlisting" id="listing-127"><span class="label"><a id="x12-114021r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rank</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">n_y  n_u  delay  free-run RMSE on the validation record</span> 
+</span><span class="label"><a id="x12-114022r2"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">1    2    2      4          0.389</span> 
+</span><span class="label"><a id="x12-114023r3"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">2    2    2      3          0.684</span> 
+</span><span class="label"><a id="x12-114024r4"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">3    2    1      3          0.826</span> 
+</span><span class="label"><a id="x12-114025r5"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">4    1    2      3          0.837</span> 
+</span><span class="label"><a id="x12-114026r6"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">15    2    2      1       unstable</span> 
+</span><span class="label"><a id="x12-114027r7"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">16    2    2      2       unstable</span></span></pre>
+<!-- l. 85 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.10.3   </span> <a id="x12-11500010.10.3"></a>Four models, two ways of judging them</h4>
+<!-- l. 87 --><p class="noindent"><a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference"><span class="ec-lmtt-10x-x-109">NARXModel</span></a> wraps any regressor. The table repeats the comparison of the chapter
+and adds the number of parameters. One step ahead all models look alike;
+in free run the hinge models are several times better than the linear
+one.
+</p>
+<!-- l. 92 -->
+<pre class="lstlisting" id="listing-128"><span class="label"><a id="x12-115001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">constraints, plotting</span> 
+</span><span class="label"><a id="x12-115002r2"></a></span> 
+<span class="label"><a id="x12-115003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">estimators</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {</span> 
+</span><span class="label"><a id="x12-115004r4"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">linear</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">ARX"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">LinearRegression(),</span> 
+</span><span class="label"><a id="x12-115005r5"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tree, 1 hinge"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(1, random_state=0),</span> 
+</span><span class="label"><a id="x12-115006r6"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">shared dynamics"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(</span> 
+</span><span class="label"><a id="x12-115007r7"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">1,</span> 
+</span><span class="label"><a id="x12-115008r8"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">equality_constraints=constraints.<a class="api" href="../api/generated/hingekit.constraints.shared_coefficients.html" title="hingekit.constraints.shared_coefficients in the API reference">shared_coefficients</a>(4, [0, 1]),</span> 
+</span><span class="label"><a id="x12-115009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">random_state=0,</span> 
+</span><span class="label"><a id="x12-115010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x12-115011r11"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sum</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">of 3 hinges"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(3, random_state=0),</span> 
+</span><span class="label"><a id="x12-115012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">}</span></span> 
+<span class="label"><a id="x12-115013r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">models</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">runs = {}, {}</span> 
+</span><span class="label"><a id="x12-115014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">model</span></span><span style="color:#008662">                  <span class="ec-lmtt-8x-x-90">one-step RMSE  free-run RMSE"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-115015r15"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label, estimator</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">estimators.items():</span> 
+</span><span class="label"><a id="x12-115016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">model = hk.<a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference">NARXModel</a>(</span> 
+</span><span class="label"><a id="x12-115017r17"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">estimator, n_y=2, n_u=2, delay=3, sample_time=2.0</span> 
+</span><span class="label"><a id="x12-115018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(train.y, train.u)</span> 
+</span><span class="label"><a id="x12-115019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">models[label] = model</span> 
+</span><span class="label"><a id="x12-115020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">runs[label] = model.simulate(test.y, test.u, clip=(0, 60))</span> 
+</span><span class="label"><a id="x12-115021r21"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">one_step = hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(</span> 
+</span><span class="label"><a id="x12-115022r22"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">test.y[model.lag :], model.predict(test.y, test.u)</span> 
+</span><span class="label"><a id="x12-115023r23"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x12-115024r24"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-115025r25"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:21</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{one_step:13.3f}  {model.free_run_rmse(test.y, test.u, clip=(0, 60)):13.3f}"</span> 
+</span><span class="label"><a id="x12-115026r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x12-115027r27"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.style.html" title="hingekit.plotting.style in the API reference">style</a>():</span> 
+</span><span class="label"><a id="x12-115028r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.plot_simulation.html" title="hingekit.plotting.plot_simulation in the API reference">plot_simulation</a>(</span> 
+</span><span class="label"><a id="x12-115029r29"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">test.y,</span> 
+</span><span class="label"><a id="x12-115030r30"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">{k: runs[k]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">linear</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">ARX"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sum</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">of 3 hinges"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">},</span></span> 
+<span class="label"><a id="x12-115031r31"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">test.u,</span> 
+</span><span class="label"><a id="x12-115032r32"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">window=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">slice</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(100,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">500),</span> 
+</span><span class="label"><a id="x12-115033r33"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">y_label=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">outlet</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">temperature, deg C"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x12-115034r34"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">u_label=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">heating</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">signal"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x12-115035r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 129 -->
+<pre class="lstlisting" id="listing-129"><span class="label"><a id="x12-115036r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">model</span></span><span style="color:#000000">                  <span class="ec-lmtt-8x-x-90">one-step RMSE  free-run RMSE</span> 
+</span><span class="label"><a id="x12-115037r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">linear</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ARX                     0.050          0.732</span> 
+</span><span class="label"><a id="x12-115038r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tree, 1 hinge            0.031          0.341</span> 
+</span><span class="label"><a id="x12-115039r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">shared dynamics          0.029          0.278</span> 
+</span><span class="label"><a id="x12-115040r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sum</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">of 3 hinges                0.020          0.114</span></span></pre>
+<figure class="figure">
+<!-- l. 137 --><p class="noindent"><img alt="Figure 10.7" class="exfig" src="figures/worked_ch10_1.png"/> <a id="x12-115041r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.7. </span></span><span class="content"><span class="ec-lmr-10">Free run of the linear model and of the sum of three hinges on the
+test record; the lower panel is the heating signal.</span> </span></figcaption><!-- tex4ht:label?: x12-115041r7  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">10.10.4   </span> <a id="x12-11600010.10.4"></a>Local linear models along the operating range</h4>
+<!-- l. 143 --><p class="noindent">At an operating point the hinge model is a linear difference equation, and
+<span class="ec-lmtt-10x-x-109">local_arx</span> returns its coefficients with the gain, the poles and the time
+constants. The table evaluates the sum of three hinges at five steady states. The
+model has a low gain at both ends of the range and a high one in the
+middle; with three hinges it has three levels, a coarse picture of the true
+gain, which rises to a peak at the centre. The dominant time constant is
+the same everywhere: the nonlinearity of the heater is in its gain, as
+expected for a process whose heating power is a nonlinear function of the
+signal.
+</p>
+<!-- l. 152 -->
+<pre class="lstlisting" id="listing-130"><span class="label"><a id="x12-116001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">heater</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= WaterHeater()</span> 
+</span><span class="label"><a id="x12-116002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">model</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= models[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sum</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">of 3 hinges"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x12-116003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-116004r4"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">u    steady y   gain   true gain   poles           time constant, s"</span> 
+</span><span class="label"><a id="x12-116005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-116006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">u0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0.1, 0.3, 0.5, 0.7, 0.9):</span> 
+</span><span class="label"><a id="x12-116007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">y0 =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">float</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">heater</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">static_output</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">u0</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-116008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">local = model.local_arx([y0, y0], [u0, u0])</span> 
+</span><span class="label"><a id="x12-116009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">true_gain =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">float</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-116010r10"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">np.gradient(</span> 
+</span><span class="label"><a id="x12-116011r11"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">heater.static_output(np.array([u0 - 0.01, u0, u0 + 0.01])),</span> 
+</span><span class="label"><a id="x12-116012r12"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">0.01,</span> 
+</span><span class="label"><a id="x12-116013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)[1]</span> 
+</span><span class="label"><a id="x12-116014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x12-116015r15"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-116016r16"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">u0</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:4.1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{y0:8.1f}  {local[’gain’]:6.1f}  {true_gain:9.1f}   "</span> 
+</span><span class="label"><a id="x12-116017r17"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">round</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">abs</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">local</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">[’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">poles</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’])</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">2)!s:14s}  {local[’time_constants’][0]:6.1f}"</span> 
+</span><span class="label"><a id="x12-116018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 172 -->
+<pre class="lstlisting" id="listing-131"><span class="label"><a id="x12-116019r1"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">u    steady y   gain   true gain   poles           time constant, s</span> 
+</span><span class="label"><a id="x12-116020r2"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.1      14.6     7.1        4.0   [0.92 0.51]       24.9</span> 
+</span><span class="label"><a id="x12-116021r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.3      17.6    36.3       27.1   [0.92 0.55]       24.6</span> 
+</span><span class="label"><a id="x12-116022r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.5      24.9    36.3       41.5   [0.92 0.55]       24.6</span> 
+</span><span class="label"><a id="x12-116023r5"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.7      32.2    36.3       27.1   [0.92 0.55]       24.6</span> 
+</span><span class="label"><a id="x12-116024r6"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.9      35.1     5.6        4.0   [0.92 0.58]       24.0</span></span></pre>
+<!-- l. 181 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.10.5   </span> <a id="x12-11700010.10.5"></a>A structured alternative and a refinement</h4>
+<!-- l. 183 --><p class="noindent">The heater is a Hammerstein process, and <a class="api" href="../api/generated/hingekit.structured.HammersteinModel.html" title="hingekit.structured.HammersteinModel in the API reference"><span class="ec-lmtt-10x-x-109">HammersteinModel</span></a> has exactly that
+structure: one static curve and one linear model. <a class="api" href="../api/generated/hingekit.structured.fit_simulation.html" title="hingekit.structured.fit_simulation in the API reference"><span class="ec-lmtt-10x-x-109">fit_simulation</span></a> takes
+the opposite route and improves a general model by fitting its planes to
+the free run. Both bring a small model close to the accuracy of a larger
+one.
+</p>
+<!-- l. 189 -->
+<pre class="lstlisting" id="listing-132"><span class="label"><a id="x12-117001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ham</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.structured.HammersteinModel.html" title="hingekit.structured.HammersteinModel in the API reference">HammersteinModel</a>(</span> 
+</span><span class="label"><a id="x12-117002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">4, n_y=2, n_u=2, delay=3, sample_time=2.0</span> 
+</span><span class="label"><a id="x12-117003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fit</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">train</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">train.u)</span> 
+</span><span class="label"><a id="x12-117004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">props</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= ham.linear_properties()</span> 
+</span><span class="label"><a id="x12-117005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-117006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">Hammerstein</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">model: free-run RMSE {ham.free_run_rmse(test.y, test.u):.3f}, time constants "</span> 
+</span><span class="label"><a id="x12-117007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">round</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">props</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">[’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">time_constants</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’],</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">1)} s, knots of the curve at u = {np.round(ham.knots_, 2)}"</span> 
+</span><span class="label"><a id="x12-117008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-117009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference">NARXModel</a>(</span> 
+</span><span class="label"><a id="x12-117010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(2, random_state=0), n_y=2, n_u=2, delay=3</span> 
+</span><span class="label"><a id="x12-117011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-117012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fit</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">train</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">train.u)</span> 
+</span><span class="label"><a id="x12-117013r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">before</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= small.free_run_rmse(test.y, test.u, clip=(0, 60))</span> 
+</span><span class="label"><a id="x12-117014r14"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hk</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.structured.fit_simulation.html" title="hingekit.structured.fit_simulation in the API reference"><span class="ec-lmtt-8x-x-90">fit_simulation</span></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">train.y, train.u)</span> 
+</span><span class="label"><a id="x12-117015r15"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-117016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sum</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">of 2 hinges: free-run RMSE {before:.3f} -&gt; "</span> 
+</span><span class="label"><a id="x12-117017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">free_run_rmse</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">test</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">test.u, clip=(0, 60)):.3f} after fitting to the free run"</span> 
+</span><span class="label"><a id="x12-117018r18"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 209 -->
+<pre class="lstlisting" id="listing-133"><span class="label"><a id="x12-117019r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Hammerstein</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">model: free-run RMSE 0.124, time constants [24.   3.7] s, knots of the curve at  ...</span> 
+</span><span class="label"><a id="x12-117020r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sum</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">of 2 hinges: free-run RMSE 0.254 -&gt; 0.133 after fitting to the free run</span></span></pre>
+<!-- l. 214 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.10.6   </span> <a id="x12-11800010.10.6"></a>The controller and its tuning</h4>
+<!-- l. 216 --><p class="noindent"><a class="api" href="../api/generated/hingekit.control.PredictiveController.html" title="hingekit.control.PredictiveController in the API reference"><span class="ec-lmtt-10x-x-109">PredictiveController</span></a> takes the model and four tuning parameters: the
+prediction horizon, the control horizon, the penalty on the input moves
+and the constant of the filter that corrects the model with the measured
+error. The setpoint is moved in steps across the operating range. The
+table varies one parameter at a time around a base setting, for the linear
+model and for the hinge tree with shared dynamics, and reports the
+sum of squared errors, the sum of squared input moves and the largest
+overshoot.
+</p><!-- l. 224 --><p class="indent">   A larger move penalty calms the input. A short prediction horizon makes the
+controller short-sighted: it moves the input more and tracks worse. In every
+setting the controller with the hinge model overshoots less than the one with the
+linear model, because its internal model has a gain that is closer to that of the
+process at the ends of the range. The squared error does not show this: it is
+dominated by the delay after each setpoint step, and with a small move penalty
+the hinge-based controller even pays for its livelier input with a larger
+error.
+</p>
+<!-- l. 233 -->
+<pre class="lstlisting" id="listing-134"><span class="label"><a id="x12-118001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">scipy.optimize</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">brentq</span> 
+</span><span class="label"><a id="x12-118002r2"></a></span> 
+<span class="label"><a id="x12-118003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">setpoint</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.repeat(</span> 
+</span><span class="label"><a id="x12-118004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">[25.0, 34.0, 25.0, 16.0, 25.0, 34.0], [20, 100, 100, 100, 100, 100]</span> 
+</span><span class="label"><a id="x12-118005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-118006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">u_start</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= brentq(</span> 
+</span><span class="label"><a id="x12-118007r7"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">u:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">float</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">heater</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">static_output</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">u</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">- setpoint[0], 0.0, 1.0</span> 
+</span><span class="label"><a id="x12-118008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-118009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Xr</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">target = hk.<a class="api" href="../api/generated/hingekit.dynamics.narx_regressors.html" title="hingekit.dynamics.narx_regressors in the API reference">narx_regressors</a>(train.y, train.u, n_y=2, n_u=2, delay=3)</span> 
+</span><span class="label"><a id="x12-118010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">internal</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {</span> 
+</span><span class="label"><a id="x12-118011r11"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">linear</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">LinearRegression().fit(Xr, target),</span> 
+</span><span class="label"><a id="x12-118012r12"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(</span> 
+</span><span class="label"><a id="x12-118013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">1,</span> 
+</span><span class="label"><a id="x12-118014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">equality_constraints=constraints.<a class="api" href="../api/generated/hingekit.constraints.shared_coefficients.html" title="hingekit.constraints.shared_coefficients in the API reference">shared_coefficients</a>(4, [0, 1]),</span> 
+</span><span class="label"><a id="x12-118015r15"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">random_state=0,</span> 
+</span><span class="label"><a id="x12-118016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(Xr, target),</span> 
+</span><span class="label"><a id="x12-118017r17"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">}</span></span> 
+<span class="label"><a id="x12-118018r18"></a></span> 
+<span class="label"><a id="x12-118019r19"></a></span> 
+<span class="label"><a id="x12-118020r20"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">def</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">closed_loop(model, **tuning):</span> 
+</span><span class="label"><a id="x12-118021r21"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">settings = {</span> 
+</span><span class="label"><a id="x12-118022r22"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">horizon</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">9,</span> 
+</span><span class="label"><a id="x12-118023r23"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">control_horizon</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2,</span> 
+</span><span class="label"><a id="x12-118024r24"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">20.0,</span> 
+</span><span class="label"><a id="x12-118025r25"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">error_filter</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.95,</span> 
+</span><span class="label"><a id="x12-118026r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">}</span> 
+</span><span class="label"><a id="x12-118027r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">settings.update(tuning)</span> 
+</span><span class="label"><a id="x12-118028r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">controller = hk.<a class="api" href="../api/generated/hingekit.control.PredictiveController.html" title="hingekit.control.PredictiveController in the API reference">PredictiveController</a>(</span> 
+</span><span class="label"><a id="x12-118029r29"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">model, n_y=2, n_u=2, delay=3, **settings</span> 
+</span><span class="label"><a id="x12-118030r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x12-118031r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">heater.reset(u_start)</span> 
+</span><span class="label"><a id="x12-118032r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">return</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.control.run_closed_loop.html" title="hingekit.control.run_closed_loop in the API reference">run_closed_loop</a>(</span> 
+</span><span class="label"><a id="x12-118033r33"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">controller, heater, setpoint, u_start=u_start, preview=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span> 
+<span class="label"><a id="x12-118034r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x12-118035r35"></a></span> 
+<span class="label"><a id="x12-118036r36"></a></span> 
+<span class="label"><a id="x12-118037r37"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">loops</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {}</span> 
+</span><span class="label"><a id="x12-118038r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-118039r39"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662">             <span class="ec-lmtt-8x-x-90">model    squared error  squared moves  overshoot, deg C"</span> 
+</span><span class="label"><a id="x12-118040r40"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x12-118041r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label, tuning</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x12-118042r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">base</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{}),</span> 
+</span><span class="label"><a id="x12-118043r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">=5</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">5.0}),</span> 
+</span><span class="label"><a id="x12-118044r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">=80</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">80.0}),</span> 
+</span><span class="label"><a id="x12-118045r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">horizon</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">=5</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">horizon</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">5}),</span> 
+</span><span class="label"><a id="x12-118046r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">control_horizon</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">=1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">control_horizon</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1}),</span> 
+</span><span class="label"><a id="x12-118047r47"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x12-118048r48"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">internal.items():</span> 
+</span><span class="label"><a id="x12-118049r49"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">out, u = closed_loop(model, **tuning)</span> 
+</span><span class="label"><a id="x12-118050r50"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label ==</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">base</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x12-118051r51"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">loops[name] = (out, u)</span> 
+</span><span class="label"><a id="x12-118052r52"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x12-118053r53"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:18</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{name:7s}  {np.sum((setpoint - out) ** 2):13.0f}"</span> 
+</span><span class="label"><a id="x12-118054r54"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{np.sum(np.diff(u) ** 2):13.2f}  {out.max() - 34.0:13.2f}"</span> 
+</span><span class="label"><a id="x12-118055r55"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x12-118056r56"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.style.html" title="hingekit.plotting.style in the API reference">style</a>():</span> 
+</span><span class="label"><a id="x12-118057r57"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.plot_closed_loop.html" title="hingekit.plotting.plot_closed_loop in the API reference">plot_closed_loop</a>(</span> 
+</span><span class="label"><a id="x12-118058r58"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">setpoint,</span> 
+</span><span class="label"><a id="x12-118059r59"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">{</span> 
+</span><span class="label"><a id="x12-118060r60"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">linear</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">internal model"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">loops[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">linear</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x12-118061r61"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tree"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">loops[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x12-118062r62"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">},</span> 
+</span><span class="label"><a id="x12-118063r63"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">colors=[plotting.COLORS[1], plotting.COLORS[0]],</span> 
+</span><span class="label"><a id="x12-118064r64"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">y_label=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">outlet</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">temperature, deg C"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x12-118065r65"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">u_label=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">heating</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">signal"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x12-118066r66"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 301 -->
+<pre class="lstlisting" id="listing-135"><span class="label"><a id="x12-118067r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#000000">             <span class="ec-lmtt-8x-x-90">model    squared error  squared moves  overshoot, deg C</span> 
+</span><span class="label"><a id="x12-118068r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">base</span></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">linear             700           0.83           0.71</span> 
+</span><span class="label"><a id="x12-118069r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">base</span></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">hinge              702           0.85           0.13</span> 
+</span><span class="label"><a id="x12-118070r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=5</span></span><span style="color:#000000">      <span class="ec-lmtt-8x-x-90">linear             711           1.43           0.66</span> 
+</span><span class="label"><a id="x12-118071r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=5</span></span><span style="color:#000000">      <span class="ec-lmtt-8x-x-90">hinge              815           4.23           0.14</span> 
+</span><span class="label"><a id="x12-118072r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=80</span></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">linear             708           0.68           0.74</span> 
+</span><span class="label"><a id="x12-118073r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">move_penalty</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=80</span></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">hinge              675           0.58           0.35</span> 
+</span><span class="label"><a id="x12-118074r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">horizon</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=5</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">linear            1238           3.10           0.65</span> 
+</span><span class="label"><a id="x12-118075r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">horizon</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=5</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">hinge             1563           2.83           0.46</span> 
+</span><span class="label"><a id="x12-118076r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">control_horizon</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=1</span></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">linear             701           1.20           0.73</span> 
+</span><span class="label"><a id="x12-118077r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">control_horizon</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=1</span></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">hinge              656           1.07           0.11</span></span></pre>
+<figure class="figure">
+<!-- l. 315 --><p class="noindent"><img alt="Figure 10.8" class="exfig" src="figures/worked_ch10_2.png"/> <a id="x12-118078r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.8. </span></span><span class="content"><span class="ec-lmr-10">Closed-loop responses with the base setting: linear internal model
+against the hinge tree with shared dynamics.</span> </span></figcaption><!-- tex4ht:label?: x12-118078r8  -->
+</figure>
+<div class="box summarybox">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Dynamic models</span>
+</p><!-- l. 248 --><p class="indent">   Wrap any estimator in <a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference"><span class="ec-lmtt-10x-x-109">NARXModel</span></a>; choose the orders with <a class="api" href="../api/generated/hingekit.dynamics.select_orders.html" title="hingekit.dynamics.select_orders in the API reference"><span class="ec-lmtt-10x-x-109">select_orders</span></a>;
+judge by the free run and by the static curve. Use <a class="api" href="../api/generated/hingekit.structured.HammersteinModel.html" title="hingekit.structured.HammersteinModel in the API reference"><span class="ec-lmtt-10x-x-109">HammersteinModel</span></a> or
+<a class="api" href="../api/generated/hingekit.structured.WienerModel.html" title="hingekit.structured.WienerModel in the API reference"><span class="ec-lmtt-10x-x-109">WienerModel</span></a> when the structure is known. Refine a small model with
+<a class="api" href="../api/generated/hingekit.structured.fit_simulation.html" title="hingekit.structured.fit_simulation in the API reference"><span class="ec-lmtt-10x-x-109">fit_simulation</span></a> when it will be used for simulation or long-range prediction.
+Hand the model to <a class="api" href="../api/generated/hingekit.control.PredictiveController.html" title="hingekit.control.PredictiveController in the API reference"><span class="ec-lmtt-10x-x-109">PredictiveController</span></a>, which reads its local linear model at
+every sampling instant.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<nav class='pager'><a class='prev' href='09-the-model-as-a-fuzzy.html'><small>Previous</small>The model as a fuzzy rule base</a><a class='next' href='11-how-far-to-trust-a.html'><small>Next</small>How far to trust a prediction</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-10300010.1'>10.1 From regression to dynamics</a></li><li><a href='#x12-10400010.2'>10.2 One step ahead and free run</a></li><li><a href='#x12-10500010.3'>10.3 Linearisation without differentiation</a></li><li><a href='#x12-10600010.4'>10.4 A hard case: pH neutralisation</a></li><li><a href='#x12-10700010.5'>10.5 Hammerstein models</a></li><li><a href='#x12-10800010.6'>10.6 Wiener models</a></li><li><a href='#x12-10900010.7'>10.7 Fitting a model to its free run</a></li><li><a href='#x12-11000010.8'>10.8 Predictive control with the local linear models</a></li><li><a href='#x12-11100010.9'>10.9 The heater under three controllers</a></li><li><a href='#x12-11200010.10'>10.10 Worked example: a process model from the record to the
+controller</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

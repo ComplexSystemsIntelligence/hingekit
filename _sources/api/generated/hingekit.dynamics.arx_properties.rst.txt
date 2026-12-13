@@ -1,0 +1,15 @@
+﻿hingekit.dynamics.arx\_properties
+=================================
+
+.. currentmodule:: hingekit.dynamics
+
+.. autofunction:: arx_properties
+
+.. include:: /api/book_links/hingekit.dynamics.arx_properties.rst
+
+.. minigallery:: hingekit.dynamics.arx_properties hingekit.arx_properties
+   :add-heading: Examples that use arx_properties
+
+.. raw:: html
+
+    <div class="clearer"></div>

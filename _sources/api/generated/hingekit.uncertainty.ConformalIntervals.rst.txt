@@ -1,0 +1,18 @@
+﻿hingekit.uncertainty.ConformalIntervals
+=======================================
+
+.. currentmodule:: hingekit.uncertainty
+
+.. autoclass:: ConformalIntervals
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: /api/book_links/hingekit.uncertainty.ConformalIntervals.rst
+
+.. minigallery:: hingekit.uncertainty.ConformalIntervals hingekit.ConformalIntervals
+   :add-heading: Examples that use ConformalIntervals
+
+.. raw:: html
+
+    <div class="clearer"></div>

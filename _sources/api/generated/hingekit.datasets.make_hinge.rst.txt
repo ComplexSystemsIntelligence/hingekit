@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_hinge
+=============================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_hinge
+
+.. include:: /api/book_links/hingekit.datasets.make_hinge.rst
+
+.. minigallery:: hingekit.datasets.make_hinge hingekit.make_hinge
+   :add-heading: Examples that use make_hinge
+
+.. raw:: html
+
+    <div class="clearer"></div>

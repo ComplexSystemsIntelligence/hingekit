@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_additive\_units\_1d
+===========================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_additive_units_1d
+
+.. include:: /api/book_links/hingekit.plotting.plot_additive_units_1d.rst
+
+.. minigallery:: hingekit.plotting.plot_additive_units_1d hingekit.plot_additive_units_1d
+   :add-heading: Examples that use plot_additive_units_1d
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,76 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_sg_execution_times:
+
+
+Computation times
+=================
+**02:58.377** total execution time for 14 files **from auto_examples**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_03_constraints.py` (``03_constraints.py``)
+     - 01:04.583
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_model_size.py` (``11_model_size.py``)
+     - 00:35.276
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_generalised_and_adaptive.py` (``06_generalised_and_adaptive.py``)
+     - 00:19.566
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_relu_network.py` (``02_relu_network.py``)
+     - 00:16.577
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_14_ehh_parc_multioutput.py` (``14_ehh_parc_multioutput.py``)
+     - 00:10.534
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_ph_process.py` (``10_ph_process.py``)
+     - 00:06.798
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_predictive_control.py` (``05_predictive_control.py``)
+     - 00:05.619
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_13_structured_dynamics.py` (``13_structured_dynamics.py``)
+     - 00:05.199
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_quickstart.py` (``01_quickstart.py``)
+     - 00:03.652
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_deployment.py` (``09_deployment.py``)
+     - 00:03.228
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_reading_the_model.py` (``08_reading_the_model.py``)
+     - 00:03.115
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_dynamic_model.py` (``04_dynamic_model.py``)
+     - 00:02.895
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_classification.py` (``07_classification.py``)
+     - 00:00.827
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_12_uncertainty.py` (``12_uncertainty.py``)
+     - 00:00.507
+     - 0.0

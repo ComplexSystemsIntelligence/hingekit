@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_decision\_regions\_2d
+=============================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_decision_regions_2d
+
+.. include:: /api/book_links/hingekit.plotting.plot_decision_regions_2d.rst
+
+.. minigallery:: hingekit.plotting.plot_decision_regions_2d hingekit.plot_decision_regions_2d
+   :add-heading: Examples that use plot_decision_regions_2d
+
+.. raw:: html
+
+    <div class="clearer"></div>

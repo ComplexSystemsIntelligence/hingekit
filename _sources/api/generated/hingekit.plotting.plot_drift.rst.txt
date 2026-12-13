@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_drift
+=============================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_drift
+
+.. include:: /api/book_links/hingekit.plotting.plot_drift.rst
+
+.. minigallery:: hingekit.plotting.plot_drift hingekit.plot_drift
+   :add-heading: Examples that use plot_drift
+
+.. raw:: html
+
+    <div class="clearer"></div>

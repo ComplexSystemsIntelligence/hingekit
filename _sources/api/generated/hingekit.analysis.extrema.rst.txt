@@ -1,0 +1,15 @@
+﻿hingekit.analysis.extrema
+=========================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: extrema
+
+.. include:: /api/book_links/hingekit.analysis.extrema.rst
+
+.. minigallery:: hingekit.analysis.extrema hingekit.extrema
+   :add-heading: Examples that use extrema
+
+.. raw:: html
+
+    <div class="clearer"></div>

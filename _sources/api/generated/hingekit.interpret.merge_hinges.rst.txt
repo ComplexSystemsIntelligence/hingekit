@@ -1,0 +1,15 @@
+﻿hingekit.interpret.merge\_hinges
+================================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: merge_hinges
+
+.. include:: /api/book_links/hingekit.interpret.merge_hinges.rst
+
+.. minigallery:: hingekit.interpret.merge_hinges hingekit.merge_hinges
+   :add-heading: Examples that use merge_hinges
+
+.. raw:: html
+
+    <div class="clearer"></div>
