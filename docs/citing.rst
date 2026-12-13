@@ -5,7 +5,11 @@ If you use ``hingekit`` in academic work, please cite the toolbox together with
 the publications of the methods you use. ``CITATION.cff`` in the repository
 holds the reference of the software in machine-readable form.
 
-   T. Kenesei, J. Abonyi, *hingekit: hinging hyperplanes in Python*, 2026.
+   T. Kenesei, J. Abonyi, *hingekit: hinging hyperplane models from identification to use*, 2026,
+   `doi:10.5281/zenodo.25146451 <https://doi.org/10.5281/zenodo.25146451>`__.
+
+This concept DOI always resolves to the latest version; every release has its own
+DOI as well (version 1.0: `10.5281/zenodo.25146452 <https://doi.org/10.5281/zenodo.25146452>`__).
 
 The identification of hinges by fuzzy clustering and the hinge tree:
 

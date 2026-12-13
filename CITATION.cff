@@ -4,6 +4,14 @@ message: "If you use this software, please cite the method you use; the main ref
 type: software
 version: "1.0"
 date-released: "2026-12-12"
+doi: 10.5281/zenodo.25146451
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25146452
+    description: "Version 1.0 (Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.25146451
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 authors:
   - family-names: Kenesei

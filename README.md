@@ -1,4 +1,13 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ComplexSystemsIntelligence/hingekit/main/docs/_static/banner.png" alt="hingekit: hinging hyperplanes in Python"></p>
+
 # hingekit
+
+[![tests](https://github.com/ComplexSystemsIntelligence/hingekit/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/hingekit/actions/workflows/ci.yml)
+[![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/hingekit)
+[![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/hingekit/book.html)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146451.svg)](https://doi.org/10.5281/zenodo.25146451)
+[![PyPI](https://img.shields.io/pypi/v/hingekit.svg)](https://pypi.org/project/hingekit/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/hingekit/blob/main/LICENSE)
 
 Hinging hyperplane models, from identification to use.
 
@@ -101,6 +110,13 @@ use of the tree in predictive control are the work of the authors:
 The other models follow Breiman (1993), Pucar and Sjöberg (1998), Wang and Sun (2005),
 Xu, Huang and Wang (2009), Roll, Bemporad and Ljung (2004) and Li, Lin and Xu (2026);
 the docstrings give the references.
+
+## Citing
+
+T. Kenesei, J. Abonyi, *hingekit: hinging hyperplane models from identification to use*, 2026,
+[doi:10.5281/zenodo.25146451](https://doi.org/10.5281/zenodo.25146451) (all versions; version 1.0: [doi:10.5281/zenodo.25146452](https://doi.org/10.5281/zenodo.25146452)).
+Please cite also the original publications of the methods you use; see `CITATION.cff` and the
+[citing page](https://complexsystemsintelligence.github.io/hingekit/citing.html).
 
 ## Authors and licence
 
