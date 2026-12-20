@@ -155,6 +155,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_publisher" content="University of Pannonia, Complex Systems Intelligence" />
 <meta name="citation_language" content="en" />
 <meta name="citation_pdf_url" content="https://complexsystemsintelligence.github.io/hingekit/hingekit-book.pdf" />
+<meta name="citation_doi" content="10.5281/zenodo.25146451" />
 <meta name="citation_abstract_html_url" content="{BASE}" />
 <meta name="citation_keywords" content="hinging hyperplanes; piecewise linear models; ReLU; regression tree; interpretability; fuzzy rule base; system identification; model predictive control; Python" />
 <meta name="DC.rights" content="CC BY 4.0" />
