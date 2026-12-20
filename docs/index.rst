@@ -79,5 +79,6 @@ estimator follows the scikit-learn conventions.
    auto_examples/index
    api/index
    book
+   choosing
    citing
    changelog

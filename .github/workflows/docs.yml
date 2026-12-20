@@ -40,6 +40,8 @@ jobs:
       - run: sphinx-build -b html docs docs/_build/html -j auto
         env:
           MPLBACKEND: Agg
+      - name: Search and AI metadata for the whole site (book included)
+        run: python docs/_ext/csi_seo.py docs/_build/html
       - name: Publish on the gh-pages branch
         env:
           GH_TOKEN: ${{ github.token }}

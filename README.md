@@ -11,6 +11,8 @@
 
 Hinging hyperplane models, from identification to use.
 
+How does hingekit compare with other packages for hinging hyperplane models? See [choosing a package](https://complexsystemsintelligence.github.io/hingekit/choosing.html).
+
 A hinge is the maximum or the minimum of two hyperplanes; the rectified linear unit is
 the special case in which one plane is zero.  Every model in `hingekit` is built from
 hinges and is therefore piecewise linear: inside a region it is an ordinary linear

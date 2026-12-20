@@ -51,6 +51,11 @@ dependencies = [
 Homepage = "https://complexsystemsintelligence.github.io/hingekit"
 Repository = "https://github.com/ComplexSystemsIntelligence/hingekit"
 Documentation = "https://complexsystemsintelligence.github.io/hingekit"
+"Book (online)" = "https://complexsystemsintelligence.github.io/hingekit/book/"
+Citation = "https://complexsystemsintelligence.github.io/hingekit/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.25146451"
+Issues = "https://github.com/ComplexSystemsIntelligence/hingekit/issues"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/hingekit/choosing.html"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.8"]
