@@ -35,9 +35,9 @@ choice.
 <h3 class="sectionHead"><span class="titlemark">13.1   </span> <a id="x15-14500013.1"></a>The protocol</h3>
 <!-- l. 8 --><p class="noindent">Three synthetic problems with known ground truth are used, each with 2000
 noisy samples, and one real data set. Friedman’s function has ten inputs, five of
-them irrelevant, and noise of unit standard deviation [<a id="x15-145001"></a><a href="bibliography.html#cite.0@friedman:1991">18</a>]. The sine product,
+them irrelevant, and noise of unit standard deviation [<a id="x15-145001"></a><a href="#cite.0@friedman:1991">18</a>]. The sine product,
 <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mtext class="qopname">sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>, and
-the sinc surface are two-input problems from our original study [<a id="x15-145002"></a><a href="bibliography.html#cite.0@kenesei:2013">1</a>]; the first
+the sinc surface are two-input problems from our original study [<a id="x15-145002"></a><a href="#cite.0@kenesei:2013">1</a>]; the first
 is smooth with four extrema, the second has a single sharp peak. The
 fourth set is real. The diabetes data that ship with scikit-learn have
 442 samples and ten inputs, and a response that is close to linear in
@@ -132,7 +132,7 @@ boosting.
 linear, there are few samples, and the linear regression wins; the best hinge
 models, which reduce to a few terms, come within a few per cent of it, and the
 models that insist on bends lose more.
-</p><!-- l. 32 --><p class="indent">   The costs in table <a href="#x15-146002r2">13.2</a> follow the methods of chapter <a href="02-finding-one-hinge.html#x4-90002">2</a>. The Newton form is
+</p><!-- l. 32 --><p class="indent">   The costs in table <a href="#x15-146002r2">13.2</a> follow the methods of chapter <a href="#x4-90002">2</a>. The Newton form is
 several times faster than the clustering. The adaptive model and the EHH
 network are the cheapest of the hinge models, since their selection is a sequence
 of linear problems. The boosted ensemble is the most expensive.
@@ -180,7 +180,7 @@ known; check the static curve.<br class="newline"/><span class="ec-lmri-10x-x-10
 through their terms.<br class="newline"/><span class="ec-lmri-10x-x-109">A local feature or a pure interaction: </span>the EHH network.<br class="newline"/><span class="ec-lmri-10x-x-109">An explicit partition for a hybrid system: </span>PARC.<br class="newline"/><span class="ec-lmri-10x-x-109">A relation known to be convex: </span>the max-affine model.<br class="newline"/><span class="ec-lmri-10x-x-109">A readable classifier with bent boundaries: </span>the additive hinge classifier.<br class="newline"/><span class="ec-lmri-10x-x-109">Accuracy first, still piecewise linear: </span>boosted hinge trees.<br class="newline"/><span class="ec-lmri-10x-x-109">A step, or hundreds of unstructured inputs: </span>another family of models.
 </p>
 </div>
-<!-- l. 64 --><p class="indent">   Whatever the choice, the tools of chapters <a href="08-reading-and-questioning-a-fitted.html#x10-800008">8</a>, <a href="09-the-model-as-a-fuzzy.html#x11-920009">9</a>, <a href="11-how-far-to-trust-a.html#x13-11900011">11</a> and <a href="12-from-a-fitted-model-to.html#x14-12900012">12</a> apply to the
+<!-- l. 64 --><p class="indent">   Whatever the choice, the tools of chapters <a href="#x10-800008">8</a>, <a href="#x11-920009">9</a>, <a href="#x13-11900011">11</a> and <a href="#x14-12900012">12</a> apply to the
 result, because they depend only on the model being piecewise linear. That is the
 idea the package is built on: a model made of a few linear pieces can be
 understood and used as a whole.
@@ -189,7 +189,7 @@ understood and used as a whole.
                                                                      
 </p>
 <!-- l. 41 -->
-<!-- l. 41 --><p class="indent"> <a id="tailmain_webch13.html"></a> </p>
+<!-- l. 41 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='12-from-a-fitted-model-to.html'><small>Previous</small>From a fitted model to a model in use</a><a class='next' href='a-the-package-at-a-glance.html'><small>Next</small>The package at a glance</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x15-14500013.1'>13.1 The protocol</a></li><li><a href='#x15-14600013.2'>13.2 Accuracy and cost</a></li><li><a href='#x15-14700013.3'>13.3 Where hinge models are the wrong tool</a></li><li><a href='#x15-14800013.4'>13.4 Choosing a model</a></li></ul></nav></aside>

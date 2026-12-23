@@ -287,6 +287,7 @@ def _fcrm_hinge(
     for n_iter in range(1, max_iter + 1):  # noqa: B007
         theta, kind, sse = _plane_step(Xe, y, U**m, problem)
         E = (y[:, None] - Xe @ theta.T) ** 2
+        # on purpose sharper than the minimiser, 1 / (m - 1); see fit_hinge
         U_new = _memberships_from_errors(E, 2.0 / (m - 1.0))
         change = float(np.abs(U_new - U).max())
         U = U_new
@@ -446,11 +447,18 @@ def fit_hinge(
     r"""Identify one hinging hyperplane by constrained fuzzy c-regression.
 
     The functional :math:`\sum_{i=1}^{2}\sum_k \mu_{ik}^m (y_k - x_{e,k}^T\theta_i)^2`
-    is minimised by alternating between a quadratic programme for the plane
-    parameters and the membership update of fuzzy c-regression.  The programme
+    guides the search, which alternates between a quadratic programme for the
+    plane parameters and an update of the memberships.  The programme
     carries the *crossing constraint*: the membership-weighted centres of the
     two clusters must lie on opposite sides of the hinge, which forces the
     planes to intersect inside the data.
+
+    The memberships are proportional to :math:`e_{ik}^{-2/(m-1)}`, where
+    :math:`e_{ik}` is the *squared* error of plane ``i`` at sample ``k``.  This
+    is sharper than the minimiser of the functional, whose exponent is
+    :math:`1/(m-1)`: it is the partition that is optimal for the fuzziness
+    ``(m + 1) / 2``.  It keeps the planes of a constrained fit from collapsing
+    into one.
 
     Parameters
     ----------

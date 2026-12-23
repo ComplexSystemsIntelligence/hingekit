@@ -48,7 +48,7 @@ the NARX structure the regression vector collects past outputs and past inputs,
 <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>u</mi></mrow></msub></math> and the delay
 <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>. Any regression model
 can take the place of <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>
-[<a id="x12-103002"></a><a href="bibliography.html#cite.0@nelles:2001">31</a>]. When <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>
+[<a id="x12-103002"></a><a href="#cite.0@nelles:2001">31</a>]. When <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>
                                                                      
 
                                                                      
@@ -95,7 +95,7 @@ temperature responds to the heating signal with a delay, and its gain depends
 
                                                                      
 strongly on the operating point: it is largest in the middle of the range and falls
-towards both ends [<a id="x12-104001"></a><a href="bibliography.html#cite.0@abonyi:2003">24</a>]. Table <a href="#x12-104002r1">10.1</a> compares four models of the same
+towards both ends [<a id="x12-104001"></a><a href="#cite.0@abonyi:2003">24</a>]. Table <a href="#x12-104002r1">10.1</a> compares four models of the same
 orders.
 </p>
 <div class="table">
@@ -113,7 +113,7 @@ orders.
 <!-- l. 53 --><p class="indent">   One step ahead, all four models are accurate to a few hundredths of a degree,
 and the differences look unimportant. In free run the linear model is
 off by 0.73 <span class="ts1-lmr10-x-x-109">°</span>C, a single hinge halves the error, and three hinges bring
-it to 0.11 <span class="ts1-lmr10-x-x-109">°</span>C. The shared-dynamics constraint of section <a href="06-telling-the-model-what-is.html#x8-630006.4">6.4</a> improves
+it to 0.11 <span class="ts1-lmr10-x-x-109">°</span>C. The shared-dynamics constraint of section <a href="#x8-630006.4">6.4</a> improves
 the tree in free run: with fewer dynamic parameters to estimate, the
 local models are more consistent with each other. Figure <a href="#x12-104003r1">10.1</a> shows the
 simulations.
@@ -179,7 +179,7 @@ controller.
 </p>
 <h3 class="sectionHead"><span class="titlemark">10.4   </span> <a id="x12-10600010.4"></a>A hard case: pH neutralisation</h3>
 <!-- l. 83 --><p class="noindent">The second process is a continuous stirred tank in which acetic acid is neutralised
-by sodium hydroxide [<a id="x12-106001"></a><a href="bibliography.html#cite.0@bhat:1990">32</a>]. Its titration curve is steep near the equivalence point:
+by sodium hydroxide [<a id="x12-106001"></a><a href="#cite.0@bhat:1990">32</a>]. Its titration curve is steep near the equivalence point:
 the gain from flow rate to pH varies by more than an order of magnitude
 over the operating range, which makes the process a standard difficult
 benchmark.
@@ -239,7 +239,7 @@ These are estimated by ordinary least squares and separated into
                                                                      
 <!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math> and
 <!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>w</mi></math> by a
-rank-one decomposition, the over-parameterisation method of Bai [<a id="x12-107002"></a><a href="bibliography.html#cite.0@bai:1998">33</a>].
+rank-one decomposition, the over-parameterisation method of Bai [<a id="x12-107002"></a><a href="#cite.0@bai:1998">33</a>].
 All parameters, the knots included, are then refined by nonlinear least
 squares. The model is scaled so that the linear part has unit gain; the curve
 <!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> is
@@ -351,7 +351,7 @@ the optimisation is a quadratic programme with a unique solution. With a
 general nonlinear model it is a nonconvex problem that has to be solved in real
 time.
 </p><!-- l. 163 --><p class="indent">   Hinge models allow a middle way that has been used since the first
-applications to process control [<a id="x12-110001"></a><a href="bibliography.html#cite.0@kenesei:2013">1</a>, <a id="x12-110002"></a><a href="bibliography.html#cite.0@chikkula:1998">34</a>]. At each instant the controller
+applications to process control [<a id="x12-110001"></a><a href="#cite.0@kenesei:2013">1</a>, <a id="x12-110002"></a><a href="#cite.0@chikkula:1998">34</a>]. At each instant the controller
 asks the model for the local linear model at the current operating point,
 computes its step response, and solves the linear problem with it. At the next
 instant the operating point may lie in another region, and the controller
@@ -500,7 +500,7 @@ shared dynamics the overshoot is 0.13 <span class="ts1-lmr10-x-x-109">°</span>
 One hinge, placed by the identification where the gain changes, gives
 the controller a model that is closer to the process at both ends of the
 range.
-</p><!-- l. 243 --><p class="indent">   The comparison also shows why chapter <a href="06-telling-the-model-what-is.html#x8-590006">6</a> matters for control. The controller
+</p><!-- l. 243 --><p class="indent">   The comparison also shows why chapter <a href="#x8-590006">6</a> matters for control. The controller
 divides by the local gain. A model whose local gain is wrong in sign or magnitude
 in a rarely visited region produces a controller that fails when the process goes
 there, and the failure does not show in any prediction error computed
@@ -828,7 +828,7 @@ every sampling instant.
 </p>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='09-the-model-as-a-fuzzy.html'><small>Previous</small>The model as a fuzzy rule base</a><a class='next' href='11-how-far-to-trust-a.html'><small>Next</small>How far to trust a prediction</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-10300010.1'>10.1 From regression to dynamics</a></li><li><a href='#x12-10400010.2'>10.2 One step ahead and free run</a></li><li><a href='#x12-10500010.3'>10.3 Linearisation without differentiation</a></li><li><a href='#x12-10600010.4'>10.4 A hard case: pH neutralisation</a></li><li><a href='#x12-10700010.5'>10.5 Hammerstein models</a></li><li><a href='#x12-10800010.6'>10.6 Wiener models</a></li><li><a href='#x12-10900010.7'>10.7 Fitting a model to its free run</a></li><li><a href='#x12-11000010.8'>10.8 Predictive control with the local linear models</a></li><li><a href='#x12-11100010.9'>10.9 The heater under three controllers</a></li><li><a href='#x12-11200010.10'>10.10 Worked example: a process model from the record to the

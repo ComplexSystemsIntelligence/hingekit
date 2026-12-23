@@ -140,6 +140,12 @@ def tex4ht_safe(s: str) -> str:
     # \T is a superscript macro; after a subscript tex4ht only nests the scripts
     # correctly when it sees the ^ itself
     s = re.sub(r"\\T(?![A-Za-z])", r"^{\\mathsf{T}}", s)
+    # a bold Greek symbol with a script needs its own group: without it tex4ht closes the
+    # <mstyle> inside the <msub>, and the page is not well-formed XHTML
+    s = re.sub(r"\\vtheta(?=\s*[_^])", r"{\\vtheta}", s)
+    # some make4ht versions delete the last row of every matrix, not only an empty one:
+    # end each matrix with an empty row, which is the one that goes
+    s = re.sub(r"(?:\\\\)?\s*\\end\{((?:[bpvBV]?matrix)|cases|array)\}", r"\\\\ \\end{\1}", s)
     # inline code inside math text: plain typewriter instead of \lstinline
     s = re.sub(r"\\text\{\\py\{([^}]*)\}\}",
                lambda m: r"\text{\texttt{" + m.group(1).replace("_", r"\_") + "}}", s)
@@ -212,6 +218,7 @@ def tidy_and_pack(src: pathlib.Path, out: pathlib.Path) -> None:
         t = QOP_RE.sub(lambda m: m.group(1) + TEXT_RE.sub(
             lambda x: x.group(1) + (f"<mi>{x.group(2).strip()}</mi>" if x.group(2).strip() else x.group(2)),
             m.group(2)) + m.group(3), t)
+        t = t.replace("<title></title>", "<title>Hinging Hyperplanes in Python: The hingekit Toolbox</title>")
         if t != s:
             page.write_text(t, encoding="utf-8")
     opf = src / "OEBPS" / "content.opf"

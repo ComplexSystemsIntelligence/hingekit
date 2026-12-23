@@ -46,7 +46,7 @@ data move to regions the model never saw, the hinges are refitted.</span>
 </figure>
 <!-- l. 29 --><p class="indent">   Figure <a href="#x14-130001r1">12.1</a> places the tools of the book in the order in which a model meets
 them. Identification and the choice of size were the subject of chapters 2 to 5;
-checking uses the exact analysis of chapter <a href="08-reading-and-questioning-a-fitted.html#x10-800008">8</a> and the intervals of chapter <a href="11-how-far-to-trust-a.html#x13-11900011">11</a>.
+checking uses the exact analysis of chapter <a href="#x10-800008">8</a> and the intervals of chapter <a href="#x13-11900011">11</a>.
 This chapter covers the remaining boxes.
 </p><!-- l. 31 --><p class="indent">   The lower row of the figure is what distinguishes a model in use from a model
 in a notebook. Two monitors run beside the model, one on its inputs and one on
@@ -56,7 +56,7 @@ hinges, which is the only step that needs a person to look at the result
 again.
 </p>
 <h3 class="sectionHead"><span class="titlemark">12.2   </span> <a id="x14-13100012.2"></a>Estimators that fit into scikit-learn</h3>
-<!-- l. 35 --><p class="noindent">Every estimator of the package follows the scikit-learn conventions [<a id="x14-131001"></a><a href="bibliography.html#cite.0@pedregosa:2011">3</a>].
+<!-- l. 35 --><p class="noindent">Every estimator of the package follows the scikit-learn conventions [<a id="x14-131001"></a><a href="#cite.0@pedregosa:2011">3</a>].
 Hyperparameters are constructor arguments, fitted attributes end in an
 underscore, and <span class="ec-lmtt-10x-x-109">fit</span>, <span class="ec-lmtt-10x-x-109">predict</span> and <span class="ec-lmtt-10x-x-109">score</span> behave as they do elsewhere. The test
 suite of the package runs the estimator checks of scikit-learn on every
@@ -72,7 +72,7 @@ cross-validation:
 <!-- l. 44 --><p class="indent">   The same holds for the dynamic wrappers. A <a class="api" href="../api/generated/hingekit.dynamics.NARXModel.html" title="hingekit.dynamics.NARXModel in the API reference"><span class="ec-lmtt-10x-x-109">NARXModel</span></a> accepts any
 scikit-learn regressor as its estimator, so a linear model, a hinge model and a
 gradient-boosting model can be compared as dynamic models with one line
-changed, as the tables of chapter <a href="10-dynamic-systems-local-linear-models.html#x12-10200010">10</a> do.
+changed, as the tables of chapter <a href="#x12-10200010">10</a> do.
 </p><!-- l. 46 --><p class="noindent">
 </p>
 <h3 class="sectionHead"><span class="titlemark">12.3   </span> <a id="x14-13200012.3"></a>Storing and moving a model</h3>
@@ -147,7 +147,7 @@ this:
 <!-- l. 101 --><p class="noindent">Often a model is built to support a decision: which operating point maximises
 the yield, which load distribution minimises the cost. If the model is piecewise
 linear, the decision problem can be solved to proven optimality. Each hinge is
-written with one binary variable and the four inequalities of eq. (<a href="02-finding-one-hinge.html#x4-14002r5">2.5</a>), with the
+written with one binary variable and the four inequalities of eq. (<a href="#x4-14002r5">2.5</a>), with the
 inputs now as variables and the parameters as constants; the bound
 <!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math> of
 every hinge is computed from the box of the inputs, so it is as tight as the box
@@ -155,7 +155,7 @@ allows. A tree is written with one binary variable per linear region, of which
 exactly one is switched on. The model becomes a set of mixed-integer linear
 constraints that any solver accepts. The idea is used on a large scale for energy
 systems, where hinge trees are identified from operating data and passed to an
-optimiser [<a id="x14-133001"></a><a href="bibliography.html#cite.0@kamper:2021">37</a>].
+optimiser [<a id="x14-133001"></a><a href="#cite.0@kamper:2021">37</a>].
 </p>
 <!-- l. 103 -->
 <pre class="lstlisting" id="listing-153"><span class="label"><a id="x14-133002r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hingekit.mlops</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">to_milp, optimize_output</span> 
@@ -171,7 +171,7 @@ first <span class="ec-lmtt-10x-x-109">n_features</span> variables are the inputs
 hinges in five inputs the formulation has 18 variables, of which 6 are binary. The
 solver finds the maximum of the model on the unit box, 30.86, in a fraction of a
 second, and the value agrees with the maximum computed independently from
-the region list of chapter <a href="08-reading-and-questioning-a-fitted.html#x10-800008">8</a>. With a budget on the sum of the inputs the best
+the region list of chapter <a href="#x10-800008">8</a>. With a budget on the sum of the inputs the best
 attainable value drops to 25.88. Both numbers are optima of the model.
 Whether they are attainable in the process depends on how well the model
                                                                      
@@ -586,7 +586,7 @@ have left the regions the model knows.
 </p>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch12.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='11-how-far-to-trust-a.html'><small>Previous</small>How far to trust a prediction</a><a class='next' href='13-benchmarks-and-honest-limits.html'><small>Next</small>Benchmarks and honest limits</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-13000012.1'>12.1 The life cycle of a model</a></li><li><a href='#x14-13100012.2'>12.2 Estimators that fit into scikit-learn</a></li><li><a href='#x14-13200012.3'>12.3 Storing and moving a model</a></li><li><a href='#x14-13300012.4'>12.4 The model inside an optimisation problem</a></li><li><a href='#x14-13400012.5'>12.5 Watching the inputs</a></li><li><a href='#x14-13500012.6'>12.6 Following a process that changes</a></li><li><a href='#x14-13600012.7'>12.7 Which tool works with which model</a></li><li><a href='#x14-13700012.8'>12.8 Worked example: a model in use: file, card, export, optimisation,

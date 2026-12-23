@@ -92,7 +92,7 @@ on it, then </p><table class="equation"><tr><td>
 </mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
 <!-- l. 39 --><p class="indent">   and the minimum follows in the same way. The number of programmes is the
 number of regions, so the method suits models with up to a few hundred regions; for
-larger sums of hinges the mixed-integer form of section <a href="12-from-a-fitted-model-to.html#x14-13300012.4">12.4</a> finds the same optimum
+larger sums of hinges the mixed-integer form of section <a href="#x14-13300012.4">12.4</a> finds the same optimum
 without listing them. The other exact answers need no optimisation at all. The
 gradient of the model is constant on a region, so its largest norm over the list,
 <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>r</mi></mrow></msub> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>r</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow></math>, bounds the
@@ -124,7 +124,7 @@ is a proof about the model on the whole box, not an observation on a
 sample.
 </p><!-- l. 49 --><p class="indent">   The same list measures the one defect of a tree. A tree of depth three on this
 problem has 16 linear regions, and <a class="api" href="../api/generated/hingekit.analysis.continuity_gaps.html" title="hingekit.analysis.continuity_gaps in the API reference"><span class="ec-lmtt-10x-x-109">continuity_gaps</span></a> finds that its prediction
-jumps by up to 0.36 across the boundaries of its inner nodes. Chapter <a href="09-the-model-as-a-fuzzy.html#x11-920009">9</a> removes
+jumps by up to 0.36 across the boundaries of its inner nodes. Chapter <a href="#x11-920009">9</a> removes
 these jumps.
 </p>
 <div class="box apibox">
@@ -176,10 +176,10 @@ adaptive model, the EHH network and PARC.
 </p>
 <h3 class="sectionHead"><span class="titlemark">8.4   </span> <a id="x10-840008.4"></a>Which hinges matter</h3>
 <!-- l. 68 --><p class="noindent">Not all hinges of a model contribute equally. In our earlier work on sigmoid
-networks we ranked hidden neurons by orthogonal least squares [<a id="x10-84001"></a><a href="bibliography.html#cite.0@kenesei:2015">2</a>, <a id="x10-84002"></a><a href="bibliography.html#cite.0@kenesei:2009">25</a>]; the
+networks we ranked hidden neurons by orthogonal least squares [<a id="x10-84001"></a><a href="#cite.0@kenesei:2015">2</a>, <a id="x10-84002"></a><a href="#cite.0@kenesei:2009">25</a>]; the
 method applies to hinges unchanged. With the hinges fixed, the model is linear in
 the output weights, and its regressors are the hinge outputs. Orthogonal least
-squares [<a id="x10-84003"></a><a href="bibliography.html#cite.0@chen:1989">26</a>] orders the regressors so that each explains as much of the remaining
+squares [<a id="x10-84003"></a><a href="#cite.0@chen:1989">26</a>] orders the regressors so that each explains as much of the remaining
 output variance as possible. With the regressors orthogonalised in that order into
 <!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>q</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>q</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo></mrow></math>,
 the share of the output variance explained by the
@@ -223,7 +223,7 @@ each reduction costs. A model with two hinges fits in three lines of text:
 <!-- l. 97 --><p class="indent">   A second source of redundancy is similarity. Two hinges that divide the data
 in nearly the same way do nearly the same work. For fuzzy sets this is measured
 by the Jaccard index of the membership functions, the basis of rule-base
-simplification [<a id="x10-84010"></a><a href="bibliography.html#cite.0@setnes:1998">27</a>]; for hinges we compare the sets of samples on their active sides,
+simplification [<a id="x10-84010"></a><a href="#cite.0@setnes:1998">27</a>]; for hinges we compare the sets of samples on their active sides,
 <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∩</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∪</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>,
 computed by <a class="api" href="../api/generated/hingekit.interpret.hinge_similarity.html" title="hingekit.interpret.hinge_similarity in the API reference"><span class="ec-lmtt-10x-x-109">hinge_similarity</span></a>. The function <a class="api" href="../api/generated/hingekit.interpret.merge_hinges.html" title="hingekit.interpret.merge_hinges in the API reference"><span class="ec-lmtt-10x-x-109">merge_hinges</span></a> joins pairs above
 a threshold and refits; in the example two pairs exceed a similarity of
@@ -445,7 +445,7 @@ measures the jump at each such boundary on the samples that lie closest to it.
 The largest jumps of a depth-three tree on these data are several times its
 average error. A model that is accurate on average can thus change abruptly
 between two neighbouring operating points, which is the motivation for the soft
-tree of chapter <a href="09-the-model-as-a-fuzzy.html#x11-920009">9</a>.
+tree of chapter <a href="#x11-920009">9</a>.
 </p>
 <!-- l. 215 -->
 <pre class="lstlisting" id="listing-102"><span class="label"><a id="x10-91001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.hinge.HingingHyperplaneTree.html" title="hingekit.hinge.HingingHyperplaneTree in the API reference">HingingHyperplaneTree</a>(3, random_state=0).fit(X, y)</span> 
@@ -475,7 +475,7 @@ tree of chapter <a href="09-the-model-as-a-fuzzy.html#x11-920009">9</a>.
 </p>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='07-classification-with-hinges.html'><small>Previous</small>Classification with hinges</a><a class='next' href='09-the-model-as-a-fuzzy.html'><small>Next</small>The model as a fuzzy rule base</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-810008.1'>8.1 The regions of a model</a></li><li><a href='#x10-820008.2'>8.2 Exact answers from the region list</a></li><li><a href='#x10-830008.3'>8.3 Sensitivities and the importance of the inputs</a></li><li><a href='#x10-840008.4'>8.4 Which hinges matter</a></li><li><a href='#x10-850008.5'>8.5 Worked example: questioning a fitted model: regions, exact answers and

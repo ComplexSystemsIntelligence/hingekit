@@ -48,7 +48,7 @@ fit = hk.fit_hinge_classical(X, y, method="newton", n_init=3, random_state=0)  #
 fit.hinge.theta, fit.hinge.kind     # the two planes (one per row) and "max" or "min"
 fit.rmse, fit.n_iter, fit.converged
 \end{lstlisting}
-The starting splits are random hyperplanes through the data. A small ridge term (\code{ridge}) can regularise the planes, and a hinge is accepted only if each of its planes is in force for at least \code{min\_side} samples; otherwise a single plane is returned.
+Each start takes its split from a Gustafson--Kessel clustering of the joint input--output data into two clusters, begun from random centres; if one of the two sides is too small to determine a plane, a random split takes its place. A small ridge term (\code{ridge}) can regularise the planes, and a hinge is accepted only if each of its planes is in force for at least \code{min\_side} samples; otherwise a single plane is returned.
 
 \section{Fuzzy clustering under a crossing constraint}\label{sec:hinge:fcrm}
 
@@ -56,10 +56,12 @@ The third method replaces the crisp split with a soft one. Fuzzy $c$-regression 
 \begin{equation}\label{eq:hinge:fcrm}
   J = \sum_{i=1}^{2}\sum_{k=1}^{N} \mu_{ik}^{m}\,\bigl(y_k - \vx_{e,k}\T\vtheta_i\bigr)^2 , \qquad \mu_{1k} + \mu_{2k} = 1 .
 \end{equation}
-For fixed planes the best memberships have a closed form. With the squared errors $e_{ik} = (y_k - \vx_{e,k}\T\vtheta_i)^2$,
+For fixed planes the memberships are computed from the squared errors $e_{ik} = (y_k - \vx_{e,k}\T\vtheta_i)^2$ in closed form,
 \begin{equation}\label{eq:hinge:mu}
-  \mu_{ik} = \frac{e_{ik}^{-1/(m-1)}}{e_{1k}^{-1/(m-1)} + e_{2k}^{-1/(m-1)}} .
+  \mu_{ik} = \frac{e_{ik}^{-2/(m-1)}}{e_{1k}^{-2/(m-1)} + e_{2k}^{-2/(m-1)}} .
 \end{equation}
+The exponent deserves a remark. The memberships that minimise \cref{eq:hinge:fcrm} for fixed planes have the exponent $1/(m-1)$ on the squared errors. The package uses $2/(m-1)$, which draws the partition closer to the crisp split: it gives the memberships that are optimal for the smaller fuzziness $(m+1)/2$, so $1.5$ for the default $m = 2$. With squared errors of 1 and 4 and $m = 2$, the sample belongs to the better plane to the degree $0.94$ instead of $0.80$. The sharper rule keeps the two planes apart when further constraints are added; with the exponent $1/(m-1)$ a constrained fit can collapse into a single plane. The alternation is therefore not an exact descent on \cref{eq:hinge:fcrm}, and it is stopped when the memberships settle.
+
 A sample that both planes describe equally well belongs half to each, so close to the hinge the two planes share their data instead of competing for it. This is what makes the search less sensitive to its starting point.
 
 Two regression models found this way need not form a hinge: nothing forces them to cross inside the data. Our contribution \cite{kenesei:2013} was to add this requirement to the clustering. Let $\mathbf{v}_i = \sum_k \mu_{ik}^m \vx_{e,k} / \sum_k \mu_{ik}^m$ be the centre of cluster $i$. The two centres must lie on opposite sides of the hinge:

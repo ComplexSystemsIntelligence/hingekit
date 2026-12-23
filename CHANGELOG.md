@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Documentation
+- The book and the docstring of `fit_hinge` give the membership rule that the package
+  uses, with the exponent `2 / (m - 1)` on the squared errors, and explain how it differs
+  from the minimiser of the clustering functional.  The book also describes how
+  `fit_hinge_classical` really starts.  No result changes.
+
 ## 1.0.1 - 2026-12-23
 
 ### Fixed
