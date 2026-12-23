@@ -1,0 +1,15 @@
+﻿hingekit.mlops.to\_milp
+=======================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: to_milp
+
+.. include:: /api/book_links/hingekit.mlops.to_milp.rst
+
+.. minigallery:: hingekit.mlops.to_milp hingekit.to_milp
+   :add-heading: Examples that use to_milp
+
+.. raw:: html
+
+    <div class="clearer"></div>

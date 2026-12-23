@@ -1,0 +1,15 @@
+﻿hingekit.interpret.prune\_hinges
+================================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: prune_hinges
+
+.. include:: /api/book_links/hingekit.interpret.prune_hinges.rst
+
+.. minigallery:: hingekit.interpret.prune_hinges hingekit.prune_hinges
+   :add-heading: Examples that use prune_hinges
+
+.. raw:: html
+
+    <div class="clearer"></div>

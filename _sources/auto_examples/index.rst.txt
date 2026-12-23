@@ -1,0 +1,528 @@
+:orphan:
+
+Examples
+========
+
+Fourteen runnable scripts follow a hinge model through its life: finding a hinge,
+building trees and sums, adding prior knowledge, classification, reading the
+fitted model, dynamic models and predictive control, deployment, the choice of the model size,
+uncertainty, structured dynamic models, and EHH networks, PARC and shared hinges. Every
+script generates its own data and prints its results; the recorded outputs are
+in ``examples/output``. The scripts run as Jupyter notebooks as well.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/01_quickstart.py [--plot]">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_01_quickstart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_quickstart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hinging hyperplane tree: from one hinge to a piecewise-linear surface</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/02_relu_network.py [--plot]">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_02_relu_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_relu_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The additive hinge model is a ReLU network, and a hinge tree can start it</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/03_constraints.py [--plot]">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_03_constraints_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_constraints`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Prior knowledge as constraints on the local linear models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The electrical water heater is a Hammerstein-type process: a static nonlinearity of the heating signal followed by linear dynamics.  NARX models of the outlet temperature,">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_04_dynamic_model_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_dynamic_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Identifying a nonlinear dynamic model: one-step prediction and free run</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The gain of the water heater is small at both ends of its operating range and large in the middle, so its static curve bends.  One linear model for the whole range is a straight line through that curve: right in the middle and wrong at the outer setpoints, where its controller arrives with the input too far out and overshoots.  A controller that reads the local linear model off a hinge tree follows the bend and overshoots less.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_05_predictive_control_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_predictive_control`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Model predictive control on the local linear models of a hinge tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three questions, one data set each: a relation that is known to be convex, a surface that is neither convex nor concave, and a problem with inputs that do not matter.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_06_generalised_and_adaptive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_generalised_and_adaptive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond the two-plane hinge: convex, difference-of-convex and adaptive models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="   Chapter 7 of the book, Classification with hinges, explains the method. Its worked example, sphx_glr_auto_examples_book_ch07_classification.py, goes through the functions and their parameters step by step.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_07_classification_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classification with hinges: a bent class boundary, and what the model says about it</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="   Chapter 8 of the book, Reading and questioning a fitted model, explains the method. Its worked example, sphx_glr_auto_examples_book_ch08_reading.py, goes through the functions and their parameters step by step.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_08_reading_the_model_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_reading_the_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reading a hinge model: regions, exact checks, ranking, merging, and fuzzy rules</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="   Chapter 12 of the book, From a fitted model to a model in use, explains the method. Its worked example, sphx_glr_auto_examples_book_ch12_use.py, goes through the functions and their parameters step by step.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_09_deployment_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_deployment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A model in use: file, ONNX, optimisation, drift monitoring and recursive updating</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="   Chapter 10 of the book, Dynamic systems, local linear models and predictive control, explains the method. Its worked example, sphx_glr_auto_examples_book_ch10_dynamics_control.py, goes through the functions and their parameters step by step.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_10_ph_process_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_ph_process`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A process whose gain changes by orders of magnitude: the pH of a stirred tank</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/11_model_size.py [--plot]">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_11_model_size_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_model_size`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How large should the model be: pruning a tree and choosing the number of hinges</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/12_uncertainty.py [--plot]">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_12_uncertainty_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/12_uncertainty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How far to trust a prediction: intervals by region and monitoring of the error</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/13_structured_dynamics.py [--plot]">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_13_structured_dynamics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/13_structured_dynamics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dynamic models with a structure: Hammerstein, Wiener, and fitting to the free run</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Run:  python examples/14_ehh_parc_multioutput.py">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_14_ehh_parc_multioutput_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/14_ehh_parc_multioutput`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Three more members of the family: EHH networks, PARC, and shared hinges</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_quickstart
+   /auto_examples/02_relu_network
+   /auto_examples/03_constraints
+   /auto_examples/04_dynamic_model
+   /auto_examples/05_predictive_control
+   /auto_examples/06_generalised_and_adaptive
+   /auto_examples/07_classification
+   /auto_examples/08_reading_the_model
+   /auto_examples/09_deployment
+   /auto_examples/10_ph_process
+   /auto_examples/11_model_size
+   /auto_examples/12_uncertainty
+   /auto_examples/13_structured_dynamics
+   /auto_examples/14_ehh_parc_multioutput
+
+Worked examples of the book
+---------------------------
+
+One example per chapter of *Hinging Hyperplanes in Python*. Each takes one
+algorithm or analysis and goes through it step by step: the data, the call, the
+parameters and what they change, the outputs and how to read them. The same
+scripts are printed in the book as the closing sections of its chapters, so a
+page here and a section there show the same code and the same numbers.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="One hinge in two inputs is identified from noisy data with every method of Chapter 2 of the book. The example shows what the functions return, how the fuzzy memberships look, what the parameters of the clustering change, and how far the local methods are from the proven optimum.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch02_one_hinge_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch02_one_hinge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finding one hinge, step by step</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hinge tree is fitted to a noisy surface with four hills and valleys. The example goes through the choices of Chapter 3 of the book in the order in which they come up in practice: how deep, which growth mode, which method for the hinges, how to read the result, and how to cut it back.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch03_trees_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch03_trees`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Growing, reading and pruning a hinge tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The models of Chapter 4 of the book are applied to one surface and to one convex relation: a sum of hinges with its formula, its starting points and its regions; the number of hinges; a convex model; and two outputs that share their hinges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch04_sums_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch04_sums`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A sum of hinges from the first fit to the choice of its size</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Friedman&#x27;s function has ten inputs, of which five matter: y = 10\sin(\pi x_1 x_2) + 20(x_3 - 0.5)^2 + 10x_4 + 5x_5. The example applies the structure-finding models of Chapter 5 of the book to it and reads the structure they find. PARC and boosting follow on a second data set.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch05_structure_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch05_structure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Selecting inputs and interactions on Friedman's function</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The example of Chapter 6 of the book in detail: what a constraint looks like as numbers, how much a correct constraint helps as the data get fewer, how to check a fitted model against it, and how constraints keep the gains and the dynamics of a process model physical.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch06_constraints_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch06_constraints`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Prior knowledge as constraints, from a matrix to a safer model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The classifiers of Chapter 7 of the book on a three-class problem with bent boundaries: how many hinges are needed, what the regularisation does, how the probabilities and the local models are read, and how the tree classifier compares.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch07_classification_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch07_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A hinge classifier from the first fit to its local log-odds</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A sum of eight hinges is fitted to y = \sin(x_1)\,x_2 and then examined with the tools of Chapter 8 of the book: its regions are listed, its extrema and its monotonicity are settled exactly, its sensitivities are summarised, and its hinges are ranked, pruned and merged.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch08_reading_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch08_reading`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Questioning a fitted model: regions, exact answers and the hinges that matter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The fuzzy view of Chapter 9 of the book applied to a tree: the rules and their degrees of fulfilment, the one-input sets behind an oblique gate, the effect of the sharpness, and the comparison of gates in a sum of hinges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch09_fuzzy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch09_fuzzy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a hinge tree to a rule base and a tree without jumps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The water heater of Chapter 10 of the book is taken through the whole chain: regressors, choice of the orders, one-step and free-run accuracy, local linear models, the static curve, a structured alternative, a refinement on the free run, and finally a predictive controller with its tuning parameters.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch10_dynamics_control_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch10_dynamics_control`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A process model from the record to the controller</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The tools of Chapter 11 of the book applied to a regression problem whose noise depends on the operating region: prediction intervals with and without the regions, the effect of the calibration size and of the miscoverage level, the confidence band of the local planes, and a monitor that finds the region in which a process has changed.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch11_trust_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch11_trust`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Intervals and error monitoring on a process model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="One model is taken through every step of Chapter 12 of the book: cross-validated choice of its settings inside scikit-learn, storage and documentation, export to ONNX, optimisation of its inputs under constraints, monitoring of the inputs, and recursive updating while the process drifts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch12_use_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch12_use`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A model in use: file, card, export, optimisation, monitoring and updating</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/book/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

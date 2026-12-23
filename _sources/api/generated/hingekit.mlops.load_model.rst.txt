@@ -1,0 +1,15 @@
+﻿hingekit.mlops.load\_model
+==========================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: load_model
+
+.. include:: /api/book_links/hingekit.mlops.load_model.rst
+
+.. minigallery:: hingekit.mlops.load_model hingekit.load_model
+   :add-heading: Examples that use load_model
+
+.. raw:: html
+
+    <div class="clearer"></div>

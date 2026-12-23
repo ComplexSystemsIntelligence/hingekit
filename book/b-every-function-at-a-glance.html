@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B Every function at a glance · Hinging Hyperplanes in Python</title>
+<meta name="description" content="The table lists every public class and function of the package by module, with the first sentence of its documentation and the chapter or appendix that explains it." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/b-every-function-at-a-glance.html" />
+<meta property="og:title" content="B Every function at a glance · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/b-every-function-at-a-glance.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="The table lists every public class and function of the package by module, with the first sentence of its documentation and the chapter or appendix that explains it." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/hingekit/book/b-every-function-at-a-glance.html#chapter","name":"B Every function at a glance","url":"https://complexsystemsintelligence.github.io/hingekit/book/b-every-function-at-a-glance.html","description":"The table lists every public class and function of the package by module, with the first sentence of its documentation and the chapter or appendix that explains it.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/hingekit/book/#book","name":"Hinging Hyperplanes in Python","url":"https://complexsystemsintelligence.github.io/hingekit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/hingekit/#software"},"author":{"@type":"Person","name":"Tamás Kenesei","givenName":"Tamás","familyName":"Kenesei"}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/hingekit/book/b-every-function-at-a-glance.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li class='current'><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x17-156000B"></a>Every function at a glance</h2>
+<!-- l. 3 --><p class="noindent">The table lists every public class and function of the package by module,
+with the first sentence of its documentation and the chapter or appendix
+that explains it. It is generated from the source, so it is complete for the
+version on the title page. Each name links to its entry in chapter <a href="#x19-161000D">D</a>,
+which gives the call, the parameters and the worked examples that use
+it.
+<a id="x17-156001r1"></a></p> <!-- l. 4 --><div class="longtable"> <table class="longtable" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/><col id="TBL-16-3"/></colgroup>
+<tr id="TBL-16-1-"><td class="td01" id="TBL-16-1-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-16-2-"><td class="td01" id="TBL-16-2-1" style="text-align:left;">
+<!-- l. 4 --><p class="noindent"><span class="ec-lmr-10">Name</span> </p></td><td class="td11" id="TBL-16-2-2" style="text-align:left;">
+<!-- l. 4 --><p class="noindent"><span class="ec-lmr-10">What it does</span> </p></td><td class="td10" id="TBL-16-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Ch.</span></td>
+</tr><tr id="TBL-16-3-"><td class="td01" id="TBL-16-3-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-16-4-"><td class="td01" id="TBL-16-4-1" style="text-align:left;">
+<!-- l. 6 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-16-5-"><td class="td01" id="TBL-16-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-16-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-16-5-3" style="text-align:center; white-space:nowrap;">
+</td></tr>
+<tr id="TBL-16-6-"><td class="td01" id="TBL-16-6-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.hinge</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-7-"><td class="td01" id="TBL-16-7-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"> <a href="#x19-163000doc"><span class="ec-lmtt-10">HingeFit</span></a> </p></td><td class="td11" id="TBL-16-7-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmr-10">Result of fit_hinge.</span> </p></td><td class="td10" id="TBL-16-7-3" style="text-align:center; white-space:nowrap;"> <a href="#x4-90002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:hinge  --></a> </td>
+</tr><tr id="TBL-16-8-"><td class="td01" id="TBL-16-8-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"> <a href="#x19-164000doc"><span class="ec-lmtt-10">HingeFunction</span></a> </p></td><td class="td11" id="TBL-16-8-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A  pair  of  hyperplanes  joined  along  their
+ intersection.</span> </p></td><td class="td10" id="TBL-16-8-3" style="text-align:center; white-space:nowrap;"> <a href="#x4-90002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:hinge  --></a> </td>
+</tr><tr id="TBL-16-9-"><td class="td01" id="TBL-16-9-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"> <a href="#x19-165000doc"><span class="ec-lmtt-10">HingeNode</span></a> </p></td><td class="td11" id="TBL-16-9-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">One node of a HingingHyperplaneTree.</span> </p></td><td class="td10" id="TBL-16-9-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-10-"><td class="td01" id="TBL-16-10-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"> <a href="#x19-166000doc"><span class="ec-lmtt-10">HingingHyperplaneTree</span></a> </p></td><td class="td11" id="TBL-16-10-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmr-10">Binary  regression  tree  whose  nodes  are
+ hinging hyperplanes.</span> </p></td><td class="td10" id="TBL-16-10-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-11-"><td class="td01" id="TBL-16-11-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"> <a href="#x19-167000doc"><span class="ec-lmtt-10">fit_hinge</span></a> </p></td><td class="td11" id="TBL-16-11-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Identify    one    hinging    hyperplane    by
+ constrained fuzzy c-regression.</span> </p></td><td class="td10" id="TBL-16-11-3" style="text-align:center; white-space:nowrap;"> <a href="#x4-90002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:hinge  --></a> </td>
+</tr><tr id="TBL-16-12-"><td class="td01" id="TBL-16-12-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.hingefinding</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-13-"><td class="td01" id="TBL-16-13-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"> <a href="#x19-169000doc"><span class="ec-lmtt-10">fit_hinge_classical</span></a> </p></td><td class="td11" id="TBL-16-13-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Find   one   hinge   by   the   hinge-finding
+ algorithm or its damped Newton form.</span> </p></td><td class="td10" id="TBL-16-13-3" style="text-align:center; white-space:nowrap;"> <a href="#x4-90002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:hinge  --></a> </td>
+</tr><tr id="TBL-16-14-"><td class="td01" id="TBL-16-14-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.globalfit</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-15-"><td class="td01" id="TBL-16-15-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"> <a href="#x19-171000doc"><span class="ec-lmtt-10">GlobalHingeFit</span></a> </p></td><td class="td11" id="TBL-16-15-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Result of fit_hinges_global.</span> </p></td><td class="td10" id="TBL-16-15-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-16-"><td class="td01" id="TBL-16-16-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"> <a href="#x19-172000doc"><span class="ec-lmtt-10">fit_hinges_global</span></a> </p></td><td class="td11" id="TBL-16-16-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">Fit  a  plane  plus  a  sum  of  hinges  by
+ minimising the sum of absolute errors.</span> </p></td><td class="td10" id="TBL-16-16-3" style="text-align:center; white-space:nowrap;"> <a href="#x4-90002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:hinge  --></a> </td>
+</tr><tr id="TBL-16-17-"><td class="td01" id="TBL-16-17-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.additive</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-18-"><td class="td01" id="TBL-16-18-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"> <a href="#x19-174000doc"><span class="ec-lmtt-10">AdditiveHingeRegressor</span></a> </p></td><td class="td11" id="TBL-16-18-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">Sum of hinge functions fitted by nonlinear
+ least squares.</span> </p></td><td class="td10" id="TBL-16-18-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-19-"><td class="td01" id="TBL-16-19-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.general</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-20-"><td class="td01" id="TBL-16-20-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"> <a href="#x19-176000doc"><span class="ec-lmtt-10">DCHingeRegressor</span></a> </p></td><td class="td11" id="TBL-16-20-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">Difference  of  two  convex  piecewise-linear
+ functions.</span> </p></td><td class="td10" id="TBL-16-20-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-21-"><td class="td01" id="TBL-16-21-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent">
+<a href="#x19-177000doc"><span class="ec-lmtt-10">GeneralizedHingeRegressor</span></a></p></td><td class="td11" id="TBL-16-21-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Sum of generalised hinges: every unit is the
+ max or min of several planes.</span> </p></td><td class="td10" id="TBL-16-21-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-22-"><td class="td01" id="TBL-16-22-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"> <a href="#x19-178000doc"><span class="ec-lmtt-10">MaxAffineRegressor</span></a> </p></td><td class="td11" id="TBL-16-22-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">Convex
+ (or concave) piecewise-linear regression: the
+ maximum of n_pieces planes.</span> </p></td><td class="td10" id="TBL-16-22-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-23-"><td class="td01" id="TBL-16-23-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.lattice</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-24-"><td class="td01" id="TBL-16-24-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"> <a href="#x19-180000doc"><span class="ec-lmtt-10">EHHRegressor</span></a> </p></td><td class="td11" id="TBL-16-24-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Efficient hinging hyperplanes network with
+ Lasso selection of its nodes.</span> </p></td><td class="td10" id="TBL-16-24-3" style="text-align:center; white-space:nowrap;"> <a href="#x7-470005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:struct  --></a> </td>
+</tr><tr id="TBL-16-25-"><td class="td01" id="TBL-16-25-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent">
+<a href="#x19-181000doc"><span class="ec-lmtt-10">MultiOutputHingeRegressor</span></a></p></td><td class="td11" id="TBL-16-25-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">A  sum  of  hinges  for  several  outputs  that
+ share the hinges.</span> </p></td><td class="td10" id="TBL-16-25-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-26-"><td class="td01" id="TBL-16-26-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"> <a href="#x19-182000doc"><span class="ec-lmtt-10">PARCRegressor</span></a> </p></td><td class="td11" id="TBL-16-26-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">Piecewise    affine    regression    with    a
+ piecewise-linear partition (PARC).</span> </p></td><td class="td10" id="TBL-16-26-3" style="text-align:center; white-space:nowrap;"> <a href="#x7-470005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:struct  --></a> </td>
+</tr><tr id="TBL-16-27-"><td class="td01" id="TBL-16-27-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.adaptive</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-28-"><td class="td01" id="TBL-16-28-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"> <a href="#x19-184000doc"><span class="ec-lmtt-10">AdaptiveHingeRegressor</span></a> </p></td><td class="td11" id="TBL-16-28-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Adaptive   hinging   hyperplanes   (AHH):
+ forward selection and backward deletion.</span> </p></td><td class="td10" id="TBL-16-28-3" style="text-align:center; white-space:nowrap;"> <a href="#x7-470005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:struct  --></a> </td>
+</tr><tr id="TBL-16-29-"><td class="td01" id="TBL-16-29-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"> <a href="#x19-185000doc"><span class="ec-lmtt-10">BasisFunction</span></a> </p></td><td class="td11" id="TBL-16-29-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">min   of   one-dimensional   hinges   max(0,
+ direction * (x[feature] - knot)).</span> </p></td><td class="td10" id="TBL-16-29-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-30-"><td class="td01" id="TBL-16-30-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.ensemble</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-31-"><td class="td01" id="TBL-16-31-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"> <a href="#x19-187000doc"><span class="ec-lmtt-10">HingeBoostingRegressor</span></a> </p></td><td class="td11" id="TBL-16-31-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Gradient  boosting  of  hinging  hyperplane
+ trees for the squared error.</span> </p></td><td class="td10" id="TBL-16-31-3" style="text-align:center; white-space:nowrap;"> <a href="#x7-470005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:struct  --></a> </td>
+</tr><tr id="TBL-16-32-"><td class="td01" id="TBL-16-32-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.classify</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-33-"><td class="td01" id="TBL-16-33-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent">
+<a href="#x19-189000doc"><span class="ec-lmtt-10">AdditiveHingeClassifier</span></a> </p></td><td class="td11" id="TBL-16-33-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Softmax classifier whose scores are sums of
+ hinges.</span> </p></td><td class="td10" id="TBL-16-33-3" style="text-align:center; white-space:nowrap;"> <a href="#x9-710007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:class  --></a> </td>
+</tr><tr id="TBL-16-34-"><td class="td01" id="TBL-16-34-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"> <a href="#x19-190000doc"><span class="ec-lmtt-10">HingeTreeClassifier</span></a> </p></td><td class="td11" id="TBL-16-34-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Tree   with   hinge   splits   and   a   logistic
+ regression in every leaf.</span> </p></td><td class="td10" id="TBL-16-34-3" style="text-align:center; white-space:nowrap;"> <a href="#x9-710007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:class  --></a> </td>
+</tr><tr id="TBL-16-35-"><td class="td01" id="TBL-16-35-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.selection</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-36-"><td class="td01" id="TBL-16-36-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"> <a href="#x19-192000doc"><span class="ec-lmtt-10">information_criteria</span></a> </p></td><td class="td11" id="TBL-16-36-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">AIC, BIC and GCV of a fitted model on the
+ data it was fitted to.</span> </p></td><td class="td10" id="TBL-16-36-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-37-"><td class="td01" id="TBL-16-37-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"> <a href="#x19-193000doc"><span class="ec-lmtt-10">n_parameters</span></a> </p></td><td class="td11" id="TBL-16-37-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">Number of free parameters of a fitted hinge
+ model.</span> </p></td><td class="td10" id="TBL-16-37-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-38-"><td class="td01" id="TBL-16-38-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"> <a href="#x19-194000doc"><span class="ec-lmtt-10">prune_tree</span></a> </p></td><td class="td11" id="TBL-16-38-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Cut a hinge tree back to a member of its
+ pruning sequence.</span> </p></td><td class="td10" id="TBL-16-38-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-39-"><td class="td01" id="TBL-16-39-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"> <a href="#x19-195000doc"><span class="ec-lmtt-10">pruning_path</span></a> </p></td><td class="td11" id="TBL-16-39-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">The cost-complexity pruning sequence of a
+ fitted hinge tree.</span> </p></td><td class="td10" id="TBL-16-39-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-40-"><td class="td01" id="TBL-16-40-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"> <a href="#x19-196000doc"><span class="ec-lmtt-10">select_size</span></a> </p></td><td class="td11" id="TBL-16-40-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">Compare model sizes by cross-validation.</span> </p></td><td class="td10" id="TBL-16-40-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-41-"><td class="td01" id="TBL-16-41-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.constraints</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-42-"><td class="td01" id="TBL-16-42-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"> <a href="#x19-198000doc"><span class="ec-lmtt-10">coefficient_bounds</span></a> </p></td><td class="td11" id="TBL-16-42-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-10">Keep  the  coefficient  of  one  feature  within
+ [lower, upper] in both planes.</span> </p></td><td class="td10" id="TBL-16-42-3" style="text-align:center; white-space:nowrap;"> <a href="#x8-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:cons  --></a> </td>
+</tr><tr id="TBL-16-43-"><td class="td01" id="TBL-16-43-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"> <a href="#x19-199000doc"><span class="ec-lmtt-10">combine</span></a> </p></td><td class="td11" id="TBL-16-43-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Stack several (A, b) pairs of the same kind
+ into one.</span> </p></td><td class="td10" id="TBL-16-43-3" style="text-align:center; white-space:nowrap;"> <a href="#x8-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:cons  --></a> </td>
+</tr><tr id="TBL-16-44-"><td class="td01" id="TBL-16-44-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"> <a href="#x19-200000doc"><span class="ec-lmtt-10">gain_bounds</span></a> </p></td><td class="td11" id="TBL-16-44-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Bound the steady-state gain of every local
+ model of a NARX model.</span> </p></td><td class="td10" id="TBL-16-44-3" style="text-align:center; white-space:nowrap;"> <a href="#x8-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:cons  --></a> </td>
+</tr><tr id="TBL-16-45-"><td class="td01" id="TBL-16-45-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"> <a href="#x19-201000doc"><span class="ec-lmtt-10">monotone</span></a> </p></td><td class="td11" id="TBL-16-45-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Make    the    model    non-decreasing    (or
+ non-increasing) in one feature.</span> </p></td><td class="td10" id="TBL-16-45-3" style="text-align:center; white-space:nowrap;"> <a href="#x8-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:cons  --></a> </td>
+</tr><tr id="TBL-16-46-"><td class="td01" id="TBL-16-46-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"> <a href="#x19-202000doc"><span class="ec-lmtt-10">shared_coefficients</span></a> </p></td><td class="td11" id="TBL-16-46-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Give both planes the same coefficients for
+ the listed features.</span> </p></td><td class="td10" id="TBL-16-46-3" style="text-align:center; white-space:nowrap;"> <a href="#x8-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:cons  --></a> </td>
+</tr><tr id="TBL-16-47-"><td class="td01" id="TBL-16-47-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.analysis</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-48-"><td class="td01" id="TBL-16-48-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"> <a href="#x19-204000doc"><span class="ec-lmtt-10">Region</span></a> </p></td><td class="td11" id="TBL-16-48-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">A polyhedron A @ x &lt;= b on which the
+ model is coef @ x + intercept.</span> </p></td><td class="td10" id="TBL-16-48-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-49-"><td class="td01" id="TBL-16-49-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"> <a href="#x19-205000doc"><span class="ec-lmtt-10">continuity_gaps</span></a> </p></td><td class="td11" id="TBL-16-49-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Size of the jumps of a hinge tree across its
+ splits.</span> </p></td><td class="td10" id="TBL-16-49-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-50-"><td class="td01" id="TBL-16-50-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"> <a href="#x19-206000doc"><span class="ec-lmtt-10">extrema</span></a> </p></td><td class="td11" id="TBL-16-50-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Smallest and largest value of the model on
+ a box, and where they are taken.</span> </p></td><td class="td10" id="TBL-16-50-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-51-"><td class="td01" id="TBL-16-51-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"> <a href="#x19-207000doc"><span class="ec-lmtt-10">linear_regions</span></a> </p></td><td class="td11" id="TBL-16-51-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">The polyhedral regions of a hinge model and
+ the linear model in each.</span> </p></td><td class="td10" id="TBL-16-51-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-52-"><td class="td01" id="TBL-16-52-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"> <a href="#x19-208000doc"><span class="ec-lmtt-10">lipschitz_constant</span></a> </p></td><td class="td11" id="TBL-16-52-2" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Largest gradient norm over the regions.</span> </p></td><td class="td10" id="TBL-16-52-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-53-"><td class="td01" id="TBL-16-53-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"> <a href="#x19-209000doc"><span class="ec-lmtt-10">region_ids</span></a> </p></td><td class="td11" id="TBL-16-53-2" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">A label of the linear region every sample falls
+ into, as an array of str.</span> </p></td><td class="td10" id="TBL-16-53-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-54-"><td class="td01" id="TBL-16-54-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"> <a href="#x19-210000doc"><span class="ec-lmtt-10">region_table</span></a> </p></td><td class="td11" id="TBL-16-54-2" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">One  record  per  region:  label,  number  of
+ samples, and the local model.</span> </p></td><td class="td10" id="TBL-16-54-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-55-"><td class="td01" id="TBL-16-55-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"> <a href="#x19-211000doc"><span class="ec-lmtt-10">verify_monotone</span></a> </p></td><td class="td11" id="TBL-16-55-2" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">Check whether a model is monotone in one
+ input.</span> </p></td><td class="td10" id="TBL-16-55-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-56-"><td class="td01" id="TBL-16-56-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.interpret</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-57-"><td class="td01" id="TBL-16-57-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"> <a href="#x19-213000doc"><span class="ec-lmtt-10">describe_additive</span></a> </p></td><td class="td11" id="TBL-16-57-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">A sum of hinges as text: the plane, then one
+ line per hinge.</span> </p></td><td class="td10" id="TBL-16-57-3" style="text-align:center; white-space:nowrap;"> <a href="#x6-350004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:sums  --></a> </td>
+</tr><tr id="TBL-16-58-"><td class="td01" id="TBL-16-58-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> <a href="#x19-214000doc"><span class="ec-lmtt-10">feature_importance</span></a> </p></td><td class="td11" id="TBL-16-58-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Importance of every input, from the local
+ linear models.</span> </p></td><td class="td10" id="TBL-16-58-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-59-"><td class="td01" id="TBL-16-59-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"> <a href="#x19-215000doc"><span class="ec-lmtt-10">hinge_similarity</span></a> </p></td><td class="td11" id="TBL-16-59-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">How alike the hinges of a model split the
+ data, shape (n_hinges, n_hinges).</span> </p></td><td class="td10" id="TBL-16-59-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-60-"><td class="td01" id="TBL-16-60-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"> <a href="#x19-216000doc"><span class="ec-lmtt-10">local_sensitivity</span></a> </p></td><td class="td11" id="TBL-16-60-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Summary of the local coefficients of a model
+ over the samples X.</span> </p></td><td class="td10" id="TBL-16-60-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-61-"><td class="td01" id="TBL-16-61-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"> <a href="#x19-217000doc"><span class="ec-lmtt-10">merge_hinges</span></a> </p></td><td class="td11" id="TBL-16-61-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Join hinges that make nearly the same split.</span> </p></td><td class="td10" id="TBL-16-61-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-62-"><td class="td01" id="TBL-16-62-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> <a href="#x19-218000doc"><span class="ec-lmtt-10">prune_hinges</span></a> </p></td><td class="td11" id="TBL-16-62-2" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">Keep   the   most   important   hinges   and
+ re-estimate the amplitudes.</span> </p></td><td class="td10" id="TBL-16-62-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-63-"><td class="td01" id="TBL-16-63-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"> <a href="#x19-219000doc"><span class="ec-lmtt-10">rank_hinges</span></a> </p></td><td class="td11" id="TBL-16-63-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Rank the hinges of a sum of hinges by their
+ error reduction ratio.</span> </p></td><td class="td10" id="TBL-16-63-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-64-"><td class="td01" id="TBL-16-64-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.ols</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-65-"><td class="td01" id="TBL-16-65-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"> <a href="#x19-221000doc"><span class="ec-lmtt-10">OLSResult</span></a> </p></td><td class="td11" id="TBL-16-65-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Outcome of an OLS forward selection.</span> </p></td><td class="td10" id="TBL-16-65-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-66-"><td class="td01" id="TBL-16-66-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"> <a href="#x19-222000doc"><span class="ec-lmtt-10">error_reduction_ratios</span></a> </p></td><td class="td11" id="TBL-16-66-2" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">Error  reduction  ratio  of  every  column,
+ orthogonalised in the given order.</span> </p></td><td class="td10" id="TBL-16-66-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-67-"><td class="td01" id="TBL-16-67-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"> <a href="#x19-223000doc"><span class="ec-lmtt-10">forward_selection</span></a> </p></td><td class="td11" id="TBL-16-67-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Rank regressors by greedy forward OLS.</span> </p></td><td class="td10" id="TBL-16-67-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-68-"><td class="td01" id="TBL-16-68-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.fuzzy</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-69-"><td class="td01" id="TBL-16-69-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"> <a href="#x19-225000doc"><span class="ec-lmtt-10">FuzzyHingeModel</span></a> </p></td><td class="td11" id="TBL-16-69-2" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A  hinge  model  read,  and  softened,  as  a
+ Takagi-Sugeno fuzzy model.</span> </p></td><td class="td10" id="TBL-16-69-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-70-"><td class="td01" id="TBL-16-70-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"> <a href="#x19-226000doc"><span class="ec-lmtt-10">gaussian_membership</span></a> </p></td><td class="td11" id="TBL-16-70-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">Gaussian  membership  function  mu(x)  =
+ exp(-(x-z)2^ / (2sigma2^)).</span> </p></td><td class="td10" id="TBL-16-70-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-71-"><td class="td01" id="TBL-16-71-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"> <a href="#x19-227000doc"><span class="ec-lmtt-10">gaussian_similarity</span></a> </p></td><td class="td11" id="TBL-16-71-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Distance-based  similarity  of  two  Gaussian
+ fuzzy sets (Jin, 2000).</span> </p></td><td class="td10" id="TBL-16-71-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-72-"><td class="td01" id="TBL-16-72-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"> <a href="#x19-228000doc"><span class="ec-lmtt-10">interactive_or</span></a> </p></td><td class="td11" id="TBL-16-72-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Interactive-or  (i-or)  of  two  membership
+ degrees.</span> </p></td><td class="td10" id="TBL-16-72-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-73-"><td class="td01" id="TBL-16-73-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"> <a href="#x19-229000doc"><span class="ec-lmtt-10">interactive_or_reduce</span></a> </p></td><td class="td11" id="TBL-16-73-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Apply interactive_or along axis.</span> </p></td><td class="td10" id="TBL-16-73-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-74-"><td class="td01" id="TBL-16-74-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"> <a href="#x19-230000doc"><span class="ec-lmtt-10">jaccard_similarity</span></a> </p></td><td class="td11" id="TBL-16-74-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Set-theoretic  similarity  of  two  fuzzy  sets
+ sampled on a common grid.</span> </p></td><td class="td10" id="TBL-16-74-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-75-"><td class="td01" id="TBL-16-75-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"> <a href="#x19-231000doc"><span class="ec-lmtt-10">merge_similar_values</span></a> </p></td><td class="td11" id="TBL-16-75-2" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-10">Merge values that lie within max_distance
+ of each other.</span> </p></td><td class="td10" id="TBL-16-75-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-76-"><td class="td01" id="TBL-16-76-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"> <a href="#x19-232000doc"><span class="ec-lmtt-10">sigmoid_membership</span></a> </p></td><td class="td11" id="TBL-16-76-2" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Logistic membership function mu(x) = 1 /
+ (1 + e-^(w x + b)).</span> </p></td><td class="td10" id="TBL-16-76-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-77-"><td class="td01" id="TBL-16-77-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.dynamics</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-78-"><td class="td01" id="TBL-16-78-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> <a href="#x19-234000doc"><span class="ec-lmtt-10">NARXModel</span></a> </p></td><td class="td11" id="TBL-16-78-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">A static regressor used as a dynamic model.</span> </p></td><td class="td10" id="TBL-16-78-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-79-"><td class="td01" id="TBL-16-79-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"> <a href="#x19-235000doc"><span class="ec-lmtt-10">arx_properties</span></a> </p></td><td class="td11" id="TBL-16-79-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Gain, poles and time constants of y(k) =
+ sum a_i y(k-i) + sum b_j u(k-d-j+1).</span> </p></td><td class="td10" id="TBL-16-79-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-80-"><td class="td01" id="TBL-16-80-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"> <a href="#x19-236000doc"><span class="ec-lmtt-10">free_run</span></a> </p></td><td class="td11" id="TBL-16-80-2" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">Simulate   a   NARX   model   on   its   own
+ predictions (free run, parallel model).</span> </p></td><td class="td10" id="TBL-16-80-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-81-"><td class="td01" id="TBL-16-81-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"> <a href="#x19-237000doc"><span class="ec-lmtt-10">narx_regressors</span></a> </p></td><td class="td11" id="TBL-16-81-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Arrange  a  measured  series  into  NARX
+ regressors and targets.</span> </p></td><td class="td10" id="TBL-16-81-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-82-"><td class="td01" id="TBL-16-82-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"> <a href="#x19-238000doc"><span class="ec-lmtt-10">select_orders</span></a> </p></td><td class="td11" id="TBL-16-82-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Compare model orders by the free-run error
+ on a validation record.</span> </p></td><td class="td10" id="TBL-16-82-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-83-"><td class="td01" id="TBL-16-83-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.structured</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-84-"><td class="td01" id="TBL-16-84-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"> <a href="#x19-240000doc"><span class="ec-lmtt-10">HammersteinModel</span></a> </p></td><td class="td11" id="TBL-16-84-2" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">Static  piecewise-linear  nonlinearity  of  the
+ input, then linear dynamics.</span> </p></td><td class="td10" id="TBL-16-84-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-85-"><td class="td01" id="TBL-16-85-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> <a href="#x19-241000doc"><span class="ec-lmtt-10">WienerModel</span></a> </p></td><td class="td11" id="TBL-16-85-2" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Linear     dynamics,     then     a     static
+ piecewise-linear nonlinearity of its output.</span> </p></td><td class="td10" id="TBL-16-85-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-86-"><td class="td01" id="TBL-16-86-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"> <a href="#x19-242000doc"><span class="ec-lmtt-10">fit_simulation</span></a> </p></td><td class="td11" id="TBL-16-86-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Re-estimate  the  planes  of  a  fitted  NARX
+ hinge model on the free-run error.</span> </p></td><td class="td10" id="TBL-16-86-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-87-"><td class="td01" id="TBL-16-87-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.control</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-88-"><td class="td01" id="TBL-16-88-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"> <a href="#x19-244000doc"><span class="ec-lmtt-10">PredictiveController</span></a> </p></td><td class="td11" id="TBL-16-88-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Receding-horizon   controller   built   on   a
+ NARX model and its local linearisation.</span> </p></td><td class="td10" id="TBL-16-88-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-89-"><td class="td01" id="TBL-16-89-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"> <a href="#x19-245000doc"><span class="ec-lmtt-10">arx_step_response</span></a> </p></td><td class="td11" id="TBL-16-89-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">Step   response   of   the   linear   difference
+ equation behind a NARX regressor.</span> </p></td><td class="td10" id="TBL-16-89-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-90-"><td class="td01" id="TBL-16-90-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"> <a href="#x19-246000doc"><span class="ec-lmtt-10">local_linear_model</span></a> </p></td><td class="td11" id="TBL-16-90-2" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">Affine model y   coef @ x + intercept of a
+ regressor around the point x.</span> </p></td><td class="td10" id="TBL-16-90-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-91-"><td class="td01" id="TBL-16-91-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"> <a href="#x19-247000doc"><span class="ec-lmtt-10">run_closed_loop</span></a> </p></td><td class="td11" id="TBL-16-91-2" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-10">Run  controller  against  process  along  a
+ setpoint sequence.</span> </p></td><td class="td10" id="TBL-16-91-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-92-"><td class="td01" id="TBL-16-92-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.uncertainty</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-93-"><td class="td01" id="TBL-16-93-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"> <a href="#x19-249000doc"><span class="ec-lmtt-10">ConformalIntervals</span></a> </p></td><td class="td11" id="TBL-16-93-2" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">Prediction intervals of a fitted model by split
+ conformal prediction.</span> </p></td><td class="td10" id="TBL-16-93-3" style="text-align:center; white-space:nowrap;"> <a href="#x13-11900011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:trust  --></a> </td>
+</tr><tr id="TBL-16-94-"><td class="td01" id="TBL-16-94-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"> <a href="#x19-250000doc"><span class="ec-lmtt-10">PerformanceMonitor</span></a> </p></td><td class="td11" id="TBL-16-94-2" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">Watch the prediction error of a model in use,
+ region by region.</span> </p></td><td class="td10" id="TBL-16-94-3" style="text-align:center; white-space:nowrap;"> <a href="#x13-11900011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:trust  --></a> </td>
+</tr><tr id="TBL-16-95-"><td class="td01" id="TBL-16-95-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"> <a href="#x19-251000doc"><span class="ec-lmtt-10">local_confidence_band</span></a> </p></td><td class="td11" id="TBL-16-95-2" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-10">Half-width  of  the  confidence  band  of  the
+ local linear model at X.</span> </p></td><td class="td10" id="TBL-16-95-3" style="text-align:center; white-space:nowrap;"> <a href="#x13-11900011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:trust  --></a> </td>
+</tr><tr id="TBL-16-96-"><td class="td01" id="TBL-16-96-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.mlops</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-97-"><td class="td01" id="TBL-16-97-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"> <a href="#x19-253000doc"><span class="ec-lmtt-10">DriftMonitor</span></a> </p></td><td class="td11" id="TBL-16-97-2" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-10">Watch how new data fill the regions of a
+ piecewise-linear model.</span> </p></td><td class="td10" id="TBL-16-97-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-98-"><td class="td01" id="TBL-16-98-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"> <a href="#x19-254000doc"><span class="ec-lmtt-10">MILPModel</span></a> </p></td><td class="td11" id="TBL-16-98-2" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-10">A  hinge  model  as  the  constraints  of  a
+ mixed-integer linear programme.</span> </p></td><td class="td10" id="TBL-16-98-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-99-"><td class="td01" id="TBL-16-99-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"> <a href="#x19-255000doc"><span class="ec-lmtt-10">RecursiveUpdater</span></a> </p></td><td class="td11" id="TBL-16-99-2" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">Follow   a   slowly   changing   process   by
+ recursive least squares.</span> </p></td><td class="td10" id="TBL-16-99-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-100-"><td class="td01" id="TBL-16-100-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"> <a href="#x19-256000doc"><span class="ec-lmtt-10">from_dict</span></a> </p></td><td class="td11" id="TBL-16-100-2" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Rebuild a model from the dictionary to_dict
+ wrote.</span> </p></td><td class="td10" id="TBL-16-100-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-101-"><td class="td01" id="TBL-16-101-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"> <a href="#x19-257000doc"><span class="ec-lmtt-10">load_model</span></a> </p></td><td class="td11" id="TBL-16-101-2" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Read a model that save_model wrote.</span> </p></td><td class="td10" id="TBL-16-101-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-102-"><td class="td01" id="TBL-16-102-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"> <a href="#x19-258000doc"><span class="ec-lmtt-10">model_card</span></a> </p></td><td class="td11" id="TBL-16-102-2" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">A  short  description  of  a  fitted  regression
+ model, as Markdown.</span> </p></td><td class="td10" id="TBL-16-102-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-103-"><td class="td01" id="TBL-16-103-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"> <a href="#x19-259000doc"><span class="ec-lmtt-10">optimize_output</span></a> </p></td><td class="td11" id="TBL-16-103-2" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">Find the input at which a hinge model is
+ smallest (or largest) on a box.</span> </p></td><td class="td10" id="TBL-16-103-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-104-"><td class="td01" id="TBL-16-104-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"> <a href="#x19-260000doc"><span class="ec-lmtt-10">save_model</span></a> </p></td><td class="td11" id="TBL-16-104-2" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">Write a fitted hinge model as JSON; returns
+ the path.</span> </p></td><td class="td10" id="TBL-16-104-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-105-"><td class="td01" id="TBL-16-105-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"> <a href="#x19-261000doc"><span class="ec-lmtt-10">to_dict</span></a> </p></td><td class="td11" id="TBL-16-105-2" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmr-10">A fitted hinge model as a dictionary of plain
+ numbers, lists and strings.</span> </p></td><td class="td10" id="TBL-16-105-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-106-"><td class="td01" id="TBL-16-106-1" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"> <a href="#x19-262000doc"><span class="ec-lmtt-10">to_milp</span></a> </p></td><td class="td11" id="TBL-16-106-2" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-10">Write a hinge model as mixed-integer linear
+ constraints over a box.</span> </p></td><td class="td10" id="TBL-16-106-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-107-"><td class="td01" id="TBL-16-107-1" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"> <a href="#x19-263000doc"><span class="ec-lmtt-10">to_onnx</span></a> </p></td><td class="td11" id="TBL-16-107-2" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">Export the prediction of a hinge model as
+ an ONNX graph.</span> </p></td><td class="td10" id="TBL-16-107-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-108-"><td class="td01" id="TBL-16-108-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.processes</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-109-"><td class="td01" id="TBL-16-109-1" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"> <a href="#x19-265000doc"><span class="ec-lmtt-10">PHProcess</span></a> </p></td><td class="td11" id="TBL-16-109-2" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">Neutralisation  of  acetic  acid  with  sodium
+ hydroxide in a stirred tank.</span> </p></td><td class="td10" id="TBL-16-109-3" style="text-align:center; white-space:nowrap;"> <a href="#x18-157000C"><span class="ec-lmr-10">A.6</span><!-- tex4ht:ref: app:data  --></a></td>
+</tr><tr id="TBL-16-110-"><td class="td01" id="TBL-16-110-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"> <a href="#x19-266000doc"><span class="ec-lmtt-10">WaterHeater</span></a> </p></td><td class="td11" id="TBL-16-110-2" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-10">Simulation model of a laboratory electrical
+ water heater.</span> </p></td><td class="td10" id="TBL-16-110-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-111-"><td class="td01" id="TBL-16-111-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.datasets</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-112-"><td class="td01" id="TBL-16-112-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"> <a href="#x19-268000doc"><span class="ec-lmtt-10">make_hammerstein</span></a> </p></td><td class="td11" id="TBL-16-112-2" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">Hammerstein system: a static nonlinearity
+ followed by linear dynamics.</span> </p></td><td class="td10" id="TBL-16-112-3" style="text-align:center; white-space:nowrap;"> <a href="#x18-157000C"><span class="ec-lmr-10">A.6</span><!-- tex4ht:ref: app:data  --></a></td>
+</tr><tr id="TBL-16-113-"><td class="td01" id="TBL-16-113-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"> <a href="#x19-269000doc"><span class="ec-lmtt-10">make_hinge</span></a> </p></td><td class="td11" id="TBL-16-113-2" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-10">One-input  data  from  a  single  hinge,  y  =
+ max(0.8 x, -1.2 x + 1) plus noise.</span> </p></td><td class="td10" id="TBL-16-113-3" style="text-align:center; white-space:nowrap;"> <a href="#x18-157000C"><span class="ec-lmr-10">A.6</span><!-- tex4ht:ref: app:data  --></a></td>
+</tr><tr id="TBL-16-114-"><td class="td01" id="TBL-16-114-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"> <a href="#x19-270000doc"><span class="ec-lmtt-10">make_ph_process</span></a> </p></td><td class="td11" id="TBL-16-114-2" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-10">Identification  record  of  the  simulated  pH
+ process.</span> </p></td><td class="td10" id="TBL-16-114-3" style="text-align:center; white-space:nowrap;"> <a href="#x18-157000C"><span class="ec-lmr-10">A.6</span><!-- tex4ht:ref: app:data  --></a></td>
+</tr><tr id="TBL-16-115-"><td class="td01" id="TBL-16-115-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"> <a href="#x19-271000doc"><span class="ec-lmtt-10">make_piecewise_classes</span></a> </p></td><td class="td11" id="TBL-16-115-2" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">Two-input    classification    data    with    a
+ piecewise-linear class boundary.</span> </p></td><td class="td10" id="TBL-16-115-3" style="text-align:center; white-space:nowrap;"> <a href="#x9-710007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:class  --></a> </td>
+</tr><tr id="TBL-16-116-"><td class="td01" id="TBL-16-116-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"> <a href="#x19-272000doc"><span class="ec-lmtt-10">make_sinc_surface</span></a> </p></td><td class="td11" id="TBL-16-116-2" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Two-input radial sinc surface, y = sin(r)/r
+ with r = sqrtx_12^ + x_22^.</span> </p></td><td class="td10" id="TBL-16-116-3" style="text-align:center; white-space:nowrap;"> <a href="#x18-157000C"><span class="ec-lmr-10">A.6</span><!-- tex4ht:ref: app:data  --></a></td>
+</tr><tr id="TBL-16-117-"><td class="td01" id="TBL-16-117-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"> <a href="#x19-273000doc"><span class="ec-lmtt-10">make_sine_product</span></a> </p></td><td class="td11" id="TBL-16-117-2" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-10">Two-input benchmark y = 3 sin(x1) sin(x2)
+ on [-3, 3]2^ ("3DSin").</span> </p></td><td class="td10" id="TBL-16-117-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-118-"><td class="td01" id="TBL-16-118-1" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"> <a href="#x19-274000doc"><span class="ec-lmtt-10">make_water_heater</span></a> </p></td><td class="td11" id="TBL-16-118-2" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmr-10">Identification   record   of   the   simulated
+ electrical water heater.</span> </p></td><td class="td10" id="TBL-16-118-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-119-"><td class="td01" id="TBL-16-119-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit.plotting</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-120-"><td class="td01" id="TBL-16-120-1" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"> <a href="#x19-276000doc"><span class="ec-lmtt-10">plot_additive_units_1d</span></a> </p></td><td class="td11" id="TBL-16-120-2" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmr-10">An additive hinge model with one input, and
+ the parts it is the sum of.</span> </p></td><td class="td10" id="TBL-16-120-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-121-"><td class="td01" id="TBL-16-121-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"> <a href="#x19-277000doc"><span class="ec-lmtt-10">plot_closed_loop</span></a> </p></td><td class="td11" id="TBL-16-121-2" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmr-10">Setpoint, controlled output and input of one
+ or more closed-loop runs.</span> </p></td><td class="td10" id="TBL-16-121-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-122-"><td class="td01" id="TBL-16-122-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent">
+<a href="#x19-278000doc"><span class="ec-lmtt-10">plot_decision_regions_2d</span></a> </p></td><td class="td11" id="TBL-16-122-2" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Predicted  classes  of  a  classifier  with  two
+ inputs, with the data on top.</span> </p></td><td class="td10" id="TBL-16-122-3" style="text-align:center; white-space:nowrap;"> <a href="#x9-710007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:class  --></a> </td>
+</tr><tr id="TBL-16-123-"><td class="td01" id="TBL-16-123-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"> <a href="#x19-279000doc"><span class="ec-lmtt-10">plot_drift</span></a> </p></td><td class="td11" id="TBL-16-123-2" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmr-10">Share of the samples per region: reference
+ data against new data.</span> </p></td><td class="td10" id="TBL-16-123-3" style="text-align:center; white-space:nowrap;"> <a href="#x14-12900012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:use  --></a> </td>
+</tr><tr id="TBL-16-124-"><td class="td01" id="TBL-16-124-1" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"> <a href="#x19-280000doc"><span class="ec-lmtt-10">plot_error_reduction</span></a> </p></td><td class="td11" id="TBL-16-124-2" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmr-10">Bar  chart  of  error  reduction  ratios  on  a
+ logarithmic axis, most important first.</span> </p></td><td class="td10" id="TBL-16-124-3" style="text-align:center; white-space:nowrap;"> <a href="#x10-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:read  --></a> </td>
+</tr><tr id="TBL-16-125-"><td class="td01" id="TBL-16-125-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"> <a href="#x19-281000doc"><span class="ec-lmtt-10">plot_gate_map</span></a> </p></td><td class="td11" id="TBL-16-125-2" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-10">Scatter   plot   of   the   map   returned   by
+ FuzzyHingeModel.gate_map.</span> </p></td><td class="td10" id="TBL-16-125-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-126-"><td class="td01" id="TBL-16-126-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"> <a href="#x19-282000doc"><span class="ec-lmtt-10">plot_hinge_tree_1d</span></a> </p></td><td class="td11" id="TBL-16-126-2" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-10">Data, model output and hinge positions of
+ a tree with a single input.</span> </p></td><td class="td10" id="TBL-16-126-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-127-"><td class="td01" id="TBL-16-127-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"> <a href="#x19-283000doc"><span class="ec-lmtt-10">plot_intervals</span></a> </p></td><td class="td11" id="TBL-16-127-2" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-10">A  prediction  with  its  interval  along  one
+ coordinate, optionally with data.</span> </p></td><td class="td10" id="TBL-16-127-3" style="text-align:center; white-space:nowrap;"> <a href="#x13-11900011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:trust  --></a> </td>
+</tr><tr id="TBL-16-128-"><td class="td01" id="TBL-16-128-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"> <a href="#x19-284000doc"><span class="ec-lmtt-10">plot_memberships</span></a> </p></td><td class="td11" id="TBL-16-128-2" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-10">The univariate fuzzy sets of the gates of a
+ hinge model, one panel per input.</span> </p></td><td class="td10" id="TBL-16-128-3" style="text-align:center; white-space:nowrap;"> <a href="#x11-920009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:fuzzy  --></a> </td>
+</tr><tr id="TBL-16-129-"><td class="td01" id="TBL-16-129-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"> <a href="#x19-285000doc"><span class="ec-lmtt-10">plot_pruning_path</span></a> </p></td><td class="td11" id="TBL-16-129-2" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-10">Validation error along the pruning sequence
+ of a tree.</span> </p></td><td class="td10" id="TBL-16-129-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-130-"><td class="td01" id="TBL-16-130-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"> <a href="#x19-286000doc"><span class="ec-lmtt-10">plot_regions_2d</span></a> </p></td><td class="td11" id="TBL-16-130-2" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Map of the regions in which a model with
+ two inputs is linear.</span> </p></td><td class="td10" id="TBL-16-130-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-131-"><td class="td01" id="TBL-16-131-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"> <a href="#x19-287000doc"><span class="ec-lmtt-10">plot_simulation</span></a> </p></td><td class="td11" id="TBL-16-131-2" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-10">Measured output and the output of one or
+ more models over time.</span> </p></td><td class="td10" id="TBL-16-131-3" style="text-align:center; white-space:nowrap;"> <a href="#x12-10200010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:dyn  --></a> </td>
+</tr><tr id="TBL-16-132-"><td class="td01" id="TBL-16-132-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"> <a href="#x19-288000doc"><span class="ec-lmtt-10">plot_static_curve</span></a> </p></td><td class="td11" id="TBL-16-132-2" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-10">Steady-state curves of several models over
+ one input grid; the first is the reference.</span> </p></td><td class="td10" id="TBL-16-132-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-133-"><td class="td01" id="TBL-16-133-1" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"> <a href="#x19-289000doc"><span class="ec-lmtt-10">plot_tree_1d</span></a> </p></td><td class="td11" id="TBL-16-133-2" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmr-10">A tree with one input, drawn as a tree: one
+ small panel per node.</span> </p></td><td class="td10" id="TBL-16-133-3" style="text-align:center; white-space:nowrap;"> <a href="#x16-149000A"><span class="ec-lmr-10">13.4</span><!-- tex4ht:ref: app:software  --></a></td>
+</tr><tr id="TBL-16-134-"><td class="td01" id="TBL-16-134-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"> <a href="#x19-290000doc"><span class="ec-lmtt-10">style</span></a> </p></td><td class="td11" id="TBL-16-134-2" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmr-10">Context  manager  with  the  chart  settings
+ used in the documentation.</span> </p></td><td class="td10" id="TBL-16-134-3" style="text-align:center; white-space:nowrap;"> <a href="#x5-230003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:tree  --></a> </td>
+</tr><tr id="TBL-16-135-"><td class="td01" id="TBL-16-135-1" style="text-align:left;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">hingekit, top level</span></div>
+</tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-16-136-"><td class="td01" id="TBL-16-136-1" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"> <a href="#x19-292000doc"><span class="ec-lmtt-10">rmse</span></a> </p></td><td class="td11" id="TBL-16-136-2" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmr-10">Root mean squared error.</span> </p></td><td class="td10" id="TBL-16-136-3" style="text-align:center; white-space:nowrap;"> <a href="#x15-14400013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:bench  --></a> </td>
+</tr><tr id="TBL-16-137-"><td class="td01" id="TBL-16-137-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-16-140-"><td class="td01" id="TBL-16-140-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-16-141-"><td class="td01" id="TBL-16-141-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-16-142-"><td class="td01" id="TBL-16-142-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
+<nav class='pager'><a class='prev' href='a-the-package-at-a-glance.html'><small>Previous</small>The package at a glance</a><a class='next' href='c-data-sets-and-process-simulators.html'><small>Next</small>Data sets and process simulators</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

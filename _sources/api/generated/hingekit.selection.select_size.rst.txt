@@ -1,0 +1,15 @@
+﻿hingekit.selection.select\_size
+===============================
+
+.. currentmodule:: hingekit.selection
+
+.. autofunction:: select_size
+
+.. include:: /api/book_links/hingekit.selection.select_size.rst
+
+.. minigallery:: hingekit.selection.select_size hingekit.select_size
+   :add-heading: Examples that use select_size
+
+.. raw:: html
+
+    <div class="clearer"></div>

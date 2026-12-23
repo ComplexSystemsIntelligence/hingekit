@@ -1,0 +1,15 @@
+﻿hingekit.selection.pruning\_path
+================================
+
+.. currentmodule:: hingekit.selection
+
+.. autofunction:: pruning_path
+
+.. include:: /api/book_links/hingekit.selection.pruning_path.rst
+
+.. minigallery:: hingekit.selection.pruning_path hingekit.pruning_path
+   :add-heading: Examples that use pruning_path
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.structured.fit\_simulation
+===================================
+
+.. currentmodule:: hingekit.structured
+
+.. autofunction:: fit_simulation
+
+.. include:: /api/book_links/hingekit.structured.fit_simulation.rst
+
+.. minigallery:: hingekit.structured.fit_simulation hingekit.fit_simulation
+   :add-heading: Examples that use fit_simulation
+
+.. raw:: html
+
+    <div class="clearer"></div>

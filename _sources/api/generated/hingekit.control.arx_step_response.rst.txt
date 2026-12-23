@@ -1,0 +1,15 @@
+﻿hingekit.control.arx\_step\_response
+====================================
+
+.. currentmodule:: hingekit.control
+
+.. autofunction:: arx_step_response
+
+.. include:: /api/book_links/hingekit.control.arx_step_response.rst
+
+.. minigallery:: hingekit.control.arx_step_response hingekit.arx_step_response
+   :add-heading: Examples that use arx_step_response
+
+.. raw:: html
+
+    <div class="clearer"></div>

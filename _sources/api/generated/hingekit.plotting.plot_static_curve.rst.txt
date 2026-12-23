@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_static\_curve
+=====================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_static_curve
+
+.. include:: /api/book_links/hingekit.plotting.plot_static_curve.rst
+
+.. minigallery:: hingekit.plotting.plot_static_curve hingekit.plot_static_curve
+   :add-heading: Examples that use plot_static_curve
+
+.. raw:: html
+
+    <div class="clearer"></div>

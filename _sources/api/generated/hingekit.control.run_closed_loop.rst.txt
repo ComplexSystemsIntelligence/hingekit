@@ -1,0 +1,15 @@
+﻿hingekit.control.run\_closed\_loop
+==================================
+
+.. currentmodule:: hingekit.control
+
+.. autofunction:: run_closed_loop
+
+.. include:: /api/book_links/hingekit.control.run_closed_loop.rst
+
+.. minigallery:: hingekit.control.run_closed_loop hingekit.run_closed_loop
+   :add-heading: Examples that use run_closed_loop
+
+.. raw:: html
+
+    <div class="clearer"></div>

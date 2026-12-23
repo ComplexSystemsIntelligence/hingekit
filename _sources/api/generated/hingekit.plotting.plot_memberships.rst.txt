@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_memberships
+===================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_memberships
+
+.. include:: /api/book_links/hingekit.plotting.plot_memberships.rst
+
+.. minigallery:: hingekit.plotting.plot_memberships hingekit.plot_memberships
+   :add-heading: Examples that use plot_memberships
+
+.. raw:: html
+
+    <div class="clearer"></div>

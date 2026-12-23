@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 Finding one hinge · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Everything in the package is built by placing hinges one at a time, so the quality of a model rests on how well a single hinge is found." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/02-finding-one-hinge.html" />
+<meta property="og:title" content="2 Finding one hinge · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/02-finding-one-hinge.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Everything in the package is built by placing hinges one at a time, so the quality of a model rests on how well a single hinge is found." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/hingekit/book/02-finding-one-hinge.html#chapter","name":"2 Finding one hinge","url":"https://complexsystemsintelligence.github.io/hingekit/book/02-finding-one-hinge.html","description":"Everything in the package is built by placing hinges one at a time, so the quality of a model rests on how well a single hinge is found.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/hingekit/book/#book","name":"Hinging Hyperplanes in Python","url":"https://complexsystemsintelligence.github.io/hingekit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/hingekit/#software"},"author":{"@type":"Person","name":"Tamás Kenesei","givenName":"Tamás","familyName":"Kenesei"}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/hingekit/book/02-finding-one-hinge.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li class='current'><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 2</span><br/><a id="x4-90002"></a>Finding one hinge</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Everything in the package is built by placing hinges one at a time, so the
+quality of a model rests on how well a single hinge is found. The chapter explains
+why the problem is harder than it looks and presents four ways to solve it, each
+as an algorithm: the classical hinge-finding algorithm, its damped Newton form,
+fuzzy clustering under a crossing constraint, and a mixed-integer programme that
+returns the proven optimum. It closes with the options of the default method and
+a comparison.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">2.1   </span> <a id="x4-100002.1"></a>Why the problem is not least squares</h3>
+<!-- l. 8 --><p class="noindent">If we knew which samples belong to which plane, finding the hinge would be two
+ordinary regressions. If we knew the two planes, assigning the samples
+would be a comparison. The difficulty is that neither is known, and each
+depends on the other. The sum of squared errors of the hinge in eq. (<a href="#x3-3001r1">1.1</a>),
+</p><table class="equation"><tr><td>
+<!-- l. 9 --><p class="indent">
+</p><!-- l. 9 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-10001r1"></mstyle><!-- endlabel --><mi>V</mi> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><msub><mrow><mi>y</mi></mrow><mrow>
+<mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 12 --><p class="indent">   is piecewise quadratic in the parameters: it changes its form each time a
+sample moves from one plane to the other. It has local minima, and it has flat
+stretches where a plane has lost all its samples and no longer feels the
+data.
+</p><!-- l. 14 --><p class="indent">   The four methods of the package differ in how they handle the assignment.
+                                                                     
+
+                                                                     
+Two treat it as crisp, one as fuzzy, and one as a set of binary variables. All of
+them return the same object, a <a class="api" href="../api/generated/hingekit.hinge.HingeFit.html" title="hingekit.hinge.HingeFit in the API reference"><span class="ec-lmtt-10x-x-109">HingeFit</span></a>, whose field <span class="ec-lmtt-10x-x-109">hinge</span> is a <a class="api" href="../api/generated/hingekit.hinge.HingeFunction.html" title="hingekit.hinge.HingeFunction in the API reference"><span class="ec-lmtt-10x-x-109">HingeFunction</span></a>
+with the two planes in <span class="ec-lmtt-10x-x-109">theta</span> and the kind, <span class="ec-lmtt-10x-x-109">"max"</span> or <span class="ec-lmtt-10x-x-109">"min"</span>; the kind is
+decided by the data, by trying both and keeping the one with the smaller
+error.
+</p><!-- l. 16 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.2   </span> <a id="x4-110002.2"></a>The hinge-finding algorithm</h3>
+<!-- l. 18 --><p class="noindent">Breiman’s algorithm alternates between the two easy halves of the problem [<a id="x4-11001"></a><a href="#cite.0@breiman:1993">4</a>].
+Given the current hinge, the samples are split by the plane that is in force for
+them; each plane is then refitted by least squares to its own samples; the new
+planes define a new split. Algorithm <a href="#x4-11002r1">2.1</a> states it. The iteration stops when the
+split no longer changes.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web2x.svg"/><a id="x4-11002r1"></a><a id="x4-11003r1"></a><a id="x4-11004r1"></a><a id="x4-11005r2"></a><a id="x4-11006r3"></a><a id="x4-11007r4"></a><a id="x4-11008r5"></a>
+</p><!-- l. 30 --><p class="indent">   The algorithm is fast, since each step is two linear regressions. It fails in two
+ways. It can cycle between two splits without settling. And a step may move the
+hinge outside the data, after which one plane has no samples and the iteration
+cannot continue.
+</p><!-- l. 32 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.3   </span> <a id="x4-120002.3"></a>The damped Newton form</h3>
+<!-- l. 34 --><p class="noindent">Pucar and Sjöberg showed that algorithm <a href="#x4-11002r1">2.1</a> is Newton’s method applied
+to eq. (<a href="#x4-10001r1">2.1</a>) with a step length of one [<a id="x4-12001"></a><a href="#cite.0@pucar:1998">9</a>]. Within a fixed split the
+criterion is quadratic, so the Newton step from the current parameters
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></math> lands exactly on the
+least-squares planes <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mstyle mathvariant="normal"><mi>LS</mi></mstyle></mrow></msup></math>
+of that split. The observation explains both failures: a full Newton step on a
+criterion that is only piecewise quadratic may overshoot. The cure follows from
+the same observation. The step is shortened until the error decreases
+(algorithm <a href="#x4-12003r2">2.2</a>), and with this change the method converges to a local
+minimum. The same idea drives the recent hinge regression tree of Li,
+Lin and Xu, which the authors analyse as a damped Newton method
+[<a id="x4-12002"></a><a href="#cite.0@li:2026">10</a>].
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web3x.svg"/><a id="x4-12003r2"></a><a id="x4-12004r2"></a><a id="x4-12005r1"></a><a id="x4-12006r2"></a><a id="x4-12007r3"></a><a id="x4-12008r4"></a><a id="x4-12009r5"></a>
+</p><!-- l. 44 --><p class="indent">   Both forms are available through one function: </p><!-- l. 45 -->
+<pre class="lstlisting" id="listing-3"><span class="label"><a id="x4-12010r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hingekit as hk</span> 
+</span><span class="label"><a id="x4-12011r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.hingefinding.fit_hinge_classical.html" title="hingekit.hingefinding.fit_hinge_classical in the API reference">fit_hinge_classical</a>(X, y, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">newton</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_init=3, random_state=0)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">or "hfa"</span> 
+</span><span class="label"><a id="x4-12012r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">hinge</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">theta</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fit.hinge.kind</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the two planes (one per row) and "max" or "min"</span> 
+</span><span class="label"><a id="x4-12013r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference"><span class="ec-lmtt-9">rmse</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fit.n_iter, fit.converged</span></span></pre>
+<!-- l. 51 --><p class="indent">   Each start takes its split from a Gustafson–Kessel clustering of the joint
+input–output data into two clusters, begun from random centres; if one of the
+two sides is too small to determine a plane, a random split takes its place. A
+small ridge term (<span class="ec-lmtt-10x-x-109">ridge</span>) can regularise the planes, and a hinge is accepted only
+if each of its planes is in force for at least <span class="ec-lmtt-10x-x-109">min_side</span> samples; otherwise a single
+plane is returned.
+</p><!-- l. 53 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.4   </span> <a id="x4-130002.4"></a>Fuzzy clustering under a crossing constraint</h3>
+<!-- l. 55 --><p class="noindent">The third method replaces the crisp split with a soft one. Fuzzy
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math>-regression
+clustering [<a id="x4-13001"></a><a href="#cite.0@hathaway:1993">11</a>] looks for two linear models and for the degree
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></math> to which
+sample <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> belongs
+to model <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>,
+by minimising </p><table class="equation"><tr><td>
+<!-- l. 56 --><p class="indent">
+</p><!-- l. 56 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-13002r2"></mstyle><!-- endlabel --><mi>J</mi> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></munderover><munderover accent="false" accentunder="false"><mrow><mtext> ∑</mtext></mrow><mrow>
+<mi>k</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msubsup><mrow><mi>μ</mi></mrow><mrow>
+<mi mathvariant="italic">ik</mi></mrow><mrow><mi>m</mi></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><msub><mrow><mi>y</mi></mrow><mrow>
+<mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mi>i</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>μ</mi></mrow><mrow>
+<mn>1</mn><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>μ</mi></mrow><mrow><mn>2</mn><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 59 --><p class="indent">   For fixed planes the memberships are computed from the squared errors
+<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> in
+closed form, </p><table class="equation"><tr><td>
+<!-- l. 60 --><p class="indent">
+</p><!-- l. 60 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-13003r3"></mstyle><!-- endlabel --><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msubsup><mrow><mi>e</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup></mrow>
+<mrow><msubsup><mrow><mi>e</mi></mrow><mrow><mn>1</mn><mi>k</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mi>k</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup></mrow></mfrac><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(2.3)</td></tr></table>
+<!-- l. 63 --><p class="indent">   The exponent deserves a remark. The memberships
+that minimise eq. (<a href="#x4-13002r2">2.2</a>) for fixed planes have the exponent
+<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> on the squared errors.
+The package uses <!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+                                                                     
+
+                                                                     
+which draws the partition closer to the crisp split: it gives
+the memberships that are optimal for the smaller fuzziness
+<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>, so
+<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.5</mn></mrow></math> for the default
+<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>. With squared errors
+of 1 and 4 and <!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>,
+the sample belongs to the better plane to the degree
+<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.94</mn></mrow></math> instead
+of <!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.80</mn></mrow></math>. The
+sharper rule keeps the two planes apart when further constraints are added; with the
+exponent <!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+a constrained fit can collapse into a single plane. The alternation is therefore not
+an exact descent on eq. (<a href="#x4-13002r2">2.2</a>), and it is stopped when the memberships
+settle.
+</p><!-- l. 65 --><p class="indent">   A sample that both planes describe equally well belongs half to each, so close
+to the hinge the two planes share their data instead of competing for it. This is
+what makes the search less sensitive to its starting point.
+</p><!-- l. 67 --><p class="indent">   Two regression models found this way need not form a hinge: nothing forces them to
+cross inside the data. Our contribution [<a id="x4-13004"></a><a href="#cite.0@kenesei:2013">1</a>] was to add this requirement to the clustering. Let
+<!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msubsup><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow><mrow><mi>m</mi></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mo>∑</mo>
+<!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msubsup><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow><mrow><mi>m</mi></mrow></msubsup></mrow></math> be the centre
+of cluster <!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>.
+The two centres must lie on opposite sides of the hinge: </p><table class="equation"><tr><td>
+<!-- l. 68 --><p class="indent">
+</p><!-- l. 68 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-13005r4"></mstyle><!-- endlabel --><msubsup><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mn>1</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≤</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≥</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.4)</td></tr></table>
+<!-- l. 71 --><p class="indent">   or the same with both signs reversed. The conditions are linear in the
+parameters. For fixed memberships, eq. (<a href="#x4-13002r2">2.2</a>) is quadratic in the parameters, so
+the two planes are the solution of a small quadratic programme with eq. (<a href="#x4-13005r4">2.4</a>) as
+constraints. That programme is the entry point for everything in chapter <a href="#x8-590006">6</a>:
+any further linear condition on the parameters is added to it as another
+                                                                     
+
+                                                                     
+row.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web4x.svg"/><a id="x4-13006r3"></a><a id="x4-13007r3"></a><a id="x4-13008r1"></a><a id="x4-13009r2"></a><a id="x4-13010r3"></a><a id="x4-13011r4"></a><a id="x4-13012r5"></a><a id="x4-13013r6"></a><a id="x4-13014r7"></a><a id="x4-13015r8"></a><a id="x4-13016r9"></a><a id="x4-13017r10"></a>
+</p><!-- l. 87 --><p class="indent">   Algorithm <a href="#x4-13006r3">2.3</a> is the default method of the package. The final polish
+matters in practice: the clustering locates the hinge, and the crisp steps
+adjust the planes for the hinge function that is finally used, which is
+crisp.
+</p>
+<!-- l. 89 -->
+<pre class="lstlisting" id="listing-4"><span class="label"><a id="x4-13018r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(X, y, m=2.0, n_init=3, random_state=0)</span> 
+</span><span class="label"><a id="x4-13019r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">membership</span></span><span style="color:#000000">         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">N x 2: degree of belonging to each plane</span> 
+</span><span class="label"><a id="x4-13020r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">condition</span></span><span style="color:#000000">          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">agreement of fuzzy and crisp split (1 = same)</span></span></pre>
+<div class="box apibox">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtk-10x-x-109">fit_hinge(X, y, *, m=2.0, n_init=3, init="gk", estimation="local",
+orientation="objective", refine_steps=5, min_side=None,
+constraints=None, equality_constraints=None)</span>
+</p><!-- l. 96 --><p class="indent"> <span class="ec-lmtt-10x-x-109">m</span>: fuzziness; values near one approach the crisp split. <span class="ec-lmtt-10x-x-109">init</span>: <span class="ec-lmtt-10x-x-109">"gk"</span> starts from a
+Gustafson–Kessel clustering of the joint input–output data, <span class="ec-lmtt-10x-x-109">"random"</span> from a
+random partition. <span class="ec-lmtt-10x-x-109">estimation</span>: <span class="ec-lmtt-10x-x-109">"local"</span> fits each plane to its cluster by weighted
+least squares; <span class="ec-lmtt-10x-x-109">"global"</span> fits the membership-weighted blend of both planes;
+<span class="ec-lmtt-10x-x-109">"tls"</span> uses weighted total least squares, for inputs that are noisy as well (without
+the crossing constraint). <span class="ec-lmtt-10x-x-109">orientation</span>: which of the two orientations of the
+crossing constraint is kept, by the clustering objective or by the hinge
+error. <span class="ec-lmtt-10x-x-109">refine_steps</span>: number of polishing steps, <span class="ec-lmtt-10x-x-109">0</span> to switch them off.
+<span class="ec-lmtt-10x-x-109">min_side</span>: smallest number of samples per plane, by default twice the number
+of parameters of a plane. <span class="ec-lmtt-10x-x-109">constraints</span>, <span class="ec-lmtt-10x-x-109">equality_constraints</span>: pairs
+<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>b</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> on the stacked
+vector <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>.
+</p>
+</div>
+<figure class="figure">
+<!-- l. 100 --><p class="noindent"><img alt="Figure 2.1" class="exfig" src="figures/hinge_fit.png"/> <a id="x4-13021r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1.            </span></span><span class="content"><span class="ec-lmr-10">A           hinge           identified           from           300
+noisy        samples.        The        two        fitted        planes        cross        at</span>
+<!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.495</mn></mrow></math><span class="ec-lmr-10">;
+the         data         were         generated         with         a         hinge         at</span>
+<!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x4-13021r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">2.5   </span> <a id="x4-140002.5"></a>The proven optimum by mixed-integer programming</h3>
+<!-- l. 106 --><p class="noindent">All three methods above are local. Roll, Bemporad and Ljung showed that the hinge
+problem can be solved to the global optimum when the error is measured by absolute
+values instead of squares [<a id="x4-14001"></a><a href="#cite.0@roll:2004">12</a>]. Write the model as a plane plus signed rectified units,
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>ŷ</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>z</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></mrow></math> with
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. A binary variable
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></math> says whether
+unit <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> is active
+at sample <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>, and
+with a bound <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math>
+on <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
+the maximum becomes four linear inequalities, </p><table class="equation"><tr><td>
+<!-- l. 107 --><p class="indent">
+</p><!-- l. 107 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-14002r5"></mstyle><!-- endlabel --><mtable class="aligned"><mtr><mtd columnalign="right"><msub><mrow><mi>z</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">≥</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo></mtd> <mtd columnalign="right"><msub><mrow><mi>z</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">≥</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow>
+<mi>j</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo></mtd> <mtd columnalign="right"></mtd>
+</mtr><mtr><mtd columnalign="right"><msub><mrow><mi>z</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">≤</mo><mi>M</mi><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo></mtd><mtd columnalign="right"><msub><mrow><mi>z</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">≤</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow>
+<mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>M</mi><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo></mtd>
+</mtr> </mtable>
+</mrow></math></td><td class="eq-no">(2.5)</td></tr></table>
+<!-- l. 110 --><p class="indent">   The absolute error is bounded by a variable
+<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≥</mo><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>ŷ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>, and the
+objective is <!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>.
+The result is a mixed-integer linear programme, which the package hands to the
+HiGHS solver shipped with SciPy.
+</p>
+<!-- l. 112 -->
+<pre class="lstlisting" id="listing-5"><span class="label"><a id="x4-14003r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.globalfit.fit_hinges_global.html" title="hingekit.globalfit.fit_hinges_global in the API reference">fit_hinges_global</a>(X[:40], y[:40], signs=(1.0,), time_limit=60)</span> 
+</span><span class="label"><a id="x4-14004r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sae</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">best.optimal, best.gap</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">sum of absolute errors; was optimality proven?</span> 
+</span><span class="label"><a id="x4-14005r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">linear</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">best.hinges</span>           </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the plane and the hinge directions</span></span></pre>
+<!-- l. 118 --><p class="indent">   The argument <span class="ec-lmtt-10x-x-109">signs</span> sets the number of hinges and whether each is
+added or subtracted; <span class="ec-lmtt-10x-x-109">(1.0, -1.0)</span> is one convex and one concave hinge.
+The number of binary variables equals the number of samples times the
+number of hinges, so the method is limited to small problems: tens of
+samples, a few hinges. Its value is as a reference. On the first 40 samples of
+fig. <a href="#x4-13021r1">2.1</a> the proven optimum has a sum of absolute errors of 2.745; the
+hinge found by clustering, which minimises squares, reaches 2.78 on the
+same measure. The local method is within about one per cent of the best
+that any hinge can do, and we know this only because the global answer
+exists.
+</p><!-- l. 120 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.6   </span> <a id="x4-150002.6"></a>The methods compared</h3>
+<!-- l. 122 --><p class="noindent">On clean, well-conditioned data the three local methods agree. For the data of
+fig. <a href="#x4-13021r1">2.1</a> each of them places the hinge at 0.495 with an error of 0.0985, which is
+the noise level.
+</p><!-- l. 124 --><p class="indent">   They differ in cost and robustness. Table <a href="#x4-15001r1">2.1</a> repeats the experiment on 100
+smaller and noisier samples from a single random start: the clustering finds the
+hinge every time and is the slowest of the three, the classical forms are an order
+of magnitude faster and miss it once in a hundred runs. With several restarts,
+which is the default, the differences in reliability disappear on problems of this
+size; they return when the hinge is oblique in many inputs and the data are
+few.
+</p>
+<div class="table">
+<!-- l. 126 --><p class="indent"> </p><figure class="float">
+<a id="x4-15001r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1.  </span></span><span class="content"><span class="ec-lmr-10">One  hinge  found  from  a  single  random  start  on  100  noisy
+samples  of  120  points.  Hits:  runs  out  of  100  in  which  the  hinge  is  within</span>
+<!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.25</mn></mrow></math>
+<span class="ec-lmr-10">of its true place. The mixed-integer programme returns the proven optimum and
+takes seconds to minutes.</span> </span></figcaption><!-- tex4ht:label?: x4-15001r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-2"><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/><col id="TBL-2-3"/><col id="TBL-2-4"/></colgroup><tr id="TBL-2-1-"><td class="td11" id="TBL-2-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Method                                            </span></td><td class="td11" id="TBL-2-1-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Hits     </span></td><td class="td11" id="TBL-2-1-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Time, ms                                                  </span></td><td class="td11" id="TBL-2-1-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Constraints  </span></td>
+</tr><tr id="TBL-2-2-"><td class="td11" id="TBL-2-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Fuzzy clustering with crossing constraint  </span></td><td class="td11" id="TBL-2-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">100     </span></td><td class="td11" id="TBL-2-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">10.4                                                     </span></td><td class="td11" id="TBL-2-2-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes       </span></td>
+</tr><tr id="TBL-2-3-"><td class="td11" id="TBL-2-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Damped Newton                                 </span></td><td class="td11" id="TBL-2-3-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">99      </span></td><td class="td11" id="TBL-2-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">1.5                                                      </span></td><td class="td11" id="TBL-2-3-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">no        </span></td>
+</tr><tr id="TBL-2-4-"><td class="td11" id="TBL-2-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Hinge-finding algorithm                        </span></td><td class="td11" id="TBL-2-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">99      </span></td><td class="td11" id="TBL-2-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">1                                                       </span></td><td class="td11" id="TBL-2-4-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">no        </span></td>
+</tr><tr id="TBL-2-5-"><td class="td11" id="TBL-2-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Mixed-integer programme                     </span></td><td class="td11" id="TBL-2-5-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">optimum  </span></td><td class="td11" id="TBL-2-5-3" style="text-align:center; white-space:nowrap;"> <!-- l. 135 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">&gt;</mo> <mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msup></mrow></math> </td><td class="td11" id="TBL-2-5-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">no        </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<h3 class="sectionHead" id="worked-example"><span class="titlemark">2.7   </span> <a id="x4-160002.7"></a>Worked example: finding one hinge, step by step</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hingekit/blob/gh-pages/notebooks/auto_examples/book/ch02_one_hinge.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch02_one_hinge.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch02_one_hinge.py</code></a></p>
+<!-- l. 4 --><p class="noindent">One hinge in two inputs is identified from noisy data with every method of
+chapter <a href="#x4-90002">2</a>. The example shows what the functions return, how the fuzzy
+memberships look, what the parameters of the clustering change, and how far the
+local methods are from the proven optimum.
+</p><!-- l. 9 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch02_one_hinge.py</span> of the
+repository; the  <a href="https://complexsystemsintelligence.github.io/hingekit/auto_examples/book/ch02_one_hinge.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs
+and offers it as a notebook.
+</p><!-- l. 11 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.7.1   </span> <a id="x4-170002.7.1"></a>The data</h4>
+<!-- l. 13 --><p class="noindent">The true function is the maximum of two planes,
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.5</mn><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.8</mn><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.6</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. The two planes are
+equal on the line <!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.8</mn><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.5</mn><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.6</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>,
+which is the hinge. Noise with a standard deviation of 0.1 is added to 400
+samples.
+</p>
+<!-- l. 18 -->
+<pre class="lstlisting" id="listing-6"><span class="label"><a id="x4-17001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">time</span> 
+</span><span class="label"><a id="x4-17002r2"></a></span> 
+<span class="label"><a id="x4-17003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x4-17004r4"></a></span> 
+<span class="label"><a id="x4-17005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit as hk</span> 
+</span><span class="label"><a id="x4-17006r6"></a></span> 
+<span class="label"><a id="x4-17007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.random.default_rng(0)</span> 
+</span><span class="label"><a id="x4-17008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rng.uniform(-2, 2, (400, 2))</span> 
+</span><span class="label"><a id="x4-17009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.array(</span> 
+</span><span class="label"><a id="x4-17010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">[[1.0, 0.5, 0.0], [-0.8, 1.0, 0.6]]</span> 
+</span><span class="label"><a id="x4-17011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-72">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-72">rows: planes, intercept last</span> 
+</span><span class="label"><a id="x4-17012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= (np.c_[X, np.ones(400)] @ truth.T).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">max</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">axis</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=1)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+ 0.1 * rng.normal(</span> 
+</span><span class="label"><a id="x4-17013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">size=400</span> 
+</span><span class="label"><a id="x4-17014r14"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-17015r15"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">shape</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">y.shape)</span></span></pre>
+<!-- l. 35 -->
+<pre class="lstlisting" id="listing-7"><span class="label"><a id="x4-17016r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(400,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2) (400,)</span></span></pre>
+<!-- l. 39 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.7.2   </span> <a id="x4-180002.7.2"></a>The default method and what it returns</h4>
+<!-- l. 41 --><p class="noindent"><a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference"><span class="ec-lmtt-10x-x-109">fit_hinge</span></a> runs the constrained fuzzy clustering. It returns a <a class="api" href="../api/generated/hingekit.hinge.HingeFit.html" title="hingekit.hinge.HingeFit in the API reference"><span class="ec-lmtt-10x-x-109">HingeFit</span></a>: the
+hinge itself with its two planes and its kind, the memberships, the sum of squared
+errors, and diagnostics of the iteration. The planes are recovered to two
+decimals, the kind is found to be a maximum, and the error equals the noise
+level. The difference of the two planes, scaled, is the equation of the
+hinge.
+</p>
+<!-- l. 48 -->
+<pre class="lstlisting" id="listing-8"><span class="label"><a id="x4-18001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fit</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(X, y, random_state=0)</span> 
+</span><span class="label"><a id="x4-18002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">set_printoptions</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">precision</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=3,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">suppress=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-18003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">kind</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fit.hinge.kind)</span> 
+</span><span class="label"><a id="x4-18004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">planes</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">(x1, x2, 1):\n"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fit.hinge.theta)</span> 
+</span><span class="label"><a id="x4-18005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-18006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">RMSE</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{fit.rmse:.3f}   iterations {fit.n_iter}   converged {fit.converged}"</span> 
+</span><span class="label"><a id="x4-18007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">   <span class="ec-lmtt-8x-x-90">condition {fit.condition:.2f}"</span> 
+</span><span class="label"><a id="x4-18008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-18009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= fit.hinge.theta[0] - fit.hinge.theta[1]</span> 
+</span><span class="label"><a id="x4-18010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-18011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">x1 {d[1] / d[0]:+.2f} x2 {d[2] / d[0]:+.2f} = 0   "</span> 
+</span><span class="label"><a id="x4-18012r12"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">true</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">x1 -0.28 x2 -0.33 = 0)"</span> 
+</span><span class="label"><a id="x4-18013r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-18014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-18015r15"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">prediction</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">at (0, 0) and (1, 1):"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x4-18016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">fit.hinge(np.array([[0.0, 0.0], [1.0, 1.0]])),</span> 
+</span><span class="label"><a id="x4-18017r17"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 67 -->
+<pre class="lstlisting" id="listing-9"><span class="label"><a id="x4-18018r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">kind</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">max</span> 
+</span><span class="label"><a id="x4-18019r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">planes</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(x1, x2, 1):</span> 
+</span><span class="label"><a id="x4-18020r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[[ 1.     0.499 -0.009]</span> 
+</span><span class="label"><a id="x4-18021r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[-0.791  0.998  0.605]]</span> 
+</span><span class="label"><a id="x4-18022r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">RMSE</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.093   iterations 10   converged True   condition 0.99</span> 
+</span><span class="label"><a id="x4-18023r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x1 -0.28 x2 -0.34 = 0   (true: x1 -0.28 x2 -0.33 = 0)</span> 
+</span><span class="label"><a id="x4-18024r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">prediction</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">at (0, 0) and (1, 1): [0.605 1.489]</span></span></pre>
+<!-- l. 77 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.7.3   </span> <a id="x4-190002.7.3"></a>The memberships and the fuzziness</h4>
+<!-- l. 79 --><p class="noindent">The column <span class="ec-lmtt-10x-x-109">membership[:, 0]</span> is the degree to which a sample belongs to the
+first plane. Far from the hinge it is zero or one; close to the hinge the sample is
+shared. The exponent <span class="ec-lmtt-10x-x-109">m</span> sets the width of the shared band: the figure
+plots the membership against the signed distance of the sample from
+the hinge for three values. With <span class="ec-lmtt-10x-x-109">m</span> near one the split is almost crisp,
+and the method behaves like the hinge-finding algorithm; with a large
+<span class="ec-lmtt-10x-x-109">m</span> every sample contributes to both planes and the planes are pulled
+together.
+</p>
+<!-- l. 87 -->
+<pre class="lstlisting" id="listing-10"><span class="label"><a id="x4-19001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
+</span><span class="label"><a id="x4-19002r2"></a></span> 
+<span class="label"><a id="x4-19003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting</span> 
+</span><span class="label"><a id="x4-19004r4"></a></span> 
+<span class="label"><a id="x4-19005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.style.html" title="hingekit.plotting.style in the API reference">style</a>():</span> 
+</span><span class="label"><a id="x4-19006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">fig, axes = plt.subplots(</span> 
+</span><span class="label"><a id="x4-19007r7"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">1, 3, figsize=(7.2, 2.4), sharey=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">layout=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">constrained</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span> 
+<span class="label"><a id="x4-19008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x4-19009r9"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ax, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">axes</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1.3, 2.0, 4.0), strict=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x4-19010r10"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f = hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(X, y, m=m, refine_steps=0, random_state=0)</span> 
+</span><span class="label"><a id="x4-19011r11"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">d = f.hinge.theta[0] - f.hinge.theta[1]</span> 
+</span><span class="label"><a id="x4-19012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">distance = (X @ d[:2] + d[2]) / np.linalg.norm(d[:2])</span> 
+</span><span class="label"><a id="x4-19013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">ax.scatter(</span> 
+</span><span class="label"><a id="x4-19014r14"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">distance,</span> 
+</span><span class="label"><a id="x4-19015r15"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">f.membership[:, 0],</span> 
+</span><span class="label"><a id="x4-19016r16"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">s=5,</span> 
+</span><span class="label"><a id="x4-19017r17"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">color=plotting.COLORS[0],</span> 
+</span><span class="label"><a id="x4-19018r18"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">linewidths=0,</span> 
+</span><span class="label"><a id="x4-19019r19"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x4-19020r20"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">ax.set_title(f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">m</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">= {m}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fontsize=9)</span> 
+</span><span class="label"><a id="x4-19021r21"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">ax.set_xlabel(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">signed</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">distance from the hinge"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-19022r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">axes[0].set_ylabel(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">membership</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">in plane 1"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<figure class="figure">
+<!-- l. 112 --><p class="noindent"><img alt="Figure 2.2" class="exfig" src="figures/worked_ch02_1.png"/> <a id="x4-19023r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2. </span></span><span class="content"><span class="ec-lmr-10">Membership in the first plane against the distance from the hinge,
+for three values of the fuzziness. Each dot is a sample.</span> </span></figcaption><!-- tex4ht:label?: x4-19023r2  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">2.7.4   </span> <a id="x4-200002.7.4"></a>What the parameters change</h4>
+<!-- l. 118 --><p class="noindent">The data above are easy: every setting finds the hinge. The parameters matter
+when the problem is hard, so the study uses a second data set with five inputs,
+120 samples and four times the noise. Three parameters are varied: the fuzziness
+<span class="ec-lmtt-10x-x-109">m</span>, the initial partition <span class="ec-lmtt-10x-x-109">init</span>, and the number of polishing steps <span class="ec-lmtt-10x-x-109">refine_steps</span>.
+Each combination is run from 40 seeds with a single start (<span class="ec-lmtt-10x-x-109">n_init=1</span>); a run
+counts as a success when its error is within five per cent of the best error found
+by an extensive search.
+</p><!-- l. 126 --><p class="indent">   The table has a clear message. Without the polishing steps no run reaches the
+best error: the clustering locates the hinge, but its planes are fitted with fuzzy
+weights and are slightly off for the crisp hinge that is finally used. With five
+polishing steps nearly every run succeeds. The start and the fuzziness matter less;
+the one visible weakness is a random start combined with an almost crisp
+clustering (<span class="ec-lmtt-10x-x-109">m = 1.3</span>), which is the setting closest to the classical hinge-finding
+algorithm.
+</p>
+<!-- l. 134 -->
+<pre class="lstlisting" id="listing-11"><span class="label"><a id="x4-20001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Xh</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rng.uniform(-2, 2, (120, 5))</span> 
+</span><span class="label"><a id="x4-20002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">planes</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.array(</span> 
+</span><span class="label"><a id="x4-20003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">[[1.0, 0.5, -0.5, 0.3, 0.0, 0.0], [-0.8, 1.0, 0.4, 0.0, 0.5, 0.6]]</span> 
+</span><span class="label"><a id="x4-20004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-20005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">yh</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= (np.c_[Xh, np.ones(120)] @ planes.T).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">max</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-20006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">axis=1</span> 
+</span><span class="label"><a id="x4-20007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+ 0.4 * rng.normal(size=120)</span> 
+</span><span class="label"><a id="x4-20008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">min</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-20009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(Xh, yh, n_init=10, random_state=seed).rmse</span> 
+</span><span class="label"><a id="x4-20010r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span> 
+<span class="label"><a id="x4-20011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-20012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">RMSE found: {best:.3f} (noise 0.4)\n"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-20013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">m    init     refine   success   mean RMSE"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-20014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1.3, 2.0, 4.0):</span> 
+</span><span class="label"><a id="x4-20015r15"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">init</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">gk</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x4-20016r16"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">refine</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0, 5):</span> 
+</span><span class="label"><a id="x4-20017r17"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">errors = np.array(</span> 
+</span><span class="label"><a id="x4-20018r18"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">[</span> 
+</span><span class="label"><a id="x4-20019r19"></a></span><span style="color:#000000">                    <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(</span> 
+</span><span class="label"><a id="x4-20020r20"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">Xh,</span> 
+</span><span class="label"><a id="x4-20021r21"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">yh,</span> 
+</span><span class="label"><a id="x4-20022r22"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">m=m,</span> 
+</span><span class="label"><a id="x4-20023r23"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">init=init,</span> 
+</span><span class="label"><a id="x4-20024r24"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">refine_steps=refine,</span> 
+</span><span class="label"><a id="x4-20025r25"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">n_init=1,</span> 
+</span><span class="label"><a id="x4-20026r26"></a></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">random_state=seed,</span> 
+</span><span class="label"><a id="x4-20027r27"></a></span><span style="color:#000000">                    <span class="ec-lmtt-8x-x-90">).rmse</span> 
+</span><span class="label"><a id="x4-20028r28"></a></span><span style="color:#000000">                    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(40)</span></span> 
+<span class="label"><a id="x4-20029r29"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">]</span> 
+</span><span class="label"><a id="x4-20030r30"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x4-20031r31"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-20032r32"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">m</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:4.1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{init:7s}  {refine:6d}   {np.mean(errors &lt; 1.05 * best):7.2f}"</span> 
+</span><span class="label"><a id="x4-20033r33"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">   <span class="ec-lmtt-8x-x-90">{errors.mean():9.3f}"</span> 
+</span><span class="label"><a id="x4-20034r34"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 170 -->
+<pre class="lstlisting" id="listing-12"><span class="label"><a id="x4-20035r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">RMSE found: 0.373 (noise 0.4)</span> 
+</span><span class="label"><a id="x4-20036r2"></a></span> 
+<span class="label"><a id="x4-20037r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">m    init     refine   success   mean RMSE</span> 
+</span><span class="label"><a id="x4-20038r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1.3  gk            0      0.00       0.407</span> 
+</span><span class="label"><a id="x4-20039r5"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1.3  gk            5      1.00       0.373</span> 
+</span><span class="label"><a id="x4-20040r6"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1.3  random        0      0.00       0.483</span> 
+</span><span class="label"><a id="x4-20041r7"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1.3  random        5      0.97       0.384</span> 
+</span><span class="label"><a id="x4-20042r8"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2.0  gk            0      0.00       0.404</span> 
+</span><span class="label"><a id="x4-20043r9"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2.0  gk            5      1.00       0.373</span> 
+</span><span class="label"><a id="x4-20044r10"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2.0  random        0      0.00       0.452</span> 
+</span><span class="label"><a id="x4-20045r11"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2.0  random        5      1.00       0.373</span> 
+</span><span class="label"><a id="x4-20046r12"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">4.0  gk            0      0.00       0.429</span> 
+</span><span class="label"><a id="x4-20047r13"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">4.0  gk            5      1.00       0.374</span> 
+</span><span class="label"><a id="x4-20048r14"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">4.0  random        0      0.00       0.459</span> 
+</span><span class="label"><a id="x4-20049r15"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">4.0  random        5      1.00       0.374</span></span></pre>
+<!-- l. 188 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.7.5   </span> <a id="x4-210002.7.5"></a>The classical methods</h4>
+<!-- l. 190 --><p class="noindent"><a class="api" href="../api/generated/hingekit.hingefinding.fit_hinge_classical.html" title="hingekit.hingefinding.fit_hinge_classical in the API reference"><span class="ec-lmtt-10x-x-109">fit_hinge_classical</span></a> runs the hinge-finding algorithm or its damped Newton
+form. On the first, easy data set both reach the same hinge as the clustering
+in less time. The clustering costs more because every iteration solves a
+quadratic programme; that programme is what makes constraints possible
+(chapter <a href="#x8-590006">6</a>).
+</p>
+<!-- l. 196 -->
+<pre class="lstlisting" id="listing-13"><span class="label"><a id="x4-21001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">method</span></span><span style="color:#008662">                 <span class="ec-lmtt-8x-x-90">RMSE    time, ms"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-21002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, call</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x4-21003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">fuzzy</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">clustering"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(X, y, random_state=0)),</span> 
+</span><span class="label"><a id="x4-21004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x4-21005r5"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">damped</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">Newton"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x4-21006r6"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hingefinding.fit_hinge_classical.html" title="hingekit.hingefinding.fit_hinge_classical in the API reference">fit_hinge_classical</a>(</span> 
+</span><span class="label"><a id="x4-21007r7"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">X, y, method=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">newton</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">random_state=0</span> 
+</span><span class="label"><a id="x4-21008r8"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x4-21009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x4-21010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x4-21011r11"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">finding"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x4-21012r12"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.hingefinding.fit_hinge_classical.html" title="hingekit.hingefinding.fit_hinge_classical in the API reference">fit_hinge_classical</a>(</span> 
+</span><span class="label"><a id="x4-21013r13"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">X, y, method=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hfa</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">random_state=0</span> 
+</span><span class="label"><a id="x4-21014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x4-21015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x4-21016r16"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x4-21017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">start = time.perf_counter()</span> 
+</span><span class="label"><a id="x4-21018r18"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">_</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x4-21019r19"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">result = call()</span> 
+</span><span class="label"><a id="x4-21020r20"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-21021r21"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">name</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:20</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{result.rmse:.4f}  {1000 * (time.perf_counter() - start) / 5:8.1f}"</span> 
+</span><span class="label"><a id="x4-21022r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 220 -->
+<pre class="lstlisting" id="listing-14"><span class="label"><a id="x4-21023r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">method</span></span><span style="color:#000000">                 <span class="ec-lmtt-8x-x-90">RMSE    time, ms</span> 
+</span><span class="label"><a id="x4-21024r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fuzzy</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">clustering      0.0928      18.9</span> 
+</span><span class="label"><a id="x4-21025r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">damped</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">Newton         0.0928       9.0</span> 
+</span><span class="label"><a id="x4-21026r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">finding         0.0928       4.3</span></span></pre>
+<!-- l. 227 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.7.6   </span> <a id="x4-220002.7.6"></a>The proven optimum</h4>
+<!-- l. 229 --><p class="noindent">On a subsample of 30 points the mixed-integer programme returns the hinge with
+the smallest possible sum of absolute errors and proves it. The local solution
+minimises squares, not absolute values, and is within ten per cent of the optimum
+on the absolute measure. The global method needs less than a second for 30
+samples, but its cost grows exponentially with their number, so it serves as a
+reference, not as a replacement.
+</p>
+<!-- l. 236 -->
+<pre class="lstlisting" id="listing-15"><span class="label"><a id="x4-22001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Xs</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ys = X[:30], y[:30]</span> 
+</span><span class="label"><a id="x4-22002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">start</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= time.perf_counter()</span> 
+</span><span class="label"><a id="x4-22003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best_fit</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.globalfit.fit_hinges_global.html" title="hingekit.globalfit.fit_hinges_global in the API reference">fit_hinges_global</a>(Xs, ys, signs=(1.0,), time_limit=60)</span> 
+</span><span class="label"><a id="x4-22004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">seconds</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= time.perf_counter() - start</span> 
+</span><span class="label"><a id="x4-22005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">local</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.hinge.fit_hinge.html" title="hingekit.hinge.fit_hinge in the API reference">fit_hinge</a>(Xs, ys, random_state=0)</span> 
+</span><span class="label"><a id="x4-22006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-22007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">global</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">sum of absolute errors {best_fit.sae:.3f}, proven optimal: {best_fit.optimal},"</span> 
+</span><span class="label"><a id="x4-22008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{seconds:.1f} s"</span> 
+</span><span class="label"><a id="x4-22009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x4-22010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x4-22011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">local</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">sum of absolute errors {np.abs(ys - local.hinge(Xs)).sum():.3f}"</span> 
+</span><span class="label"><a id="x4-22012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 250 -->
+<pre class="lstlisting" id="listing-16"><span class="label"><a id="x4-22013r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">global</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sum of absolute errors 1.663, proven optimal: True, 0.5 s</span> 
+</span><span class="label"><a id="x4-22014r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">local</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">sum of absolute errors 1.804</span></span></pre>
+<div class="box summarybox">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Choosing a method for one hinge</span>
+</p><!-- l. 143 --><p class="indent">   The fuzzy clustering is the default: it is the most robust and the only one that
+accepts constraints. The damped Newton form is the choice when speed matters,
+as in boosting or in deep trees on large data. The mixed-integer programme is for
+small data and for checking the others.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
+<nav class='pager'><a class='prev' href='01-one-function-two-literatures.html'><small>Previous</small>One function, two literatures</a><a class='next' href='03-hinge-trees.html'><small>Next</small>Hinge trees</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-100002.1'>2.1 Why the problem is not least squares</a></li><li><a href='#x4-110002.2'>2.2 The hinge-finding algorithm</a></li><li><a href='#x4-120002.3'>2.3 The damped Newton form</a></li><li><a href='#x4-130002.4'>2.4 Fuzzy clustering under a crossing constraint</a></li><li><a href='#x4-140002.5'>2.5 The proven optimum by mixed-integer programming</a></li><li><a href='#x4-150002.6'>2.6 The methods compared</a></li><li><a href='#x4-160002.7'>2.7 Worked example: finding one hinge, step by step</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

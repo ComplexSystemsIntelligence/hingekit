@@ -1,0 +1,15 @@
+﻿hingekit.plotting.style
+=======================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: style
+
+.. include:: /api/book_links/hingekit.plotting.style.rst
+
+.. minigallery:: hingekit.plotting.style hingekit.style
+   :add-heading: Examples that use style
+
+.. raw:: html
+
+    <div class="clearer"></div>

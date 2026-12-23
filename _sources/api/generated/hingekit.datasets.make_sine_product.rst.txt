@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_sine\_product
+=====================================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_sine_product
+
+.. include:: /api/book_links/hingekit.datasets.make_sine_product.rst
+
+.. minigallery:: hingekit.datasets.make_sine_product hingekit.make_sine_product
+   :add-heading: Examples that use make_sine_product
+
+.. raw:: html
+
+    <div class="clearer"></div>

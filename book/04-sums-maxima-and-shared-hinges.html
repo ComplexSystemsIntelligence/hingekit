@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Sums, maxima and shared hinges · Hinging Hyperplanes in Python</title>
+<meta name="description" content="A tree gives each hinge a part of the data. The models of this chapter let every hinge act on the whole input space. Adding hinges gives Breiman’s original model, which is a neural network with one hidden layer." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/04-sums-maxima-and-shared-hinges.html" />
+<meta property="og:title" content="4 Sums, maxima and shared hinges · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/04-sums-maxima-and-shared-hinges.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="A tree gives each hinge a part of the data. The models of this chapter let every hinge act on the whole input space. Adding hinges gives Breiman’s original model, which is a neural network with one hidden layer." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/hingekit/book/04-sums-maxima-and-shared-hinges.html#chapter","name":"4 Sums, maxima and shared hinges","url":"https://complexsystemsintelligence.github.io/hingekit/book/04-sums-maxima-and-shared-hinges.html","description":"A tree gives each hinge a part of the data. The models of this chapter let every hinge act on the whole input space. Adding hinges gives Breiman’s original model, which is a neural network with one hidden layer.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/hingekit/book/#book","name":"Hinging Hyperplanes in Python","url":"https://complexsystemsintelligence.github.io/hingekit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/hingekit/#software"},"author":{"@type":"Person","name":"Tamás Kenesei","givenName":"Tamás","familyName":"Kenesei"}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/hingekit/book/04-sums-maxima-and-shared-hinges.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li class='current'><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 4</span><br/><a id="x6-350004"></a>Sums, maxima and shared hinges</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A tree gives each hinge a part of the data. The models of this chapter let
+every hinge act on the whole input space. Adding hinges gives Breiman’s original
+model, which is a neural network with one hidden layer. Taking the maximum of
+many planes gives convex models, and signed sums of maxima give every
+continuous piecewise-linear function. The chapter ends with a model in which
+several outputs share one set of hinges, and with the choice of the number of
+hinges.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">4.1   </span> <a id="x6-360004.1"></a>Sums of hinges</h3>
+<!-- l. 8 --><p class="noindent">Breiman’s original model adds hinges instead of nesting them [<a id="x6-36001"></a><a href="#cite.0@breiman:1993">4</a>]: </p><table class="equation"><tr><td>
+<!-- l. 9 --><p class="indent">
+</p><!-- l. 9 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-36002r1"></mstyle><!-- endlabel --><mi>ŷ</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mn>0</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mrow><mi>s</mi></mrow><mrow>
+<mi>j</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow>
+<mi>j</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo><mo class="MathClass-open" stretchy="false">{</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 12 --><p class="indent">   A term with <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></math>
+is a convex bend, <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>;
+a term with <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math> is
+a concave one, <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+By eq. (<a href="#x3-4002r2">1.2</a>) the model is a neural network with one hidden layer of
+<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>
+rectified linear units and a direct linear path. Each hinge acts on
+the whole input space, so the model is continuous everywhere, and
+<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> hinges can form
+                                                                     
+
+                                                                     
+many more than <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>
+regions.
+</p><!-- l. 14 --><p class="indent">   Two counts describe the capacity of the model. It has
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>K</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>d</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+parameters, a plane for every hinge and one for the linear part, where
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>
+is the number of inputs. Its regions are the cells into which
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> hyperplanes cut the
+input space, and <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>
+hyperplanes in general position form </p><table class="equation"><tr><td>
+<!-- l. 15 --><p class="indent">
+</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-36003r2"></mstyle><!-- endlabel --><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>K</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>0</mn></mrow><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mi>K</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></munderover><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mi>K</mi></mrow>
+<mrow><mi>i</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow>
+</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<!-- l. 18 --><p class="indent">   cells. Eight hinges in two inputs can therefore form up to
+<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>8</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>28</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>37</mn></mrow></math> regions
+with <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>27</mn></mrow></math>
+parameters, where a tree with eight leaves has at most sixteen. The regions of a
+sum are not free, however: the planes of neighbouring cells differ by exactly one
+hinge term, which is what keeps the surface continuous. Breiman showed that
+this constrained family is still rich. For functions that are smooth enough, in the
+sense of a bounded second moment of their Fourier transform, the best sum of
+<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>
+hinges has an integrated squared error that falls as
+<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>K</mi></mrow></math>, at a
+rate that does not depend on the number of inputs [<a id="x6-36004"></a><a href="#cite.0@breiman:1993">4</a>]. The rate is the one known
+for sigmoid networks, and it explains why sums of hinges remain usable
+in problems with many inputs, where a grid of local models is out of
+reach.
+</p>
+<figure class="figure">
+<!-- l. 21 --><p class="noindent"><img alt="Figure 4.1" class="exfig" src="figures/relu_units.png"/> <a id="x6-36005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.  </span></span><span class="content"><span class="ec-lmr-10">A  sum  of  three  hinges  on  the  sine  wave.  The  thin  lines  are  the
+individual units, each zero on one side of its hinge; the thick line is their sum with
+the linear part.</span> </span></figcaption><!-- tex4ht:label?: x6-36005r1  -->
+</figure>
+<!-- l. 25 --><p class="indent">   Figure <a href="#x6-36005r1">4.1</a> shows the parts of a fitted model. The parameters are found by
+nonlinear least squares (algorithm <a href="#x6-36006r1">4.1</a>). Once the active side of every hinge is
+fixed, the model is linear in its parameters, so the Jacobian is exact and cheap,
+and the trust-region solver of SciPy converges in a few dozen iterations.
+The starting point matters more than the solver. The package offers
+two: random hyperplanes through the data, and the hinges of a tree
+fitted first. A hinge that is active for almost no sample, or for almost
+all, has turned into a part of the linear term; such starts are redrawn
+(<span class="ec-lmtt-10x-x-109">min_active</span>).
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web8x.svg"/><a id="x6-36006r1"></a><a id="x6-36007r6"></a><a id="x6-36008r1"></a><a id="x6-36009r2"></a><a id="x6-36010r3"></a><a id="x6-36011r4"></a><a id="x6-36012r5"></a>
+</p><!-- l. 37 -->
+<pre class="lstlisting" id="listing-31"><span class="label"><a id="x6-36013r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(n_hinges=8, init=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_restarts=2, random_state=0)</span> 
+</span><span class="label"><a id="x6-36014r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y)</span> 
+</span><span class="label"><a id="x6-36015r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">linear_</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.hinges_, net.signs_</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the plane, the hinge directions, their signs</span> 
+</span><span class="label"><a id="x6-36016r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">active</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X_new</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">which hinges are active at each row</span> 
+</span><span class="label"><a id="x6-36017r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">interpret</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.interpret.describe_additive.html" title="hingekit.interpret.describe_additive in the API reference"><span class="ec-lmtt-9">describe_additive</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">feature_names))</span></span></pre>
+<!-- l. 45 --><p class="indent">   The last line prints the model as a formula, one line per hinge, as in
+section <a href="#x10-840008.4">8.4</a>.
+</p>
+<h3 class="sectionHead"><span class="titlemark">4.2   </span> <a id="x6-370004.2"></a>Convex and difference-of-convex models</h3>
+<!-- l. 49 --><p class="noindent">A single maximum can be taken over more than two planes. The maximum of
+<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math>
+planes is a convex piecewise-linear function, the max-affine model, and it is the
+right model when the relation is known to be convex: a cost curve, an energy
+                                                                     
+
+                                                                     
+demand. With <span class="ec-lmtt-10x-x-109">convex=False</span> the minimum is taken, for concave relations. Wang
+and Sun proved that every continuous piecewise-linear function is a signed
+sum of such maxima, the generalised hinging hyperplane model [<a id="x6-37001"></a><a href="#cite.0@wang:2005">15</a>],
+</p><table class="equation"><tr><td>
+<!-- l. 50 --><p class="indent">
+</p><!-- l. 50 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-37002r3"></mstyle><!-- endlabel --><mi>ŷ</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>I</mi></mrow></munderover><msub><mrow><mi>s</mi></mrow><mrow>
+<mi>i</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">…</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-punc" stretchy="false">,</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>M</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo><mo class="MathClass-open" stretchy="false">{</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<!-- l. 53 --><p class="indent">   with at most <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+planes in each maximum. The smallest useful case is the difference of two
+maxima, a convex part minus a convex part [<a id="x6-37003"></a><a href="#cite.0@siahkamari:2020">16</a>]. The form is general, and it
+keeps a structure that optimisation methods can use.
+</p><!-- l. 55 --><p class="indent">   These models are fitted by the generalisation of the hinge-finding idea. Each
+sample is assigned to the plane that is in force for it in every unit; with the
+assignments fixed the model is linear and is solved by least squares; the
+assignments are updated, and the alternation is finished by a nonlinear
+least-squares polish over all planes.
+</p>
+<figure class="figure">
+<!-- l. 58 --><p class="noindent"><img alt="Figure 4.2" class="exfig" src="figures/convex_dc.png"/> <a id="x6-37004r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2. </span></span><span class="content"><span class="ec-lmr-10">Left: a convex relation fitted by the maximum of four planes. Right:
+a wavy relation fitted by a difference-of-convex model; the convex and the concave
+parts, shifted to a common level, add up to the fitted curve.</span> </span></figcaption><!-- tex4ht:label?: x6-37004r2  -->
+</figure>
+<!-- l. 62 --><p class="indent">   Figure <a href="#x6-37004r2">4.2</a> shows both models in one input. On the left the fitted curve is the
+upper envelope of four lines and cannot be anything but convex, however noisy
+the data are. On the right neither part follows the data, yet their sum does, with
+a coefficient of determination of 0.983.
+</p>
+<!-- l. 64 -->
+<pre class="lstlisting" id="listing-32"><span class="label"><a id="x6-37005r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">convex</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.general.MaxAffineRegressor.html" title="hingekit.general.MaxAffineRegressor in the API reference">MaxAffineRegressor</a>(n_pieces=4, random_state=0).fit(X, y)</span>        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">convex.planes_</span> 
+</span><span class="label"><a id="x6-37006r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.general.DCHingeRegressor.html" title="hingekit.general.DCHingeRegressor in the API reference">DCHingeRegressor</a>(n_convex=3, n_concave=3, random_state=0).fit(X, y)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">dc.convex_, dc.concave_</span> 
+</span><span class="label"><a id="x6-37007r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ghh</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.general.GeneralizedHingeRegressor.html" title="hingekit.general.GeneralizedHingeRegressor in the API reference">GeneralizedHingeRegressor</a>(n_units=4, order=3, random_state=0).fit(X, y)</span></span></pre>
+<!-- l. 70 --><p class="indent">   In <a class="api" href="../api/generated/hingekit.general.GeneralizedHingeRegressor.html" title="hingekit.general.GeneralizedHingeRegressor in the API reference"><span class="ec-lmtt-10x-x-109">GeneralizedHingeRegressor</span></a>, <span class="ec-lmtt-10x-x-109">n_units</span> is the number of maxima, <span class="ec-lmtt-10x-x-109">order</span>
+the number of planes in each, and <span class="ec-lmtt-10x-x-109">signs</span> their signs (alternating by default). All
+three share the attributes <span class="ec-lmtt-10x-x-109">pieces_</span> and <span class="ec-lmtt-10x-x-109">signs_</span> and the methods <span class="ec-lmtt-10x-x-109">active</span> and
+<span class="ec-lmtt-10x-x-109">local_models</span>.
+</p>
+<h3 class="sectionHead"><span class="titlemark">4.3   </span> <a id="x6-380004.3"></a>Several outputs with shared hinges</h3>
+<!-- l. 74 --><p class="noindent">A process often has several outputs that change their behaviour at the
+same operating boundaries: a temperature and a conversion that both
+respond to the same saturation. Fitting one model per output would
+place the hinges separately, and the two models would have different
+regions. The shared-hinge model uses one set of hinges for all outputs,
+</p><table class="equation"><tr><td>
+<!-- l. 75 --><p class="indent">
+</p><!-- l. 75 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-38001r4"></mstyle><!-- endlabel --><msub><mrow><mi>ŷ</mi></mrow><mrow><mi>o</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mi>o</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mrow><mi>c</mi></mrow><mrow>
+<mi mathvariant="italic">oj</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow>
+<mi>j</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>o</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">…</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<!-- l. 78 --><p class="indent">   so the model has one partition of the input space, and only the planes
+inside the regions differ between outputs. For fixed hinges the weights
+                                                                     
+
+                                                                     
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">oj</mi></mrow></msub></math> and
+the linear parts follow from least squares for all outputs at once, so only the
+hinges are searched.
+</p>
+<!-- l. 80 -->
+<pre class="lstlisting" id="listing-33"><span class="label"><a id="x6-38002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">shared</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.lattice.MultiOutputHingeRegressor.html" title="hingekit.lattice.MultiOutputHingeRegressor in the API reference">MultiOutputHingeRegressor</a>(n_hinges=1, random_state=0).fit(X, Y)</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Y: N x 2</span> 
+</span><span class="label"><a id="x6-38003r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">shared</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">hinges_</span></span><span style="color:#000000">                 </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the common hinges</span> 
+</span><span class="label"><a id="x6-38004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">coef</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">intercept = shared.local_models(X_new)</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">(n, outputs, d) and (n, outputs)</span></span></pre>
+<!-- l. 86 --><p class="indent">   In a test with two outputs that both bend along the line
+<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.5</mn><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>,
+with different slopes on either side and noise of
+<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math>, one shared hinge
+recovers the line as <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.5</mn><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+and fits the outputs with errors of 0.05 and 0.052, the noise level.
+</p><!-- l. 88 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">4.4   </span> <a id="x6-390004.4"></a>How many hinges</h3>
+<!-- l. 90 --><p class="noindent">The number of hinges is the one size parameter of a sum. Too few and the model
+misses bends; too many and it follows the noise. Cross-validation answers the
+question directly: <a class="api" href="../api/generated/hingekit.selection.select_size.html" title="hingekit.selection.select_size in the API reference"><span class="ec-lmtt-10x-x-109">select_size</span></a> fits every candidate size on the folds and reports
+the mean error and its spread.
+</p>
+<!-- l. 92 -->
+<pre class="lstlisting" id="listing-34"><span class="label"><a id="x6-39001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.selection.select_size.html" title="hingekit.selection.select_size in the API reference">select_size</a>(</span> 
+</span><span class="label"><a id="x6-39002r2"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k: hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(k, n_restarts=2, init=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0),</span> 
+</span><span class="label"><a id="x6-39003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">X, y, sizes=[2, 4, 6, 8, 10], cv=4)</span> 
+</span><span class="label"><a id="x6-39004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">result[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">result[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">result[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best_one_se</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span></pre>
+<!-- l. 99 --><p class="indent">   The right panel of fig. <a href="#x5-27015r4">3.4</a> shows the result for a surface with four hills. The
+error falls steeply up to six hinges and slowly after; the spread over the folds is
+large at six and eight hinges, a sign that the search finds solutions of
+different quality there, and small at ten. Both the smallest error and the
+one-standard-error rule select 10 hinges. The same function chooses any size
+parameter, such as the depth of a tree or the number of pieces of a convex model,
+and <a class="api" href="../api/generated/hingekit.selection.information_criteria.html" title="hingekit.selection.information_criteria in the API reference"><span class="ec-lmtt-10x-x-109">information_criteria</span></a> of section <a href="#x5-280003.5">3.5</a> gives a second opinion without
+refitting.
+                                                                     
+
+                                                                     
+</p><!-- l. 2 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="worked-example"><span class="titlemark">4.5   </span> <a id="x6-400004.5"></a>Worked example: a sum of hinges from the first fit to the choice of its
+size</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hingekit/blob/gh-pages/notebooks/auto_examples/book/ch04_sums.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch04_sums.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch04_sums.py</code></a></p>
+<!-- l. 4 --><p class="noindent">The models of chapter <a href="#x6-350004">4</a> are applied to one surface and to one convex relation: a
+sum of hinges with its formula, its starting points and its regions; the
+number of hinges; a convex model; and two outputs that share their
+hinges.
+</p><!-- l. 8 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch04_sums.py</span> of the repository;
+the  <a href="https://complexsystemsintelligence.github.io/hingekit/auto_examples/book/ch04_sums.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs and offers it
+as a notebook.
+</p><!-- l. 10 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.5.1   </span> <a id="x6-410004.5.1"></a>A sum of four hinges and its formula</h4>
+<!-- l. 12 --><p class="noindent">The data are 1000 samples of <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> sin</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>
+with a little noise. <a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference"><span class="ec-lmtt-10x-x-109">AdditiveHingeRegressor</span></a> returns the model as three arrays:
+the plane <span class="ec-lmtt-10x-x-109">linear_</span>, the hinge directions <span class="ec-lmtt-10x-x-109">hinges_</span> (one row per hinge,
+intercept last) and their signs. <a class="api" href="../api/generated/hingekit.interpret.describe_additive.html" title="hingekit.interpret.describe_additive in the API reference"><span class="ec-lmtt-10x-x-109">describe_additive</span></a> prints them as a
+formula. A <span class="ec-lmtt-10x-x-109">max</span> term bends the surface upwards along its hinge, a <span class="ec-lmtt-10x-x-109">min</span> term
+downwards.
+</p>
+<!-- l. 19 -->
+<pre class="lstlisting" id="listing-35"><span class="label"><a id="x6-41001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x6-41002r2"></a></span> 
+<span class="label"><a id="x6-41003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit as hk</span> 
+</span><span class="label"><a id="x6-41004r4"></a></span> 
+<span class="label"><a id="x6-41005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.random.default_rng(0)</span> 
+</span><span class="label"><a id="x6-41006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">Z: np.sin(Z[:, 0]) * Z[:, 1]</span> 
+</span><span class="label"><a id="x6-41007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rng.uniform(-2, 2, (1000, 2))</span> 
+</span><span class="label"><a id="x6-41008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= f(X) + 0.05 * rng.normal(size=1000)</span> 
+</span><span class="label"><a id="x6-41009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X_test</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rng.uniform(-2, 2, (4000, 2))</span> 
+</span><span class="label"><a id="x6-41010r10"></a></span> 
+<span class="label"><a id="x6-41011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">net</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(n_hinges=4, random_state=0).fit(X, y)</span> 
+</span><span class="label"><a id="x6-41012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hk</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">interpret</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.interpret.describe_additive.html" title="hingekit.interpret.describe_additive in the API reference"><span class="ec-lmtt-8x-x-90">describe_additive</span></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">net</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-41013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-41014r14"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">signs</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x6-41015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">net.signs_,</span> 
+</span><span class="label"><a id="x6-41016r16"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">test RMSE:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x6-41017r17"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hk</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference"><span class="ec-lmtt-8x-x-90">rmse</span></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X_test</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">net.predict(X_test)), 3),</span> 
+</span><span class="label"><a id="x6-41018r18"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-41019r19"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">active at (1, 1):"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">net.active(np.array([[1.0, 1.0]]))[0])</span></span></pre>
+<!-- l. 40 -->
+<pre class="lstlisting" id="listing-36"><span class="label"><a id="x6-41020r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">y</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= +0.0356*x1 -0.0321*x2 -1.04</span> 
+</span><span class="label"><a id="x6-41021r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">+ max(0, -1.05*x1 -0.468*x2 +0.521)</span> 
+</span><span class="label"><a id="x6-41022r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">+ min(0, +1.06*x1 -0.469*x2 +0.589)</span> 
+</span><span class="label"><a id="x6-41023r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">+ max(0, +1.07*x1 +0.486*x2 +0.503)</span> 
+</span><span class="label"><a id="x6-41024r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">+ min(0, -1.12*x1 +0.511*x2 +0.567)</span> 
+</span><span class="label"><a id="x6-41025r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">signs</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[ 1. -1.  1. -1.]   test RMSE: 0.059</span> 
+</span><span class="label"><a id="x6-41026r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">active at (1, 1): [False False  True  True]</span></span></pre>
+<!-- l. 50 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.5.2   </span> <a id="x6-420004.5.2"></a>The starting point</h4>
+<!-- l. 52 --><p class="noindent">The fit is a nonlinear least-squares problem with local minima, so the start
+                                                                     
+
+                                                                     
+decides the result. The table fits six hinges from ten seeds with each of the two
+starts and with one or three restarts. The tree start reaches the best error from
+every seed. A single random start is twice as bad in the worst of the ten runs;
+three random restarts repair most of the damage, at three times the cost. The
+tree start is therefore the default.
+</p>
+<!-- l. 59 -->
+<pre class="lstlisting" id="listing-37"><span class="label"><a id="x6-42001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-42002r2"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">init</span></span><span style="color:#008662">     <span class="ec-lmtt-8x-x-90">restarts   best    mean    worst  (test RMSE over 10 seeds)"</span> 
+</span><span class="label"><a id="x6-42003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-42004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">init</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x6-42005r5"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">restarts</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1, 3):</span> 
+</span><span class="label"><a id="x6-42006r6"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">errors = [</span> 
+</span><span class="label"><a id="x6-42007r7"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(</span> 
+</span><span class="label"><a id="x6-42008r8"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">f(X_test),</span> 
+</span><span class="label"><a id="x6-42009r9"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(</span> 
+</span><span class="label"><a id="x6-42010r10"></a></span><span style="color:#000000">                    <span class="ec-lmtt-8x-x-90">6, init=init, n_restarts=restarts, random_state=seed</span> 
+</span><span class="label"><a id="x6-42011r11"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x6-42012r12"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">.fit(X, y)</span> 
+</span><span class="label"><a id="x6-42013r13"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">.predict(X_test),</span> 
+</span><span class="label"><a id="x6-42014r14"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x6-42015r15"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(10)</span></span> 
+<span class="label"><a id="x6-42016r16"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">]</span> 
+</span><span class="label"><a id="x6-42017r17"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-42018r18"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">init</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:7</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{restarts:8d}  {min(errors):.3f}   {np.mean(errors):.3f}   {max(errors):.3f}"</span> 
+</span><span class="label"><a id="x6-42019r19"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 80 -->
+<pre class="lstlisting" id="listing-38"><span class="label"><a id="x6-42020r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">init</span></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">restarts   best    mean    worst  (test RMSE over 10 seeds)</span> 
+</span><span class="label"><a id="x6-42021r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">1  0.040   0.040   0.040</span> 
+</span><span class="label"><a id="x6-42022r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree</span></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">3  0.040   0.040   0.040</span> 
+</span><span class="label"><a id="x6-42023r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#000000">          <span class="ec-lmtt-8x-x-90">1  0.040   0.055   0.093</span> 
+</span><span class="label"><a id="x6-42024r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#000000">          <span class="ec-lmtt-8x-x-90">3  0.040   0.044   0.049</span></span></pre>
+<!-- l. 88 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.5.3   </span> <a id="x6-430004.5.3"></a>Hinges and regions</h4>
+<!-- l. 90 --><p class="noindent">Each hinge is a line across the square, and
+<!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> lines in general position
+cut the plane into <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>K</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>K</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>K</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>
+cells. The count of <a class="api" href="../api/generated/hingekit.analysis.linear_regions.html" title="hingekit.analysis.linear_regions in the API reference"><span class="ec-lmtt-10x-x-109">linear_regions</span></a> stays below this bound, because not all pairs
+of hinges cross inside the square. The error falls as the regions multiply; the
+figure shows the regions of the model with eight hinges.
+</p>
+<!-- l. 96 -->
+<pre class="lstlisting" id="listing-39"><span class="label"><a id="x6-43001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
+</span><span class="label"><a id="x6-43002r2"></a></span> 
+<span class="label"><a id="x6-43003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting</span> 
+</span><span class="label"><a id="x6-43004r4"></a></span> 
+<span class="label"><a id="x6-43005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">box</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= [[-2, 2], [-2, 2]]</span> 
+</span><span class="label"><a id="x6-43006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">bound  regions in the square  test RMSE"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-43007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">models</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {}</span> 
+</span><span class="label"><a id="x6-43008r8"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(2, 4, 6, 8):</span> 
+</span><span class="label"><a id="x6-43009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">models[k] = hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(</span> 
+</span><span class="label"><a id="x6-43010r10"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">k, n_restarts=2, random_state=0</span> 
+</span><span class="label"><a id="x6-43011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(X, y)</span> 
+</span><span class="label"><a id="x6-43012r12"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">regions = hk.<a class="api" href="../api/generated/hingekit.analysis.linear_regions.html" title="hingekit.analysis.linear_regions in the API reference">linear_regions</a>(models[k], bounds=box)</span> 
+</span><span class="label"><a id="x6-43013r13"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-43014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{1 + k + k * (k - 1) // 2:5d}  {len(regions):21d}  "</span> 
+</span><span class="label"><a id="x6-43015r15"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hk</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference"><span class="ec-lmtt-8x-x-90">rmse</span></a></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">X_test</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">models[k].predict(X_test)):9.3f}"</span> 
+</span><span class="label"><a id="x6-43016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x6-43017r17"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.style.html" title="hingekit.plotting.style in the API reference">style</a>():</span> 
+</span><span class="label"><a id="x6-43018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">fig, ax = plt.subplots(figsize=(4.4, 3.9), layout=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">constrained</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-43019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.plot_regions_2d.html" title="hingekit.plotting.plot_regions_2d in the API reference">plot_regions_2d</a>(</span> 
+</span><span class="label"><a id="x6-43020r20"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">models[8], [-2, -2], [2, 2], X=X, annotate=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ax=ax</span> 
+</span><span class="label"><a id="x6-43021r21"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 119 -->
+<pre class="lstlisting" id="listing-40"><span class="label"><a id="x6-43022r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">bound  regions in the square  test RMSE</span> 
+</span><span class="label"><a id="x6-43023r2"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">2      4                      4      0.114</span> 
+</span><span class="label"><a id="x6-43024r3"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">4     11                      9      0.059</span> 
+</span><span class="label"><a id="x6-43025r4"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">6     22                     15      0.049</span> 
+</span><span class="label"><a id="x6-43026r5"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">8     37                     18      0.035</span></span></pre>
+<figure class="figure">
+<!-- l. 127 --><p class="noindent"><img alt="Figure 4.3" class="exfig" src="figures/worked_ch04_1.png"/> <a id="x6-43027r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3. </span></span><span class="content"><span class="ec-lmr-10">The regions of a sum of eight hinges. Every line is a hinge; inside each
+cell the model is one plane.</span> </span></figcaption><!-- tex4ht:label?: x6-43027r3  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">4.5.4   </span> <a id="x6-440004.5.4"></a>How many hinges</h4>
+<!-- l. 133 --><p class="noindent"><a class="api" href="../api/generated/hingekit.selection.select_size.html" title="hingekit.selection.select_size in the API reference"><span class="ec-lmtt-10x-x-109">select_size</span></a> answers the question by cross-validation. The mean error falls up to
+eight hinges, and the fall from six to eight is larger than the spread over
+the folds, so both the smallest error and the one-standard-error rule
+choose eight; the rule would accept a smaller model only if the gain of
+the larger one were within that spread. <a class="api" href="../api/generated/hingekit.selection.information_criteria.html" title="hingekit.selection.information_criteria in the API reference"><span class="ec-lmtt-10x-x-109">information_criteria</span></a> gives a
+second opinion from the training data alone, and agrees. Since the largest
+size tried is the one chosen, the next step in practice is to try larger
+ones.
+</p>
+<!-- l. 142 -->
+<pre class="lstlisting" id="listing-41"><span class="label"><a id="x6-44001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sizes</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= [2, 4, 6, 8]</span> 
+</span><span class="label"><a id="x6-44002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cv</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.selection.select_size.html" title="hingekit.selection.select_size in the API reference">select_size</a>(</span> 
+</span><span class="label"><a id="x6-44003r3"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k: hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(</span> 
+</span><span class="label"><a id="x6-44004r4"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">k, n_restarts=2, random_state=0</span> 
+</span><span class="label"><a id="x6-44005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x6-44006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">X,</span> 
+</span><span class="label"><a id="x6-44007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">y,</span> 
+</span><span class="label"><a id="x6-44008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">sizes,</span> 
+</span><span class="label"><a id="x6-44009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cv=4,</span> 
+</span><span class="label"><a id="x6-44010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-44011r11"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">CV RMSE (std)      BIC"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-44012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k, mean, std</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sizes</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cv[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cv[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">std</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">strict=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x6-44013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">bic = hk.<a class="api" href="../api/generated/hingekit.selection.information_criteria.html" title="hingekit.selection.information_criteria in the API reference">information_criteria</a>(models[k], X, y)[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">bic</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x6-44014r14"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{mean:.3f} ({std:.3f})  {bic:8.0f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-44015r15"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-44016r16"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">smallest</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">error:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x6-44017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cv[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x6-44018r18"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">;</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">one-SE rule:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x6-44019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cv[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">best_one_se</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x6-44020r20"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x6-44021r21"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 165 -->
+<pre class="lstlisting" id="listing-42"><span class="label"><a id="x6-44022r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">CV RMSE (std)      BIC</span> 
+</span><span class="label"><a id="x6-44023r2"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">2  0.129 (0.010)     -4103</span> 
+</span><span class="label"><a id="x6-44024r3"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">4  0.075 (0.004)     -5129</span> 
+</span><span class="label"><a id="x6-44025r4"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">6  0.073 (0.007)     -5297</span> 
+</span><span class="label"><a id="x6-44026r5"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">8  0.060 (0.001)     -5574</span> 
+</span><span class="label"><a id="x6-44027r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">smallest</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">error: 8 hinges;  one-SE rule: 8 hinges</span></span></pre>
+<!-- l. 174 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.5.5   </span> <a id="x6-450004.5.5"></a>A convex relation</h4>
+<!-- l. 176 --><p class="noindent">When the relation is known to be convex, the max-affine model builds the
+knowledge in: whatever the noise, its fit is convex. The data are a noisy parabola.
+The table shows the error against the true curve for a growing number of planes,
+and for comparison a sum of hinges with the same number of linear pieces, which
+is free to bend either way. From three planes on, the convex model is the more
+accurate of the two at every size. The sorted slopes of its planes increase
+from left to right, which is what convexity means for a piecewise-linear
+curve.
+</p>
+<!-- l. 185 -->
+<pre class="lstlisting" id="listing-43"><span class="label"><a id="x6-45001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Xc</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rng.uniform(-2, 2, (150, 1))</span> 
+</span><span class="label"><a id="x6-45002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">yc</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= 0.5 * Xc[:, 0] ** 2 + 0.15 * rng.normal(size=150)</span> 
+</span><span class="label"><a id="x6-45003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">grid</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.linspace(-2, 2, 400)[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">None</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x6-45004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-45005r5"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">planes</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">max-affine  sum of hinges   (RMSE against the true parabola)"</span> 
+</span><span class="label"><a id="x6-45006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-45007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">pieces</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(2, 3, 4, 6):</span> 
+</span><span class="label"><a id="x6-45008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">convex = hk.<a class="api" href="../api/generated/hingekit.general.MaxAffineRegressor.html" title="hingekit.general.MaxAffineRegressor in the API reference">MaxAffineRegressor</a>(n_pieces=pieces, random_state=0).fit(</span> 
+</span><span class="label"><a id="x6-45009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">Xc, yc</span> 
+</span><span class="label"><a id="x6-45010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x6-45011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">free = hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(</span> 
+</span><span class="label"><a id="x6-45012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">pieces - 1, n_restarts=2, random_state=0</span> 
+</span><span class="label"><a id="x6-45013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(Xc, yc)</span> 
+</span><span class="label"><a id="x6-45014r14"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-45015r15"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">pieces</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(0.5 * grid[:, 0] ** 2, convex.predict(grid)):10.3f}"</span> 
+</span><span class="label"><a id="x6-45016r16"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{hk.<a class="api" href="../api/generated/hingekit.rmse.html" title="hingekit.rmse in the API reference">rmse</a>(0.5 * grid[:, 0] ** 2, free.predict(grid)):13.3f}"</span> 
+</span><span class="label"><a id="x6-45017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x6-45018r18"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">slopes</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.sort(convex.planes_[:, 0])</span> 
+</span><span class="label"><a id="x6-45019r19"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">slopes</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">of the six planes, sorted:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">slopes</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2))</span></span></pre>
+<!-- l. 206 -->
+<pre class="lstlisting" id="listing-44"><span class="label"><a id="x6-45020r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">planes</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">max-affine  sum of hinges   (RMSE against the true parabola)</span> 
+</span><span class="label"><a id="x6-45021r2"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">2       0.153          0.153</span> 
+</span><span class="label"><a id="x6-45022r3"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">3       0.077          0.153</span> 
+</span><span class="label"><a id="x6-45023r4"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">4       0.052          0.073</span> 
+</span><span class="label"><a id="x6-45024r5"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">6       0.031          0.051</span> 
+</span><span class="label"><a id="x6-45025r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">slopes</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">of the six planes, sorted: [-1.97 -1.18 -0.74 -0.05  0.95  1.7 ]</span></span></pre>
+<!-- l. 215 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.5.6   </span> <a id="x6-460004.5.6"></a>Two outputs with one set of hinges</h4>
+<!-- l. 217 --><p class="noindent">Both outputs bend along the line <!-- l. 217 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>0.5</mn><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>.
+A separate model per output places the hinge twice. With clean data, as here,
+the two positions differ in the third decimal only, so the shared model gains no
+accuracy. What it gains is structure: one hinge, used by both outputs, and
+therefore one partition of the input space, in which the local models of the two
+outputs can be read side by side.
+</p>
+<!-- l. 224 -->
+<pre class="lstlisting" id="listing-45"><span class="label"><a id="x6-46001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">bend</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">abs</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[:,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0] + 0.5 * X[:, 1])</span> 
+</span><span class="label"><a id="x6-46002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.column_stack(</span> 
+</span><span class="label"><a id="x6-46003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">[bend + X[:, 1], 2.0 - 1.5 * bend]</span> 
+</span><span class="label"><a id="x6-46004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+ 0.05 * rng.normal(size=(1000, 2))</span> 
+</span><span class="label"><a id="x6-46005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">shared</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.lattice.MultiOutputHingeRegressor.html" title="hingekit.lattice.MultiOutputHingeRegressor in the API reference">MultiOutputHingeRegressor</a>(n_hinges=1, random_state=0).fit(</span> 
+</span><span class="label"><a id="x6-46006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">X, Y</span> 
+</span><span class="label"><a id="x6-46007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-46008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">w</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= shared.hinges_[0] / shared.hinges_[0, 0]</span> 
+</span><span class="label"><a id="x6-46009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">shared</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">hinge:    x1 {w[1]:+.3f} x2 {w[2]:+.3f} = 0"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-46010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">o</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x6-46011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">single = hk.<a class="api" href="../api/generated/hingekit.additive.AdditiveHingeRegressor.html" title="hingekit.additive.AdditiveHingeRegressor in the API reference">AdditiveHingeRegressor</a>(1, random_state=0).fit(</span> 
+</span><span class="label"><a id="x6-46012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">X, Y[:, o]</span> 
+</span><span class="label"><a id="x6-46013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x6-46014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">v = single.hinges_[0] / single.hinges_[0, 0]</span> 
+</span><span class="label"><a id="x6-46015r15"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">output</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{o + 1} alone:  x1 {v[1]:+.3f} x2 {v[2]:+.3f} = 0"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-46016r16"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">error</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.sqrt(np.mean((shared.predict(X) - Y) ** 2, axis=0))</span> 
+</span><span class="label"><a id="x6-46017r17"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-46018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">RMSE</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">of the shared model: {error[0]:.3f}, {error[1]:.3f} (noise 0.05)"</span> 
+</span><span class="label"><a id="x6-46019r19"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x6-46020r20"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">coef</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">intercept = shared.local_models(np.array([[1.0, 1.0]]))</span> 
+</span><span class="label"><a id="x6-46021r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x6-46022r22"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">local</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">models at (1, 1), one row per output:\n"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x6-46023r23"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">coef</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[0],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2),</span> 
+</span><span class="label"><a id="x6-46024r24"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 250 -->
+<pre class="lstlisting" id="listing-46"><span class="label"><a id="x6-46025r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">shared</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hinge:    x1 +0.499 x2 +0.000 = 0</span> 
+</span><span class="label"><a id="x6-46026r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">output</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1 alone:  x1 +0.500 x2 +0.003 = 0</span> 
+</span><span class="label"><a id="x6-46027r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">output</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2 alone:  x1 +0.499 x2 -0.001 = 0</span> 
+</span><span class="label"><a id="x6-46028r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">RMSE</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">of the shared model: 0.050, 0.048 (noise 0.05)</span> 
+</span><span class="label"><a id="x6-46029r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">local</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">models at (1, 1), one row per output:</span> 
+</span><span class="label"><a id="x6-46030r6"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[[ 1.    1.5 ]</span> 
+</span><span class="label"><a id="x6-46031r7"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[-1.5  -0.75]]</span></span></pre>
+<div class="box summarybox">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Models whose hinges act everywhere</span>
+</p><!-- l. 104 --><p class="indent">   A sum of hinges is the continuous all-purpose model; start it from a tree. Use
+the max-affine model when convexity is known and the difference-of-convex
+model when an optimiser needs that structure. Share the hinges when
+several outputs belong to one process. Choose the number of hinges by
+cross-validation.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
+<nav class='pager'><a class='prev' href='03-hinge-trees.html'><small>Previous</small>Hinge trees</a><a class='next' href='05-models-that-find-their-own.html'><small>Next</small>Models that find their own structure</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-360004.1'>4.1 Sums of hinges</a></li><li><a href='#x6-370004.2'>4.2 Convex and difference-of-convex models</a></li><li><a href='#x6-380004.3'>4.3 Several outputs with shared hinges</a></li><li><a href='#x6-390004.4'>4.4 How many hinges</a></li><li><a href='#x6-400004.5'>4.5 Worked example: a sum of hinges from the first fit to the choice of its
+size</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

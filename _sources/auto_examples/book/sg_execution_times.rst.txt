@@ -1,0 +1,67 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_book_sg_execution_times:
+
+
+Computation times
+=================
+**02:54.197** total execution time for 11 files **from auto_examples/book**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_book_ch06_constraints.py` (``ch06_constraints.py``)
+     - 00:58.828
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch05_structure.py` (``ch05_structure.py``)
+     - 00:49.330
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch04_sums.py` (``ch04_sums.py``)
+     - 00:14.098
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch10_dynamics_control.py` (``ch10_dynamics_control.py``)
+     - 00:12.030
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch03_trees.py` (``ch03_trees.py``)
+     - 00:11.706
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch02_one_hinge.py` (``ch02_one_hinge.py``)
+     - 00:10.451
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch12_use.py` (``ch12_use.py``)
+     - 00:08.970
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch07_classification.py` (``ch07_classification.py``)
+     - 00:03.709
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch08_reading.py` (``ch08_reading.py``)
+     - 00:02.022
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch09_fuzzy.py` (``ch09_fuzzy.py``)
+     - 00:01.599
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch11_trust.py` (``ch11_trust.py``)
+     - 00:01.454
+     - 0.0

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Many relations in engineering data are nonlinear in a simple way. A gain changes with the operating point, a valve saturates, an efficiency curve has a bend. A linear model misses the bend." />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/preface.html" />
+<meta property="og:title" content="Preface · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Many relations in engineering data are nonlinear in a simple way. A gain changes with the operating point, a valve saturates, an efficiency curve has a bend. A linear model misses the bend." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/hingekit/book/preface.html#chapter","name":"Preface","url":"https://complexsystemsintelligence.github.io/hingekit/book/preface.html","description":"Many relations in engineering data are nonlinear in a simple way. A gain changes with the operating point, a valve saturates, an efficiency curve has a bend. A linear model misses the bend.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/hingekit/book/#book","name":"Hinging Hyperplanes in Python","url":"https://complexsystemsintelligence.github.io/hingekit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/hingekit/#software"},"author":{"@type":"Person","name":"Tamás Kenesei","givenName":"Tamás","familyName":"Kenesei"}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/hingekit/book/preface.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead"><a id="x2-1000"></a>Preface</h2>
+<p><a id="Q1-2-2"></a>
+</p><!-- l. 5 --><p class="noindent">Many relations in engineering data are nonlinear in a simple way. A gain changes
+with the operating point, a valve saturates, an efficiency curve has a bend. A
+linear model misses the bend. A black-box model captures it, but cannot be
+read, cannot be checked against what is known about the process, and
+cannot be handed to a controller that expects a linear model. This book is
+about the models in between: models made of linear pieces, joined along
+hinges.
+</p><!-- l. 7 --><p class="indent">   The hinge function, the maximum of two hyperplanes, was proposed for
+regression by Leo Breiman in 1993. Twenty years later the same function, under
+the name of the rectified linear unit, became the standard building block of deep
+neural networks. The two literatures developed largely apart. System
+identification asked how a small number of hinges can be found reliably and how
+the resulting local linear models can be used for control; machine learning asked
+how millions of them can be trained and what functions they represent. Our own
+work belongs to the first tradition: the identification of a hinge by fuzzy
+clustering under constraints, trees of hinges, and their use in model predictive
+control [<a id="x2-1001"></a><a href="#cite.0@kenesei:2013">1</a>, <a id="x2-1002"></a><a href="#cite.0@kenesei:2015">2</a>].
+</p><!-- l. 9 --><p class="indent">   The book and the accompanying Python package <span class="ec-lmtt-10x-x-109">hingekit</span> bring the strands
+together around one question: what can be done with a model <span class="ec-lmri-10x-x-109">because </span>it is
+piecewise linear? The answer runs through the chapters. Such a model can be
+identified in several ways that complement each other, and it can be built as a
+tree, a sum, a network of one-input hinges or a partition; it can be given prior
+knowledge as exact constraints on its local models; its regions can be listed, so
+that questions about it have exact answers; it can be read as a rule base; it
+yields a linear model at every operating point of a dynamic process;
+its regions give its predictions honest intervals; and it can be written
+                                                                     
+
+                                                                     
+as the constraints of an optimisation problem. The techniques that we
+once developed for making sigmoid networks and support vector models
+readable reappear here applied to hinges, where they turn out to be
+simpler.
+</p><!-- l. 11 --><p class="indent">   The book is written for engineers, researchers and students who build models
+from data and have to answer for them. It assumes linear regression and the
+basics of Python. Every estimator follows the conventions of scikit-learn [<a id="x2-1003"></a><a href="#cite.0@pedregosa:2011">3</a>], and
+every figure and every quoted number is computed with the package by a script
+that is part of its source.
+</p><!-- l. 13 --><p class="indent">   The research summarised here was supported by the National Research,
+Development and Innovation Office of Hungary (NKFIH) through the
+ADVANCED_26 – 157695 project.
+</p><!-- l. 16 --><p class="noindent">Veszprém, December 2026                              Tamás Kenesei, János
+Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-one-function-two-literatures.html'><small>Next</small>One function, two literatures</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

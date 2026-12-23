@@ -1,0 +1,15 @@
+﻿hingekit.rmse
+=============
+
+.. currentmodule:: hingekit
+
+.. autofunction:: rmse
+
+.. include:: /api/book_links/hingekit.rmse.rst
+
+.. minigallery:: hingekit.rmse hingekit.rmse
+   :add-heading: Examples that use rmse
+
+.. raw:: html
+
+    <div class="clearer"></div>

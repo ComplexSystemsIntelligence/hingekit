@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.sigmoid\_membership
+==================================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: sigmoid_membership
+
+.. include:: /api/book_links/hingekit.fuzzy.sigmoid_membership.rst
+
+.. minigallery:: hingekit.fuzzy.sigmoid_membership hingekit.sigmoid_membership
+   :add-heading: Examples that use sigmoid_membership
+
+.. raw:: html
+
+    <div class="clearer"></div>

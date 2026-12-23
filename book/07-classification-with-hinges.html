@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Classification with hinges · Hinging Hyperplanes in Python</title>
+<meta name="description" content="Breiman proposed hinges for classification as well as for regression. This chapter builds two classifiers on that idea, one from a sum of hinges and one from a tree, and shows on a three-class example how a few hinges produce…" />
+<meta name="author" content="Tamás Kenesei, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hingekit/book/07-classification-with-hinges.html" />
+<meta property="og:title" content="7 Classification with hinges · Hinging Hyperplanes in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hingekit/book/07-classification-with-hinges.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hingekit/book/cover.png" />
+<meta property="og:description" content="Breiman proposed hinges for classification as well as for regression. This chapter builds two classifiers on that idea, one from a sum of hinges and one from a tree, and shows on a three-class example how a few hinges produce…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/hingekit/book/07-classification-with-hinges.html#chapter","name":"7 Classification with hinges","url":"https://complexsystemsintelligence.github.io/hingekit/book/07-classification-with-hinges.html","description":"Breiman proposed hinges for classification as well as for regression. This chapter builds two classifiers on that idea, one from a sum of hinges and one from a tree, and shows on a three-class example how a few hinges produce…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/hingekit/book/#book","name":"Hinging Hyperplanes in Python","url":"https://complexsystemsintelligence.github.io/hingekit/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/hingekit/#software"},"author":{"@type":"Person","name":"Tamás Kenesei","givenName":"Tamás","familyName":"Kenesei"}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/hingekit/book/07-classification-with-hinges.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hinging Hyperplanes in Python</b><small>The hingekit toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hingekit-book.pdf'>PDF</a><a href='../hingekit-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-one-function-two-literatures.html'><span class='num'>1</span>One function, two literatures</a></li><li><a href='02-finding-one-hinge.html'><span class='num'>2</span>Finding one hinge</a></li><li><a href='03-hinge-trees.html'><span class='num'>3</span>Hinge trees</a></li><li><a href='04-sums-maxima-and-shared-hinges.html'><span class='num'>4</span>Sums, maxima and shared hinges</a></li><li><a href='05-models-that-find-their-own.html'><span class='num'>5</span>Models that find their own structure</a></li><li><a href='06-telling-the-model-what-is.html'><span class='num'>6</span>Telling the model what is known</a></li><li class='current'><a href='07-classification-with-hinges.html'><span class='num'>7</span>Classification with hinges</a></li><li><a href='08-reading-and-questioning-a-fitted.html'><span class='num'>8</span>Reading and questioning a fitted model</a></li><li><a href='09-the-model-as-a-fuzzy.html'><span class='num'>9</span>The model as a fuzzy rule base</a></li><li><a href='10-dynamic-systems-local-linear-models.html'><span class='num'>10</span>Dynamic systems, local linear models and predictive control</a></li><li><a href='11-how-far-to-trust-a.html'><span class='num'>11</span>How far to trust a prediction</a></li><li><a href='12-from-a-fitted-model-to.html'><span class='num'>12</span>From a fitted model to a model in use</a></li><li><a href='13-benchmarks-and-honest-limits.html'><span class='num'>13</span>Benchmarks and honest limits</a></li><li><a href='a-the-package-at-a-glance.html'><span class='num'>A</span>The package at a glance</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-sets-and-process-simulators.html'><span class='num'>C</span>Data sets and process simulators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 7</span><br/><a id="x9-710007"></a>Classification with hinges</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Breiman proposed hinges for classification as well as for regression. This
+chapter builds two classifiers on that idea, one from a sum of hinges and one from
+a tree, and shows on a three-class example how a few hinges produce decision
+boundaries that a linear classifier cannot.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">7.1   </span> <a id="x9-720007.1"></a>From a regression surface to class scores</h3>
+<!-- l. 8 --><p class="noindent">A linear classifier computes one score per class as a linear function of the inputs,
+and passes the scores through the softmax function to obtain probabilities. Its
+decision boundaries are hyperplanes. Replacing the linear scores with
+piecewise-linear ones keeps everything else in place and lets the boundaries
+bend.
+</p><!-- l. 10 --><p class="indent">   The additive hinge classifier does this with shared hinges. A set of
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> hinges
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is
+computed once, and each class score is a linear combination of the inputs and of
+these <!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>
+values, </p><table class="equation"><tr><td>
+<!-- l. 11 --><p class="indent">
+</p><!-- l. 11 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x9-72001r1"></mstyle><!-- endlabel --><msub><mrow><mi>g</mi></mrow><mrow><mi>c</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></mrow><mrow>
+<mi>c</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mrow><mi>v</mi></mrow><mrow>
+<mi mathvariant="italic">cj</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></munderover><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow>
+<mi>j</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>P</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>c</mi><mo class="MathClass-rel" stretchy="false">∣</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mtext class="qopname">exp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mi>g</mi></mrow><mrow><mi>c</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi mathvariant="italic">c′</mi></mrow></msub><mtext class="qopname">exp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mi>g</mi></mrow><mrow><mi mathvariant="italic">c′</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 14 --><p class="indent">   The parameters minimise the cross-entropy
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><mtext class="qopname"> ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>P</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">∣</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> plus
+                                                                     
+
+                                                                     
+a small penalty <span class="ec-lmtt-10x-x-109">alpha</span> on the weights. The model is a small rectified-linear
+network with a direct linear path, and it is trained with a quasi-Newton method.
+Inside each region of the hinges the scores are linear, so the classifier
+is locally a logistic regression, and its local coefficients can be read as
+such.
+</p><!-- l. 16 --><p class="indent">   The hinge tree classifier takes the other route, in two steps. It first fits a hinge
+tree to the class indicators, coded as numbers, which divides the input space into
+regions along the directions in which the classes change. It then fits a logistic
+model in each leaf, with the regularisation <span class="ec-lmtt-10x-x-109">C</span>; a leaf that holds one class only
+predicts that class. Its <span class="ec-lmtt-10x-x-109">describe</span> method prints the tree, and <span class="ec-lmtt-10x-x-109">apply</span> returns the
+leaf of each sample.
+</p>
+<!-- l. 18 -->
+<pre class="lstlisting" id="listing-75"><span class="label"><a id="x9-72002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.classify.AdditiveHingeClassifier.html" title="hingekit.classify.AdditiveHingeClassifier in the API reference">AdditiveHingeClassifier</a>(n_hinges=3, random_state=0).fit(X, y)</span> 
+</span><span class="label"><a id="x9-72003r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clf</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">predict_proba</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X_new</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-72004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clf</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">active</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X_new</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">which hinges are active at each row</span> 
+</span><span class="label"><a id="x9-72005r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tree_clf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hk.<a class="api" href="../api/generated/hingekit.classify.HingeTreeClassifier.html" title="hingekit.classify.HingeTreeClassifier in the API reference">HingeTreeClassifier</a>(max_depth=2, random_state=0).fit(X, y)</span></span></pre>
+<!-- l. 25 --><p class="indent">   Both follow the scikit-learn conventions for classifiers, with <span class="ec-lmtt-10x-x-109">classes_</span>,
+<span class="ec-lmtt-10x-x-109">predict</span> and <span class="ec-lmtt-10x-x-109">predict_proba</span>, and work in pipelines, cross-validation and grid
+search; the additive classifier also has <span class="ec-lmtt-10x-x-109">decision_function</span>, which returns the
+scores of eq. (<a href="#x9-72001r1">7.1</a>).
+</p><!-- l. 27 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">7.2   </span> <a id="x9-730007.2"></a>Three classes with bent boundaries</h3>
+<!-- l. 29 --><p class="noindent">The example has two inputs and three classes. The classes are cut from the level
+lines of a hinge, so the boundaries between them are bent lines, and noise blurs
+them. Figure <a href="#x9-73001r1">7.1</a> compares the logistic regression with the additive hinge
+classifier with three hinges.
+</p>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent"><img alt="Figure 7.1" class="exfig" src="figures/classification.png"/> <a id="x9-73001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">Decision regions on a three-class problem. The linear classifier can
+only draw straight boundaries; three shared hinges let the boundaries bend where
+the data require it.</span> </span></figcaption><!-- tex4ht:label?: x9-73001r1  -->
+</figure>
+<!-- l. 36 --><p class="indent">   The straight boundaries of the logistic regression cut through the classes. The
+hinge classifier bends each boundary once or twice and follows the classes.
+Table <a href="#x9-73002r1">7.1</a> gives the accuracies on a separate test set. A conventional decision tree
+of depth four, with sixteen axis-parallel leaves, lies between the two: it can
+approximate an oblique boundary only by a staircase.
+</p>
+<div class="table">
+<!-- l. 38 --><p class="indent"> </p><figure class="float">
+<a id="x9-73002r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.1. </span></span><span class="content"><span class="ec-lmr-10">Test accuracy on the three-class problem.</span> </span></figcaption><!-- tex4ht:label?: x9-73002r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/></colgroup><tr id="TBL-7-1-"><td class="td11" id="TBL-7-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Classifier                                 </span></td><td class="td11" id="TBL-7-1-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Accuracy  </span></td>
+</tr><tr id="TBL-7-2-"><td class="td11" id="TBL-7-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Logistic regression                     </span></td><td class="td11" id="TBL-7-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.671    </span></td>
+</tr><tr id="TBL-7-3-"><td class="td11" id="TBL-7-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Decision tree, depth 4                 </span></td><td class="td11" id="TBL-7-3-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.836    </span></td>
+</tr><tr id="TBL-7-4-"><td class="td11" id="TBL-7-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Hinge tree classifier, depth 2        </span></td><td class="td11" id="TBL-7-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.912    </span></td>
+</tr><tr id="TBL-7-5-"><td class="td11" id="TBL-7-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Additive hinge classifier, 3 hinges  </span></td><td class="td11" id="TBL-7-5-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0.924    </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<h3 class="sectionHead"><span class="titlemark">7.3   </span> <a id="x9-740007.3"></a>Reading a hinge classifier</h3>
+<!-- l. 54 --><p class="noindent">The interpretation carries over from regression with one change of vocabulary.
+Within a region, the difference between the scores of two classes is a
+linear function, and its coefficients are log-odds per unit of an input. The
+method <span class="ec-lmtt-10x-x-109">local_models</span> returns them for any point, which answers the
+question a user of a classifier most often asks: which inputs speak for this
+class <span class="ec-lmri-10x-x-109">here</span>, and how strongly? The regions themselves are given by the
+activation pattern of the hinges; in the example the training data visit 3 of
+them.
+</p>
+<!-- l. 56 -->
+<pre class="lstlisting" id="listing-76"><span class="label"><a id="x9-74001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">coef</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">intercept = clf.local_models(X_new)</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">(n, classes, inputs) and (n, classes)</span> 
+</span><span class="label"><a id="x9-74002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log_odds</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= coef[:, 1, :] - coef[:, 0, :]</span>      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">class 1 against class 0, per unit of each input</span> 
+</span><span class="label"><a id="x9-74003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hk</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/hingekit.interpret.feature_importance.html" title="hingekit.interpret.feature_importance in the API reference"><span class="ec-lmtt-9">feature_importance</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">clf</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X)</span>                 </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">one number per input</span></span></pre>
+<!-- l. 62 --><p class="indent">   Both classifiers have <span class="ec-lmtt-10x-x-109">local_models</span>, so the tools that build on it apply to
+them as well: the importance of the inputs, the monitoring of drift, and the
+model card. For the tree classifier the local model of a sample is the logistic
+model of its leaf.
+</p><!-- l. 2 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="worked-example"><span class="titlemark">7.4   </span> <a id="x9-750007.4"></a>Worked example: a hinge classifier from the first fit to its local
+log-odds</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hingekit/blob/gh-pages/notebooks/auto_examples/book/ch07_classification.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch07_classification.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch07_classification.py</code></a></p>
+<!-- l. 4 --><p class="noindent">The classifiers of chapter <a href="#x9-710007">7</a> on a three-class problem with bent boundaries: how
+many hinges are needed, what the regularisation does, how the probabilities and
+the local models are read, and how the tree classifier compares.
+</p><!-- l. 8 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch07_classification.py</span> of the
+repository; the  <a href="https://complexsystemsintelligence.github.io/hingekit/auto_examples/book/ch07_classification.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs
+and offers it as a notebook.
+                                                                     
+
+                                                                     
+</p><!-- l. 10 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">7.4.1   </span> <a id="x9-760007.4.1"></a>The data and the number of hinges</h4>
+<!-- l. 12 --><p class="noindent">The three classes are cut from the level lines of a hinge, so their boundaries are
+bent. The table fits the additive classifier with zero to five hinges; zero hinges is a
+plain multinomial logistic regression. One hinge already lifts the accuracy from
+two thirds to above ninety per cent, because the classes bend along a single line;
+more hinges add little, and the training and test accuracies stay close, so there is
+no sign of overfitting.
+</p>
+<!-- l. 19 -->
+<pre class="lstlisting" id="listing-77"><span class="label"><a id="x9-76001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x9-76002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sklearn.linear_model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">LogisticRegression</span> 
+</span><span class="label"><a id="x9-76003r3"></a></span> 
+<span class="label"><a id="x9-76004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit as hk</span> 
+</span><span class="label"><a id="x9-76005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">make_piecewise_classes</span> 
+</span><span class="label"><a id="x9-76006r6"></a></span> 
+<span class="label"><a id="x9-76007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">y = make_piecewise_classes(</span> 
+</span><span class="label"><a id="x9-76008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">900, n_classes=3, noise=0.15, random_state=0</span> 
+</span><span class="label"><a id="x9-76009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-76010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">X_test</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">y_test = make_piecewise_classes(</span> 
+</span><span class="label"><a id="x9-76011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">3000, n_classes=3, noise=0.15, random_state=1</span> 
+</span><span class="label"><a id="x9-76012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-76013r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">logistic</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= LogisticRegression(max_iter=500).fit(X, y)</span> 
+</span><span class="label"><a id="x9-76014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">train accuracy  test accuracy"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-76015r15"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x9-76016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{0:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{logistic.score(X, y):14.3f}  {logistic.score(X_test, y_test):13.3f}"</span> 
+</span><span class="label"><a id="x9-76017r17"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-76018r18"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">classifiers</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {}</span> 
+</span><span class="label"><a id="x9-76019r19"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1, 2, 3, 5):</span> 
+</span><span class="label"><a id="x9-76020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">classifiers[k] = hk.<a class="api" href="../api/generated/hingekit.classify.AdditiveHingeClassifier.html" title="hingekit.classify.AdditiveHingeClassifier in the API reference">AdditiveHingeClassifier</a>(</span> 
+</span><span class="label"><a id="x9-76021r21"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">n_hinges=k, random_state=0</span> 
+</span><span class="label"><a id="x9-76022r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(X, y)</span> 
+</span><span class="label"><a id="x9-76023r23"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x9-76024r24"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{classifiers[k].score(X, y):14.3f}  {classifiers[k].score(X_test, y_test):13.3f}"</span> 
+</span><span class="label"><a id="x9-76025r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 46 -->
+<pre class="lstlisting" id="listing-78"><span class="label"><a id="x9-76026r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinges</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">train accuracy  test accuracy</span> 
+</span><span class="label"><a id="x9-76027r2"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">0           0.692          0.671</span> 
+</span><span class="label"><a id="x9-76028r3"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">1           0.922          0.921</span> 
+</span><span class="label"><a id="x9-76029r4"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">2           0.926          0.924</span> 
+</span><span class="label"><a id="x9-76030r5"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">3           0.926          0.924</span> 
+</span><span class="label"><a id="x9-76031r6"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">5           0.928          0.926</span></span></pre>
+<!-- l. 55 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">7.4.2   </span> <a id="x9-770007.4.2"></a>Regularisation</h4>
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10x-x-109">alpha</span> penalises the size of the weights. Up to the default of 0.001 it
+has no visible effect on these data. A value of 0.01 already flattens the
+scores: the accuracy falls a little and the log-loss, which rewards honest
+probabilities, rises by half. At 0.1 the hinges are suppressed and the
+classifier is back at the accuracy of the logistic regression. The penalty
+should therefore be raised only when the training and test accuracies
+diverge.
+</p>
+<!-- l. 65 -->
+<pre class="lstlisting" id="listing-79"><span class="label"><a id="x9-77001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sklearn.metrics</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">log_loss</span> 
+</span><span class="label"><a id="x9-77002r2"></a></span> 
+<span class="label"><a id="x9-77003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">alpha</span></span><span style="color:#008662">    <span class="ec-lmtt-8x-x-90">test accuracy  test log-loss"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-77004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">alpha</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1e-6, 1e-4, 1e-2, 1e-1, 1.0):</span> 
+</span><span class="label"><a id="x9-77005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">clf = hk.<a class="api" href="../api/generated/hingekit.classify.AdditiveHingeClassifier.html" title="hingekit.classify.AdditiveHingeClassifier in the API reference">AdditiveHingeClassifier</a>(</span> 
+</span><span class="label"><a id="x9-77006r6"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">n_hinges=3, alpha=alpha, random_state=0</span> 
+</span><span class="label"><a id="x9-77007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">).fit(X, y)</span> 
+</span><span class="label"><a id="x9-77008r8"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x9-77009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">alpha</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:7.0</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">e</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{clf.score(X_test, y_test):13.3f}  "</span> 
+</span><span class="label"><a id="x9-77010r10"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">log_loss</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">y_test</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">clf.predict_proba(X_test)):13.3f}"</span> 
+</span><span class="label"><a id="x9-77011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 78 -->
+<pre class="lstlisting" id="listing-80"><span class="label"><a id="x9-77012r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">alpha</span></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">test accuracy  test log-loss</span> 
+</span><span class="label"><a id="x9-77013r2"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">1e-06          0.924          0.177</span> 
+</span><span class="label"><a id="x9-77014r3"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">1e-04          0.925          0.178</span> 
+</span><span class="label"><a id="x9-77015r4"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">1e-02          0.915          0.275</span> 
+</span><span class="label"><a id="x9-77016r5"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">1e-01          0.673          0.741</span> 
+</span><span class="label"><a id="x9-77017r6"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">1e+00          0.645          0.968</span></span></pre>
+<!-- l. 87 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">7.4.3   </span> <a id="x9-780007.4.3"></a>Probabilities and local log-odds</h4>
+<!-- l. 89 --><p class="noindent">For two points, one deep inside a class and one near a boundary, the listing prints
+the class probabilities, the pattern of active hinges, and the local model.
+Within a region the scores are linear, so the difference of two rows of the
+local coefficients is the change of the log-odds between two classes per
+unit of each input: it says which input speaks for which class at that
+point.
+</p>
+<!-- l. 96 -->
+<pre class="lstlisting" id="listing-81"><span class="label"><a id="x9-78001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">clf</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= classifiers[3]</span> 
+</span><span class="label"><a id="x9-78002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">points</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.array([[1.2, -0.8], [0.1, 0.4]])</span> 
+</span><span class="label"><a id="x9-78003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">set_printoptions</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">precision</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=2,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">suppress=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-78004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">proba</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= clf.predict_proba(points)</span> 
+</span><span class="label"><a id="x9-78005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">active</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= clf.active(points)</span> 
+</span><span class="label"><a id="x9-78006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">coef</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">intercept = clf.local_models(points)</span> 
+</span><span class="label"><a id="x9-78007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">i, point</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">points</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x9-78008r8"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x9-78009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">point</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{point}: probabilities {proba[i]}, active hinges {active[i].astype(int)}"</span> 
+</span><span class="label"><a id="x9-78010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x9-78011r11"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x9-78012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">   <span class="ec-lmtt-8x-x-90">log-odds of class 2 against class 0 per unit of (x1, x2): {coef[i, 2] - coef[i, 0]}"</span> 
+</span><span class="label"><a id="x9-78013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 111 -->
+<pre class="lstlisting" id="listing-82"><span class="label"><a id="x9-78014r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">point</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[ 1.2 -0.8]: probabilities [0.99 0.01 0.  ], active hinges [0 1 1]</span> 
+</span><span class="label"><a id="x9-78015r2"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">log-odds of class 2 against class 0 per unit of (x1, x2): [17.51 19.25]</span> 
+</span><span class="label"><a id="x9-78016r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">point</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[0.1 0.4]: probabilities [0.83 0.17 0.  ], active hinges [0 1 0]</span> 
+</span><span class="label"><a id="x9-78017r4"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">log-odds of class 2 against class 0 per unit of (x1, x2): [-18.77   9.65]</span></span></pre>
+<!-- l. 118 -->
+<pre class="lstlisting" id="listing-83"><span class="label"><a id="x9-78018r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
+</span><span class="label"><a id="x9-78019r2"></a></span> 
+<span class="label"><a id="x9-78020r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">hingekit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting</span> 
+</span><span class="label"><a id="x9-78021r4"></a></span> 
+<span class="label"><a id="x9-78022r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.style.html" title="hingekit.plotting.style in the API reference">style</a>():</span> 
+</span><span class="label"><a id="x9-78023r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">fig, axes = plt.subplots(</span> 
+</span><span class="label"><a id="x9-78024r7"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">1, 2, figsize=(7.2, 3.2), layout=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">constrained</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span> 
+<span class="label"><a id="x9-78025r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x9-78026r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.plot_decision_regions_2d.html" title="hingekit.plotting.plot_decision_regions_2d in the API reference">plot_decision_regions_2d</a>(logistic, X, y, ax=axes[0])</span> 
+</span><span class="label"><a id="x9-78027r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">axes[0].set_title(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">Logistic</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">regression"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fontsize=9)</span> 
+</span><span class="label"><a id="x9-78028r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plotting.<a class="api" href="../api/generated/hingekit.plotting.plot_decision_regions_2d.html" title="hingekit.plotting.plot_decision_regions_2d in the API reference">plot_decision_regions_2d</a>(clf, X, y, ax=axes[1])</span> 
+</span><span class="label"><a id="x9-78029r12"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">axes[1].set_title(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">Three</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">hinges"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fontsize=9)</span> 
+</span><span class="label"><a id="x9-78030r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">axes[0].get_legend().remove()</span></span></pre>
+<figure class="figure">
+<!-- l. 134 --><p class="noindent"><img alt="Figure 7.2" class="exfig" src="figures/worked_ch07_1.png"/> <a id="x9-78031r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">Decision regions of the logistic regression and of the additive classifier
+with three hinges. The dots are the training samples.</span> </span></figcaption><!-- tex4ht:label?: x9-78031r2  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">7.4.4   </span> <a id="x9-790007.4.4"></a>The tree classifier and a cross-validated comparison</h4>
+<!-- l. 140 --><p class="noindent"><a class="api" href="../api/generated/hingekit.classify.HingeTreeClassifier.html" title="hingekit.classify.HingeTreeClassifier in the API reference"><span class="ec-lmtt-10x-x-109">HingeTreeClassifier</span></a> divides the space by a hinge tree fitted to the class labels
+and fits a logistic model in every leaf. The comparison is by five-fold
+cross-validation on the training data. The tree classifier needs depth two here:
+with a single split its two leaves still contain a bent boundary each. At depth
+two it is close to the additive classifier, and both are far ahead of the
+logistic regression and ahead of a conventional decision tree with sixteen
+leaves, which has to approximate the oblique boundaries by steps. The
+printout shows the root of the tree classifier with the class counts of its
+leaves.
+</p>
+<!-- l. 150 -->
+<pre class="lstlisting" id="listing-84"><span class="label"><a id="x9-79001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sklearn.model_selection</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cross_val_score</span> 
+</span><span class="label"><a id="x9-79002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sklearn.tree</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">DecisionTreeClassifier</span> 
+</span><span class="label"><a id="x9-79003r3"></a></span> 
+<span class="label"><a id="x9-79004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">classifier</span></span><span style="color:#008662">                        <span class="ec-lmtt-8x-x-90">CV accuracy (std)"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-79005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x9-79006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">logistic</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">regression"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">LogisticRegression(max_iter=500)),</span> 
+</span><span class="label"><a id="x9-79007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x9-79008r8"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">decision</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tree, depth 4"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x9-79009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">DecisionTreeClassifier(max_depth=4, random_state=0),</span> 
+</span><span class="label"><a id="x9-79010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x9-79011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x9-79012r12"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tree classifier, depth 1"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x9-79013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.classify.HingeTreeClassifier.html" title="hingekit.classify.HingeTreeClassifier in the API reference">HingeTreeClassifier</a>(max_depth=1, random_state=0),</span> 
+</span><span class="label"><a id="x9-79014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x9-79015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x9-79016r16"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tree classifier, depth 2"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x9-79017r17"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.classify.HingeTreeClassifier.html" title="hingekit.classify.HingeTreeClassifier in the API reference">HingeTreeClassifier</a>(max_depth=2, random_state=0),</span> 
+</span><span class="label"><a id="x9-79018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x9-79019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x9-79020r20"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">additive</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">classifier, 3 hinges"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x9-79021r21"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">hk.<a class="api" href="../api/generated/hingekit.classify.AdditiveHingeClassifier.html" title="hingekit.classify.AdditiveHingeClassifier in the API reference">AdditiveHingeClassifier</a>(3, random_state=0),</span> 
+</span><span class="label"><a id="x9-79022r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">),</span> 
+</span><span class="label"><a id="x9-79023r23"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x9-79024r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">scores = cross_val_score(model, X, y, cv=5)</span> 
+</span><span class="label"><a id="x9-79025r25"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:32</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{scores.mean():.3f} ({scores.std():.3f})"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x9-79026r26"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree_clf</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= hk.<a class="api" href="../api/generated/hingekit.classify.HingeTreeClassifier.html" title="hingekit.classify.HingeTreeClassifier in the API reference">HingeTreeClassifier</a>(max_depth=1, random_state=0).fit(X, y)</span> 
+</span><span class="label"><a id="x9-79027r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x9-79028r28"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">\</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">\</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">join</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tree_clf</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">describe</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">([</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">splitlines</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[:6])</span></span> 
+<span class="label"><a id="x9-79029r29"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 181 -->
+<pre class="lstlisting" id="listing-85"><span class="label"><a id="x9-79030r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">classifier</span></span><span style="color:#000000">                        <span class="ec-lmtt-8x-x-90">CV accuracy (std)</span> 
+</span><span class="label"><a id="x9-79031r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">logistic</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">regression               0.683 (0.027)</span> 
+</span><span class="label"><a id="x9-79032r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">decision</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tree, depth 4            0.836 (0.030)</span> 
+</span><span class="label"><a id="x9-79033r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tree classifier, depth 1    0.689 (0.014)</span> 
+</span><span class="label"><a id="x9-79034r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">hinge</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tree classifier, depth 2    0.909 (0.021)</span> 
+</span><span class="label"><a id="x9-79035r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">additive</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">classifier, 3 hinges     0.918 (0.015)</span> 
+</span><span class="label"><a id="x9-79036r7"></a></span> 
+<span class="label"><a id="x9-79037r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">node</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0 [0: 300, 1: 300, 2: 300]: if -0.157*x1 +0.351*x2 -0.202 &gt;= 0</span> 
+</span><span class="label"><a id="x9-79038r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">leaf 1 [0: 2, 1: 94, 2: 218] -&gt; logistic model</span> 
+</span><span class="label"><a id="x9-79039r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">else</span></span> 
+<span class="label"><a id="x9-79040r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">leaf 2 [0: 298, 1: 206, 2: 82] -&gt; logistic model</span></span></pre>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
+<nav class='pager'><a class='prev' href='06-telling-the-model-what-is.html'><small>Previous</small>Telling the model what is known</a><a class='next' href='08-reading-and-questioning-a-fitted.html'><small>Next</small>Reading and questioning a fitted model</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-720007.1'>7.1 From a regression surface to class scores</a></li><li><a href='#x9-730007.2'>7.2 Three classes with bent boundaries</a></li><li><a href='#x9-740007.3'>7.3 Reading a hinge classifier</a></li><li><a href='#x9-750007.4'>7.4 Worked example: a hinge classifier from the first fit to its local
+log-odds</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Tamás Kenesei, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hingekit-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hingekit' target="_blank" rel="noopener">hingekit</a> (MIT) · <code>pip install hingekit</code></footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.interactive\_or
+==============================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: interactive_or
+
+.. include:: /api/book_links/hingekit.fuzzy.interactive_or.rst
+
+.. minigallery:: hingekit.fuzzy.interactive_or hingekit.interactive_or
+   :add-heading: Examples that use interactive_or
+
+.. raw:: html
+
+    <div class="clearer"></div>

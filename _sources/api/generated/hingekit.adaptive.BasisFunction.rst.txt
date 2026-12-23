@@ -1,0 +1,18 @@
+﻿hingekit.adaptive.BasisFunction
+===============================
+
+.. currentmodule:: hingekit.adaptive
+
+.. autoclass:: BasisFunction
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: /api/book_links/hingekit.adaptive.BasisFunction.rst
+
+.. minigallery:: hingekit.adaptive.BasisFunction hingekit.BasisFunction
+   :add-heading: Examples that use BasisFunction
+
+.. raw:: html
+
+    <div class="clearer"></div>

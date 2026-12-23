@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_pruning\_path
+=====================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_pruning_path
+
+.. include:: /api/book_links/hingekit.plotting.plot_pruning_path.rst
+
+.. minigallery:: hingekit.plotting.plot_pruning_path hingekit.plot_pruning_path
+   :add-heading: Examples that use plot_pruning_path
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.selection.information\_criteria
+========================================
+
+.. currentmodule:: hingekit.selection
+
+.. autofunction:: information_criteria
+
+.. include:: /api/book_links/hingekit.selection.information_criteria.rst
+
+.. minigallery:: hingekit.selection.information_criteria hingekit.information_criteria
+   :add-heading: Examples that use information_criteria
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.constraints.shared\_coefficients
+=========================================
+
+.. currentmodule:: hingekit.constraints
+
+.. autofunction:: shared_coefficients
+
+.. include:: /api/book_links/hingekit.constraints.shared_coefficients.rst
+
+.. minigallery:: hingekit.constraints.shared_coefficients hingekit.shared_coefficients
+   :add-heading: Examples that use shared_coefficients
+
+.. raw:: html
+
+    <div class="clearer"></div>

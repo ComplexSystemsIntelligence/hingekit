@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.gaussian\_membership
+===================================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: gaussian_membership
+
+.. include:: /api/book_links/hingekit.fuzzy.gaussian_membership.rst
+
+.. minigallery:: hingekit.fuzzy.gaussian_membership hingekit.gaussian_membership
+   :add-heading: Examples that use gaussian_membership
+
+.. raw:: html
+
+    <div class="clearer"></div>

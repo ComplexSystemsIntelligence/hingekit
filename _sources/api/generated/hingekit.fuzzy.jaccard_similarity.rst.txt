@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.jaccard\_similarity
+==================================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: jaccard_similarity
+
+.. include:: /api/book_links/hingekit.fuzzy.jaccard_similarity.rst
+
+.. minigallery:: hingekit.fuzzy.jaccard_similarity hingekit.jaccard_similarity
+   :add-heading: Examples that use jaccard_similarity
+
+.. raw:: html
+
+    <div class="clearer"></div>

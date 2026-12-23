@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.merge\_similar\_values
+=====================================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: merge_similar_values
+
+.. include:: /api/book_links/hingekit.fuzzy.merge_similar_values.rst
+
+.. minigallery:: hingekit.fuzzy.merge_similar_values hingekit.merge_similar_values
+   :add-heading: Examples that use merge_similar_values
+
+.. raw:: html
+
+    <div class="clearer"></div>

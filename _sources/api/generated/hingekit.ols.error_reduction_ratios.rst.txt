@@ -1,0 +1,15 @@
+﻿hingekit.ols.error\_reduction\_ratios
+=====================================
+
+.. currentmodule:: hingekit.ols
+
+.. autofunction:: error_reduction_ratios
+
+.. include:: /api/book_links/hingekit.ols.error_reduction_ratios.rst
+
+.. minigallery:: hingekit.ols.error_reduction_ratios hingekit.error_reduction_ratios
+   :add-heading: Examples that use error_reduction_ratios
+
+.. raw:: html
+
+    <div class="clearer"></div>

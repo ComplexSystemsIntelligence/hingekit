@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_sinc\_surface
+=====================================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_sinc_surface
+
+.. include:: /api/book_links/hingekit.datasets.make_sinc_surface.rst
+
+.. minigallery:: hingekit.datasets.make_sinc_surface hingekit.make_sinc_surface
+   :add-heading: Examples that use make_sinc_surface
+
+.. raw:: html
+
+    <div class="clearer"></div>

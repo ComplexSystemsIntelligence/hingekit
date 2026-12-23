@@ -1,0 +1,15 @@
+﻿hingekit.ols.forward\_selection
+===============================
+
+.. currentmodule:: hingekit.ols
+
+.. autofunction:: forward_selection
+
+.. include:: /api/book_links/hingekit.ols.forward_selection.rst
+
+.. minigallery:: hingekit.ols.forward_selection hingekit.forward_selection
+   :add-heading: Examples that use forward_selection
+
+.. raw:: html
+
+    <div class="clearer"></div>

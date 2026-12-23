@@ -1,0 +1,15 @@
+﻿hingekit.analysis.verify\_monotone
+==================================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: verify_monotone
+
+.. include:: /api/book_links/hingekit.analysis.verify_monotone.rst
+
+.. minigallery:: hingekit.analysis.verify_monotone hingekit.verify_monotone
+   :add-heading: Examples that use verify_monotone
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿hingekit.constraints.coefficient\_bounds
+========================================
+
+.. currentmodule:: hingekit.constraints
+
+.. autofunction:: coefficient_bounds
+
+.. include:: /api/book_links/hingekit.constraints.coefficient_bounds.rst
+
+.. minigallery:: hingekit.constraints.coefficient_bounds hingekit.coefficient_bounds
+   :add-heading: Examples that use coefficient_bounds
+
+.. raw:: html
+
+    <div class="clearer"></div>

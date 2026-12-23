@@ -1,0 +1,15 @@
+﻿hingekit.datasets.make\_ph\_process
+===================================
+
+.. currentmodule:: hingekit.datasets
+
+.. autofunction:: make_ph_process
+
+.. include:: /api/book_links/hingekit.datasets.make_ph_process.rst
+
+.. minigallery:: hingekit.datasets.make_ph_process hingekit.make_ph_process
+   :add-heading: Examples that use make_ph_process
+
+.. raw:: html
+
+    <div class="clearer"></div>

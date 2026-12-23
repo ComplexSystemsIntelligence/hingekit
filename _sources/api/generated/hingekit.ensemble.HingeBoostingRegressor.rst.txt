@@ -1,0 +1,18 @@
+﻿hingekit.ensemble.HingeBoostingRegressor
+========================================
+
+.. currentmodule:: hingekit.ensemble
+
+.. autoclass:: HingeBoostingRegressor
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: /api/book_links/hingekit.ensemble.HingeBoostingRegressor.rst
+
+.. minigallery:: hingekit.ensemble.HingeBoostingRegressor hingekit.HingeBoostingRegressor
+   :add-heading: Examples that use HingeBoostingRegressor
+
+.. raw:: html
+
+    <div class="clearer"></div>

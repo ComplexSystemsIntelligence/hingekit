@@ -1,0 +1,15 @@
+﻿hingekit.mlops.to\_dict
+=======================
+
+.. currentmodule:: hingekit.mlops
+
+.. autofunction:: to_dict
+
+.. include:: /api/book_links/hingekit.mlops.to_dict.rst
+
+.. minigallery:: hingekit.mlops.to_dict hingekit.to_dict
+   :add-heading: Examples that use to_dict
+
+.. raw:: html
+
+    <div class="clearer"></div>

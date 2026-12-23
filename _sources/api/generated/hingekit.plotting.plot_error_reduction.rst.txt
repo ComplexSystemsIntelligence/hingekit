@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_error\_reduction
+========================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_error_reduction
+
+.. include:: /api/book_links/hingekit.plotting.plot_error_reduction.rst
+
+.. minigallery:: hingekit.plotting.plot_error_reduction hingekit.plot_error_reduction
+   :add-heading: Examples that use plot_error_reduction
+
+.. raw:: html
+
+    <div class="clearer"></div>

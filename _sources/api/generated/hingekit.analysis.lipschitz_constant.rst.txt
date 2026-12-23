@@ -1,0 +1,15 @@
+﻿hingekit.analysis.lipschitz\_constant
+=====================================
+
+.. currentmodule:: hingekit.analysis
+
+.. autofunction:: lipschitz_constant
+
+.. include:: /api/book_links/hingekit.analysis.lipschitz_constant.rst
+
+.. minigallery:: hingekit.analysis.lipschitz_constant hingekit.lipschitz_constant
+   :add-heading: Examples that use lipschitz_constant
+
+.. raw:: html
+
+    <div class="clearer"></div>

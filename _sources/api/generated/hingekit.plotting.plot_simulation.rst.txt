@@ -1,0 +1,15 @@
+﻿hingekit.plotting.plot\_simulation
+==================================
+
+.. currentmodule:: hingekit.plotting
+
+.. autofunction:: plot_simulation
+
+.. include:: /api/book_links/hingekit.plotting.plot_simulation.rst
+
+.. minigallery:: hingekit.plotting.plot_simulation hingekit.plot_simulation
+   :add-heading: Examples that use plot_simulation
+
+.. raw:: html
+
+    <div class="clearer"></div>

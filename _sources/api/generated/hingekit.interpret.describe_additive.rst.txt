@@ -1,0 +1,15 @@
+﻿hingekit.interpret.describe\_additive
+=====================================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: describe_additive
+
+.. include:: /api/book_links/hingekit.interpret.describe_additive.rst
+
+.. minigallery:: hingekit.interpret.describe_additive hingekit.describe_additive
+   :add-heading: Examples that use describe_additive
+
+.. raw:: html
+
+    <div class="clearer"></div>

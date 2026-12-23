@@ -1,0 +1,15 @@
+﻿hingekit.selection.n\_parameters
+================================
+
+.. currentmodule:: hingekit.selection
+
+.. autofunction:: n_parameters
+
+.. include:: /api/book_links/hingekit.selection.n_parameters.rst
+
+.. minigallery:: hingekit.selection.n_parameters hingekit.n_parameters
+   :add-heading: Examples that use n_parameters
+
+.. raw:: html
+
+    <div class="clearer"></div>

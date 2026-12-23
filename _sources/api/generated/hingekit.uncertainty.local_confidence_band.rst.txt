@@ -1,0 +1,15 @@
+﻿hingekit.uncertainty.local\_confidence\_band
+============================================
+
+.. currentmodule:: hingekit.uncertainty
+
+.. autofunction:: local_confidence_band
+
+.. include:: /api/book_links/hingekit.uncertainty.local_confidence_band.rst
+
+.. minigallery:: hingekit.uncertainty.local_confidence_band hingekit.local_confidence_band
+   :add-heading: Examples that use local_confidence_band
+
+.. raw:: html
+
+    <div class="clearer"></div>

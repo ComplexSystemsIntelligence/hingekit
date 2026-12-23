@@ -1,0 +1,15 @@
+﻿hingekit.fuzzy.gaussian\_similarity
+===================================
+
+.. currentmodule:: hingekit.fuzzy
+
+.. autofunction:: gaussian_similarity
+
+.. include:: /api/book_links/hingekit.fuzzy.gaussian_similarity.rst
+
+.. minigallery:: hingekit.fuzzy.gaussian_similarity hingekit.gaussian_similarity
+   :add-heading: Examples that use gaussian_similarity
+
+.. raw:: html
+
+    <div class="clearer"></div>

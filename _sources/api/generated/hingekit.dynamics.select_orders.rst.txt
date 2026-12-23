@@ -1,0 +1,15 @@
+﻿hingekit.dynamics.select\_orders
+================================
+
+.. currentmodule:: hingekit.dynamics
+
+.. autofunction:: select_orders
+
+.. include:: /api/book_links/hingekit.dynamics.select_orders.rst
+
+.. minigallery:: hingekit.dynamics.select_orders hingekit.select_orders
+   :add-heading: Examples that use select_orders
+
+.. raw:: html
+
+    <div class="clearer"></div>

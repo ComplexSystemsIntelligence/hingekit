@@ -1,0 +1,15 @@
+﻿hingekit.interpret.hinge\_similarity
+====================================
+
+.. currentmodule:: hingekit.interpret
+
+.. autofunction:: hinge_similarity
+
+.. include:: /api/book_links/hingekit.interpret.hinge_similarity.rst
+
+.. minigallery:: hingekit.interpret.hinge_similarity hingekit.hinge_similarity
+   :add-heading: Examples that use hinge_similarity
+
+.. raw:: html
+
+    <div class="clearer"></div>

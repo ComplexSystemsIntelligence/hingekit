@@ -1,0 +1,15 @@
+﻿hingekit.hingefinding.fit\_hinge\_classical
+===========================================
+
+.. currentmodule:: hingekit.hingefinding
+
+.. autofunction:: fit_hinge_classical
+
+.. include:: /api/book_links/hingekit.hingefinding.fit_hinge_classical.rst
+
+.. minigallery:: hingekit.hingefinding.fit_hinge_classical hingekit.fit_hinge_classical
+   :add-heading: Examples that use fit_hinge_classical
+
+.. raw:: html
+
+    <div class="clearer"></div>
