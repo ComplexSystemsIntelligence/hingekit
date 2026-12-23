@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-23
+
+### Fixed
+- `RecursiveUpdater`: the covariance matrix grew without bound while the inputs stayed
+  constant, and the model was lost.  Above the new parameter `max_trace` (default
+  `"auto"`, ten times the initial trace) the forgetting is switched off, and the matrix
+  is kept symmetric.  `max_trace=None` restores the old behaviour.
+
+Results change only for long periods of constant inputs; the examples and the book are
+unchanged.
+
 ## 1.0 - 2026-12-12
 
 The package now covers hinging hyperplane models only, and covers them from

@@ -788,6 +788,11 @@ class RecursiveUpdater:
     X_reference : array-like, optional
         Data that define the scaling of the regressors; without it the first
         batch passed to :meth:`partial_fit` is used.
+    max_trace : float, "auto" or None, default="auto"
+        Forgetting stops while the trace of a covariance matrix exceeds this
+        limit.  Otherwise the matrix grows exponentially as long as the inputs
+        stay constant, and the next informative sample spoils the model.
+        ``"auto"`` is ten times the initial trace; ``None`` removes the limit.
     """
 
     def __init__(
@@ -797,7 +802,10 @@ class RecursiveUpdater:
         forgetting: float = 0.995,
         initial_covariance: float = 1.0,
         X_reference: ArrayLike | None = None,
+        max_trace: float | str | None = "auto",
     ) -> None:
+        if isinstance(max_trace, str) and max_trace != "auto":
+            raise ValueError("max_trace must be a number, 'auto' or None.")
         if not 0.0 < forgetting <= 1.0:
             raise ValueError(f"forgetting must lie in (0, 1], got {forgetting}.")
         if not isinstance(model, (HingingHyperplaneTree, AdditiveHingeRegressor)):
@@ -805,6 +813,7 @@ class RecursiveUpdater:
         self.model = model
         self.forgetting = forgetting
         self.initial_covariance = initial_covariance
+        self.max_trace = max_trace
         self._P: dict[Any, FloatArray] = {}
         self._mean: FloatArray | None = None
         self._scale: FloatArray | None = None
@@ -821,8 +830,16 @@ class RecursiveUpdater:
         P = self._P.get(key)
         if P is None:
             P = self.initial_covariance * np.eye(phi.size)
-        gain = P @ phi / (self.forgetting + phi @ P @ phi)
-        self._P[key] = (P - np.outer(gain, phi @ P)) / self.forgetting
+        if self.max_trace is None:
+            limit = np.inf
+        elif isinstance(self.max_trace, str):
+            limit = 10.0 * self.initial_covariance * phi.size
+        else:
+            limit = float(self.max_trace)
+        lam = 1.0 if np.trace(P) > limit else self.forgetting
+        gain = P @ phi / (lam + phi @ P @ phi)
+        P = (P - np.outer(gain, phi @ P)) / lam
+        self._P[key] = 0.5 * (P + P.T)
         return theta + gain * error
 
     def partial_fit(self, X: ArrayLike, y: ArrayLike) -> RecursiveUpdater:
