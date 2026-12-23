@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "hingekit: hinging hyperplane models from identification to use"
 message: "If you use this software, please cite the method you use; the main references are listed below."
 type: software
-version: "1.0"
-date-released: "2026-12-12"
+version: "1.0.1"
+date-released: 2026-12-23
 doi: 10.5281/zenodo.25146451
 identifiers:
   - type: doi

@@ -108,7 +108,7 @@ from .selection import information_criteria, prune_tree, pruning_path, select_si
 from .structured import HammersteinModel, WienerModel, fit_simulation
 from .uncertainty import ConformalIntervals, PerformanceMonitor, local_confidence_band
 
-__version__ = "1.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "AdaptiveHingeRegressor",
