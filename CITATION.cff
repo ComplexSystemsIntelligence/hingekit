@@ -7,10 +7,10 @@ date-released: 2026-12-23
 doi: 10.5281/zenodo.25146451
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25146452
-    description: "Version 1.0 (Zenodo)"
+    value: "10.5281/zenodo.25567359"
+    description: "Version 1.0.1 (Zenodo)"
   - type: doi
-    value: 10.5281/zenodo.25146451
+    value: "10.5281/zenodo.25146451"
     description: "All versions (Zenodo concept DOI)"
 license: MIT
 authors:

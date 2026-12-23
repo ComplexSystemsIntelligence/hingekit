@@ -116,7 +116,7 @@ the docstrings give the references.
 ## Citing
 
 T. Kenesei, J. Abonyi, *hingekit: hinging hyperplane models from identification to use*, 2026,
-[doi:10.5281/zenodo.25146451](https://doi.org/10.5281/zenodo.25146451) (all versions; version 1.0: [doi:10.5281/zenodo.25146452](https://doi.org/10.5281/zenodo.25146452)).
+[doi:10.5281/zenodo.25146451](https://doi.org/10.5281/zenodo.25146451) (all versions; version 1.0.1: [doi:10.5281/zenodo.25567359](https://doi.org/10.5281/zenodo.25567359)).
 Please cite also the original publications of the methods you use; see `CITATION.cff` and the
 [citing page](https://complexsystemsintelligence.github.io/hingekit/citing.html).
 

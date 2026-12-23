@@ -9,7 +9,7 @@ holds the reference of the software in machine-readable form.
    `doi:10.5281/zenodo.25146451 <https://doi.org/10.5281/zenodo.25146451>`__.
 
 This concept DOI always resolves to the latest version; every release has its own
-DOI as well (version 1.0: `10.5281/zenodo.25146452 <https://doi.org/10.5281/zenodo.25146452>`__).
+DOI as well (version 1.0.1: `10.5281/zenodo.25567359 <https://doi.org/10.5281/zenodo.25567359>`__).
 
 The identification of hinges by fuzzy clustering and the hinge tree:
 
